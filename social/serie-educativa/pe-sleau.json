@@ -1,0 +1,27 @@
+{
+  "serie": "Pe șleau",
+  "primul_numar": 1,
+  "episoade": [
+    {
+      "slug": "s1-soft-de-150-de-lei",
+      "hook": "Softul de 150 de lei te costă mai mult decât crezi",
+      "puncte": [
+        [
+          "Tu te muți după el",
+          "Îți schimbi felul de lucru ca să încapi în meniurile lui. Ar trebui să fie invers."
+        ],
+        [
+          "Plătești de cinci ori",
+          "Unul pentru clienți, unul pentru facturi, unul pentru programări. Și niciunul nu vorbește cu celălalt."
+        ],
+        [
+          "Datele nu sunt la tine",
+          "Încearcă să le scoți pe toate, într-o formă folosibilă, în ziua în care vrei să pleci."
+        ]
+      ],
+      "concluzie": "Un sistem făcut pe firma ta. Al tău, nu închiriat.",
+      "text": "Hai să vorbim pe șleau despre softul de 150 de lei pe lună.\n\nNu e scump. Tocmai asta e capcana.\n\n1. Tu te muți după el. Firma ta are un fel de a lucra, câștigat în ani. Softul are meniuri făcute pentru toată lumea. Ghici cine cedează.\n\n2. Plătești de cinci ori. Unul pentru clienți, unul pentru facturi, unul pentru programări, unul pentru stoc, unul pentru emailuri. Niciunul nu vorbește cu celălalt, așa că cineva din firmă copiază de mână dintr-unul în altul. Omul acela costă mai mult decât toate abonamentele la un loc.\n\n3. Datele nu sunt la tine. Sunt la ei. Încearcă să le scoți pe toate, într-o formă folosibilă, în ziua în care vrei să pleci.\n\nUn site, un CRM și un ERP făcute pe firma ta înseamnă altceva: un singur sistem, construit după cum lucrezi tu, în care datele sunt ale tale și care crește odată cu firma.\n\nDacă firma ta lucrează la fel ca toate celelalte din domeniu, ia softul de 150 de lei și fii liniștit. E alegerea bună.\n\nDacă felul tău de lucru e motivul pentru care clienții te aleg, nu îl înghesui într-un șablon.\n\nScrie-ne și îți arătăm cum ar arăta sistemul firmei tale.",
+      "hashtaguri": "#softwarepersonalizat #CRM #ERP #ecosistemdigital #antreprenori #IMM #VITIM"
+    }
+  ]
+}
