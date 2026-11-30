@@ -1,0 +1,47 @@
+{
+  "serie": "IT pe înțelesul firmei",
+  "episoade": [
+    {"slug": "01-backup-3-2-1", "hook": "Ai backup. Dar l-ai și încercat?", "puncte": [
+      ["3 copii", "Datele firmei există în trei exemplare, nu într-unul singur."],
+      ["2 suporturi", "Pe două tipuri de stocare diferite, ca să nu cadă amândouă odată."],
+      ["1 în alt loc", "O copie stă în afara sediului: foc, furt sau virus nu o ating."]],
+     "concluzie": "Un backup neîncercat nu e backup. Fă o restaurare de probă.",
+     "text": "Regula 3-2-1 e cel mai simplu test pentru backup-ul unei firme:\n\n• 3 copii ale datelor\n• pe 2 suporturi diferite\n• 1 copie în alt loc decât sediul\n\nȘi încă un pas, pe care îl sar cei mai mulți: încearcă o restaurare. Un backup pe care nu l-ai restaurat niciodată e doar o speranță.\n\nVrei să verificăm împreună backup-ul firmei tale? Scrie-ne.",
+     "hashtaguri": "#backup #securitateIT #ITpentrufirme #IMM #TarguMures #VITIM"},
+    {"slug": "02-phishing", "hook": "5 secunde înainte de click", "puncte": [
+      ["Adresa, nu numele", "Numele afișat se poate scrie oricum. Citește adresa de email întreagă."],
+      ["Graba e semnalul", "„Urgent”, „ultima șansă”, „contul va fi blocat”: așa te împing să nu gândești."],
+      ["Nu apăsa pe link", "Deschide tu site-ul băncii sau al furnizorului, din browser."]],
+     "concluzie": "Ai dubii? Sună pe numărul pe care îl știi deja, nu pe cel din email.",
+     "text": "Cele mai multe atacuri asupra firmelor mici încep cu un email care pare în regulă.\n\nTrei verificări care durează cinci secunde:\n\n1. Citește adresa expeditorului, nu doar numele.\n2. Fii atent la grabă: „urgent”, „ultima șansă”, „contul va fi blocat”.\n3. Nu apăsa pe linkul din email. Deschide tu site-ul.\n\nDacă tot ai dubii, sună pe numărul pe care îl știi deja.\n\nTrimite postarea colegilor care deschid emailurile firmei.",
+     "hashtaguri": "#phishing #securitatecibernetica #email #ITpentrufirme #IMM #VITIM"},
+    {"slug": "03-doi-pasi", "hook": "Parola singură nu mai ajunge", "puncte": [
+      ["Parolă + cod", "Autentificarea în doi pași cere și un cod de pe telefonul tău."],
+      ["Întâi emailul", "De pe email se resetează toate celelalte conturi. Începe cu el."],
+      ["Aplicație de coduri", "Unde se poate, folosește o aplicație de coduri în locul SMS-ului."]],
+     "concluzie": "Zece minute acum. Dacă parola se află, contul rămâne al tău.",
+     "text": "Dacă cineva îți află parola, autentificarea în doi pași e ce îl ține afară: pe lângă parolă, contul cere un cod de pe telefonul tău.\n\nDe unde începi:\n\n1. Emailul firmei. De acolo se resetează toate celelalte conturi.\n2. Banca, contabilitatea, conturile de reclame.\n3. Unde se poate, o aplicație de coduri în locul SMS-ului.\n\nDurează zece minute pentru fiecare cont.",
+     "hashtaguri": "#2FA #securitateIT #parole #ITpentrufirme #IMM #VITIM"},
+    {"slug": "04-parole", "hook": "Aceeași parolă peste tot?", "puncte": [
+      ["Una pe cont", "Dacă un site e spart, parola aceea nu mai deschide și restul."],
+      ["Lungă, nu complicată", "O frază din patru cuvinte e mai greu de ghicit decât „P@rola1”."],
+      ["Manager de parole", "Le ține minte el. Tu reții una singură, cea bună."]],
+     "concluzie": "Nu trebuie să ții minte parolele. Trebuie doar să fie diferite.",
+     "text": "Problema nu e că parolele sunt greu de ținut minte. Problema e că, din cauza asta, folosim aceeași parolă peste tot.\n\nTrei reguli simple:\n\n1. O parolă diferită pentru fiecare cont.\n2. Lungă bate complicată: o frază din patru cuvinte.\n3. Un manager de parole le ține minte pentru tine.\n\nÎntr-o firmă, managerul de parole rezolvă și altă problemă: nu mai umblă parolele prin mesaje și pe bilețele.",
+     "hashtaguri": "#parole #securitateIT #managerdeparole #ITpentrufirme #IMM #VITIM"},
+    {"slug": "05-fisiere-sterse", "hook": "Ai șters fișierul greșit?", "puncte": [
+      ["Oprește-te", "Nu mai salva nimic pe acel disc. Fiecare scriere poate acoperi fișierul."],
+      ["Nu instala acolo", "Un program de recuperare instalat pe același disc poate strica tot."],
+      ["Nu amâna", "Cu cât discul e folosit mai puțin, cu atât șansele sunt mai mari."]],
+     "concluzie": "Recuperarea datelor începe cu ce NU faci.",
+     "text": "Un fișier șters nu dispare pe loc: locul lui e doar marcat ca liber. Dispare când altceva se scrie peste el.\n\nDe aceea primele minute contează:\n\n1. Oprește-te. Nu mai salva nimic pe acel disc.\n2. Nu instala programe de recuperare pe același disc.\n3. Nu amâna: cu cât discul e folosit mai puțin, cu atât mai bine.\n\nRecuperăm date de pe hard diskuri, SSD-uri, stick-uri, carduri și servere. Evaluarea este gratuită și confidențială.",
+     "hashtaguri": "#recuperaredate #harddisk #SSD #backup #serviceIT #VITIM"},
+    {"slug": "06-email-pe-domeniu", "hook": "firma.ta@gmail.com?", "puncte": [
+      ["Arată cine ești", "nume@firma.ro spune că în spate e o firmă, nu un cont oarecare."],
+      ["Rămâne al firmei", "Când pleacă un coleg, emailurile și clienții lui rămân la tine."],
+      ["Un singur panou", "Parolele, accesul și telefoanele pierdute se rezolvă dintr-un loc."]],
+     "concluzie": "Emailul pe domeniul firmei ține de control, nu de imagine.",
+     "text": "O adresă de email gratuită merge bine până în ziua în care pleacă un coleg cu ea.\n\nCe câștigi cu emailul pe domeniul firmei:\n\n1. nume@firma.ro arată că în spate e o firmă.\n2. Conturile sunt ale firmei: când pleacă cineva, emailurile rămân.\n3. Parolele și accesul se administrează dintr-un singur loc.\n\nMutarea se face fără să pierzi emailurile vechi. Scrie-ne dacă vrei să vezi cum.",
+     "hashtaguri": "#email #GoogleWorkspace #ITpentrufirme #IMM #TarguMures #VITIM"}
+  ]
+}
