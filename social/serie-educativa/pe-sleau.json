@@ -43,6 +43,27 @@
       "concluzie": "IT-ul firmei nu e un hobby. E o meserie.",
       "text": "Hai să vorbim pe șleau despre omul care „se pricepe la calculatoare”.\n\nFiecare firmă are unul. Un nepot, un coleg de la contabilitate, un prieten care „a mai făcut din astea”. Vine repede, cere puțin și, de obicei, rezolvă.\n\nProblema nu e ce rezolvă. E ce lasă în urmă.\n\n1. Instalează, dar nu notează. Nimeni nu știe ce parole a pus, ce a configurat și de ce. Când pleacă el, pleacă și tot ce știa despre firma ta.\n\n2. Repară, dar nu previne. Apare după ce s-a stricat. Nimeni nu se uită la discul care dă semne de o lună sau la licența care expiră vineri.\n\n3. Are backup, dar neîncercat. Copia „se face singură”. Dacă se și poate restaura, afli în ziua în care ai nevoie de ea.\n\nO echipă pregătită nu e mai deșteaptă. Lucrează altfel: documentează tot, monitorizează, încearcă backup-ul înainte să fie nevoie de el și are pe cine să întrebe când nu știe.\n\nDiferența nu se vede în zilele bune. Se vede în ziua în care serverul nu mai pornește și cineva trebuie să știe exact ce are de făcut.\n\nIT-ul firmei tale ține facturile, clienții și salariile. Nu e un hobby. E o meserie.\n\nScrie-ne și îți spunem cinstit în ce stare e IT-ul firmei tale.",
       "hashtaguri": "#ITpentrufirme #mentenantaIT #securitateIT #backup #antreprenori #IMM #VITIM"
+    },
+    {
+      "slug": "s3-site-pe-sablon",
+      "hook": "Site-ul tău arată ca alte o mie",
+      "puncte": [
+        [
+          "Același ca la vecin",
+          "Șablonul tău îl au și alții. Clientul nu mai ține minte care ești tu."
+        ],
+        [
+          "Cară ce nu folosești",
+          "Zeci de funcții pe care nu le-ai cerut, încărcate la fiecare vizită."
+        ],
+        [
+          "Frumos în demo",
+          "E făcut să arate bine în vitrină. Nu să-ți aducă cererea de ofertă."
+        ]
+      ],
+      "concluzie": "Un site nu e o broșură. E primul tău om de vânzări.",
+      "text": "Hai să vorbim pe șleau despre site-urile făcute pe șabloane.\n\nȘtii cum se fac: se cumpără un șablon, se schimbă pozele și sigla, se scrie „Bine ați venit” și gata, firma are site.\n\nDoar că:\n\n1. E același ca la vecin. Șablonul acela îl au și alții, poate chiar concurenții tăi. Clientul care a deschis trei site-uri azi nu mai ține minte care ești tu.\n\n2. Cară ce nu folosești. Un șablon e făcut să se potrivească oricui, așa că vine cu zeci de funcții pe care nu le-ai cerut. Vizitatorul tău le așteaptă pe toate să se încarce.\n\n3. E frumos în demo. A fost făcut să arate bine în vitrina din care l-ai cumpărat, nu să ducă un om de la „am o problemă” la „vă trimit o cerere”.\n\nUn site făcut pe firma ta pornește de la altă întrebare. Nu „cum să arate?”, ci „ce vrem să facă omul când ajunge aici?”. Să sune. Să ceară o ofertă. Să își facă singur programarea. Tot restul se construiește în jurul răspunsului.\n\nDacă abia ai pornit și îți trebuie repede o pagină cu un număr de telefon, un șablon e în regulă. Fă-l și mergi mai departe.\n\nDacă site-ul trebuie să-ți aducă clienți, nu îl trata ca pe o broșură. E primul tău om de vânzări și lucrează și noaptea.\n\nScrie-ne și îți spunem ce ar trebui să facă site-ul firmei tale.",
+      "hashtaguri": "#siteweb #webdesign #siteuripersonalizate #marketingdigital #antreprenori #IMM #VITIM"
     }
   ]
 }
