@@ -1,4 +1,11 @@
-# Seria educativă VITIM: „IT pe înțelesul firmei”
+# Seriile VITIM pentru social media
+
+Două serii, fiecare cu textele ei și cu generatorul ei:
+
+- **„Ecosistem, nu bucăți”** (`ecosistem.json`, `genereaza_ecosistem.py`): proiecte reale și de ce contează un flux făcut pe firmă. Spune doar ce scrie în studiile de caz de pe vitim.ro și folosește capturile reale ale site-urilor.
+- **„IT pe înțelesul firmei”** (`episoade.json`, `genereaza.py`): sfaturi scurte de IT.
+
+## „IT pe înțelesul firmei”
 
 Postări educative pentru paginile de Facebook și Instagram ale VITIM. Fiecare episod are:
 
