@@ -67,24 +67,24 @@
     },
     {
       "slug": "s4-un-singur-lant",
-      "hook": "Nu există software fără hardware",
+      "hook": "Itistul tău habar n-are",
       "puncte": [
         [
-          "Cod bun, server greșit",
-          "Programul e scris frumos și se târăște, pentru că nimeni nu s-a uitat pe ce rulează."
+          "Programator fără server",
+          "Scrie cod și n-a văzut în viața lui pe ce rulează. Când se târăște, „e de la hosting”."
         ],
         [
-          "Reclame spre un site lent",
-          "Plătești fiecare click către o pagină care se încarcă greu și nu măsoară nimic corect."
+          "Marketing fără IT",
+          "Bani arși pe reclame către un site care abia se deschide și nu măsoară nimic."
         ],
         [
-          "„Itistul” cu un singur răspuns",
-          "Știe un program și îl recomandă pentru orice problemă ai avea."
+          "Itistul de tutorial",
+          "A văzut un clip, a instalat ceva și de atunci „face IT” pe firma ta."
         ]
       ],
-      "concluzie": "Tehnologia firmei e un singur lanț. Cine vede o singură za, îl rupe.",
-      "text": "Hai să vorbim pe șleau despre „specialiștii” care știu o singură bucată.\n\nNu există software fără hardware. Și nu există marketing digital fără IT. Cine îți spune altceva îți vinde bucata pe care o știe el.\n\n1. Cod bun, server greșit. Programul e scris frumos și se târăște, pentru că nimeni nu s-a uitat pe ce rulează, cu ce disc și cu ce conexiune. Programatorul dă vina pe server. Cel cu serverul dă vina pe program. Tu plătești pe amândoi.\n\n2. Reclame spre un site lent. Agenția îți face campanii frumoase către o pagină care se încarcă greu și în care măsurarea e pusă greșit. Plătești fiecare click și nu afli niciodată ce a adus.\n\n3. „Itistul” cu un singur răspuns. Știe un program și îl recomandă pentru orice. Ai o problemă de rețea? Programul lui. De facturare? Tot programul lui.\n\nTehnologia unei firme e un singur lanț: cablul, calculatorul, serverul, programul, site-ul, reclama. Se rupe la zaua pe care nu o înțelege nimeni.\n\nDe aceea noi le facem pe toate sub același acoperiș: de la reparații la nivel de componentă și rețele până la software făcut pe firmă, site-uri și măsurarea corectă a campaniilor. Nu ca să le vindem pe toate, ci pentru că nu poți repara o za fără să vezi lanțul.\n\nData viitoare când cineva îți spune „asta nu ține de mine”, întreabă-l de cine ține.\n\nScrie-ne și îți spunem unde se rupe lanțul în firma ta.",
-      "hashtaguri": "#ITpentrufirme #hardware #software #marketingdigital #ecosistemdigital #antreprenori #VITIM"
+      "concluzie": "Cine nu știe tot lanțul îți strică firma pe banii tăi.",
+      "text": "Pe șleau: jumătate dintre cei care îți „fac IT-ul” habar n-au ce fac.\n\nNu există software fără hardware. Nu există marketing digital fără IT. Cine îți spune altceva nu e specialist. E un om care știe o bucată și îți ia bani pentru tot.\n\n1. Programatorul care n-a văzut un server. Scrie cod și n-are nici cea mai vagă idee pe ce rulează. Programul se târăște? „E de la hosting.” Nu e de la hosting. E de la el.\n\n2. „Agenția” care face marketing fără IT. Îți arde bugetul pe reclame către un site care abia se deschide și în care măsurarea e pusă greșit. La sfârșitul lunii primești un raport colorat. Întreabă-i de unde vin cifrele și uită-te cum se schimbă subiectul.\n\n3. Itistul de tutorial. A văzut un clip, a instalat ceva și de atunci „face IT”. Ține parolele firmei tale într-un fișier pe desktop și backup-ul pe același disc cu datele.\n\nTehnologia unei firme e un lanț: cablu, calculator, server, program, site, reclamă. Cine nu îl știe pe tot nu îl repară. Îl cârpește, până pică în altă parte, și te taxează din nou.\n\nNoi punem mâna pe tot lanțul: de la reparații la nivel de componentă până la software făcut pe firmă, site-uri și măsurarea campaniilor. De asta ne permitem să spunem lucrurile astea cu voce tare.\n\nTest simplu. Întreabă-l pe omul tău de IT trei lucruri: unde e backup-ul, când a fost încercat ultima dată și ce se întâmplă mâine dacă el nu mai răspunde la telefon.\n\nDacă se bâlbâie, ai răspunsul.\n\nScrie-ne. Noi nu ne bâlbâim.",
+      "hashtaguri": "#ITpentrufirme #hardware #software #marketingdigital #antreprenori #IMM #VITIM"
     }
   ]
 }
