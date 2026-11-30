@@ -1,5 +1,12 @@
 # Istoric versiuni
 
+## 1.12.0 — HiKeVet la zi și proiectul Pet Market
+
+- **HiKeVet**, studiu de caz actualizat: site-ul public face acum parte din platforma clinicii (hikevet.ro), în română, engleză și maghiară. Lista de funcții include Wallet-ul, consimțămintele semnate digital și asistentul Hiko. Tableta de recepție apare marcată „în dezvoltare”. Capturi noi, pe calculator și pe telefon.
+- **Pet Market**, studiu de caz nou: magazin online mutat de pe WooCommerce pe o platformă proprie, cu aceleași adrese de pagini, produse cu rețetă care nu se pot comanda online și comenzi trimise către curier din admin. Capturi de pe pet-market.ro.
+- Pe pagina Proiecte, Pet Market apare imediat după HiKeVet. Prima pagină rămâne neschimbată.
+- Fără cifre sau rezultate inventate.
+
 ## 1.11.0 — proiecte noi
 
 - Trei studii de caz noi, cu capturi reale ale site-urilor, pe calculator și pe telefon:

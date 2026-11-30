@@ -23,3 +23,4 @@
 /dist/vitim-ai-*.zip
 /dist/verificare.php
 /cloud/public/downloads/
+__pycache__/
