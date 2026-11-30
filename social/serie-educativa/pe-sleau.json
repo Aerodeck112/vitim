@@ -85,6 +85,27 @@
       "concluzie": "Cine nu știe tot lanțul îți strică firma pe banii tăi.",
       "text": "Pe șleau: jumătate dintre cei care îți „fac IT-ul” habar n-au ce fac.\n\nNu există software fără hardware. Nu există marketing digital fără IT. Cine îți spune altceva nu e specialist. E un om care știe o bucată și îți ia bani pentru tot.\n\n1. Programatorul care n-a văzut un server. Scrie cod și n-are nici cea mai vagă idee pe ce rulează. Programul se târăște? „E de la hosting.” Nu e de la hosting. E de la el.\n\n2. „Agenția” care face marketing fără IT. Îți arde bugetul pe reclame către un site care abia se deschide și în care măsurarea e pusă greșit. La sfârșitul lunii primești un raport colorat. Întreabă-i de unde vin cifrele și uită-te cum se schimbă subiectul.\n\n3. Itistul de tutorial. A văzut un clip, a instalat ceva și de atunci „face IT”. Ține parolele firmei tale într-un fișier pe desktop și backup-ul pe același disc cu datele.\n\nTehnologia unei firme e un lanț: cablu, calculator, server, program, site, reclamă. Cine nu îl știe pe tot nu îl repară. Îl cârpește, până pică în altă parte, și te taxează din nou.\n\nNoi punem mâna pe tot lanțul: de la reparații la nivel de componentă până la software făcut pe firmă, site-uri și măsurarea campaniilor. De asta ne permitem să spunem lucrurile astea cu voce tare.\n\nTest simplu. Întreabă-l pe omul tău de IT trei lucruri: unde e backup-ul, când a fost încercat ultima dată și ce se întâmplă mâine dacă el nu mai răspunde la telefon.\n\nDacă se bâlbâie, ai răspunsul.\n\nScrie-ne. Noi nu ne bâlbâim.",
       "hashtaguri": "#ITpentrufirme #hardware #software #marketingdigital #antreprenori #IMM #VITIM"
+    },
+    {
+      "slug": "s5-agentia-de-marketing",
+      "hook": "Agenția ta îți vinde rapoarte, nu clienți",
+      "puncte": [
+        [
+          "Afișări, nu vânzări",
+          "Îți arată câți au văzut reclama. Nu câți au sunat și nu câți au cumpărat."
+        ],
+        [
+          "Contul e al lor",
+          "Reclamele rulează din contul agenției. Pleci, și rămâi fără istoric și fără date."
+        ],
+        [
+          "Nimic măsurat corect",
+          "Fără măsurare pusă ca lumea, „merge bine” e doar părerea celui pe care îl plătești."
+        ]
+      ],
+      "concluzie": "Cere o singură cifră: câți clienți, din câți bani.",
+      "text": "Pe șleau despre agențiile de marketing: multe îți vând rapoarte, nu clienți.\n\nÎn fiecare lună primești un PDF frumos. Afișări în creștere, „reach” în creștere, săgeți verzi peste tot. Tu te uiți în cont și banii sunt tot acolo unde erau. Adică nicăieri.\n\n1. Afișări, nu vânzări. Îți spun câți oameni au văzut reclama. Nu îți spun câți au sunat, câți au cerut o ofertă și câți au cumpărat. Pentru că nu știu. Sau știu și nu le convine.\n\n2. Contul e al lor. Reclamele tale rulează din contul agenției, nu dintr-al tău. În ziua în care vrei să pleci, afli că istoricul, datele și tot ce s-a învățat pe banii tăi rămân la ei.\n\n3. Nimic măsurat corect. Fără măsurare pusă ca lumea pe site, „campania merge bine” e doar părerea omului pe care îl plătești să o spună.\n\nȘi cea mai frumoasă: când nu merge, de vină e „piața”, „sezonul” sau „algoritmul”. Niciodată reclama. Niciodată site-ul spre care trimit oamenii și care se deschide în zece secunde.\n\nMarketingul digital e tehnică, nu poezie. Înseamnă conturi pe numele firmei tale, măsurare corectă de la click până la cerere și un site care ține pasul cu reclama. Restul e decor.\n\nTest simplu. Cere agenției tale trei lucruri: acces de administrator la propriile tale conturi, numărul de cereri venite din reclame luna trecută și cât a costat fiecare.\n\nDacă primești în schimb un grafic cu afișări, ai răspunsul.\n\nScrie-ne și îți arătăm ce se întâmplă de fapt cu banii tăi de reclamă.",
+      "hashtaguri": "#marketingdigital #GoogleAds #MetaAds #agentiedemarketing #antreprenori #IMM #VITIM"
     }
   ]
 }
