@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8">
+<!-- Coperta paginii de Facebook VITIM. 1640×720 (dublul lui 820×360). Pe calculator Facebook taie sus și jos, pe telefon taie
+     din laterale: tot ce contează stă în dreptunghiul central de 1280×620. Poza de profil acoperă colțul din stânga-jos. -->
+<style>
+@font-face{font-family:"Geist";src:url("../../assets/fonts/Geist-Variable.woff2") format("woff2");font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;font-family:"Geist",sans-serif;color:#eef1f8}
+#c{position:relative;width:1640px;height:720px;overflow:hidden;background:#05070d}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:80px 80px}
+.g1{position:absolute;left:120px;top:-260px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle,rgba(77,130,236,.34),rgba(77,130,236,0) 65%)}
+.g2{position:absolute;right:-200px;top:60px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(63,111,214,.3),rgba(63,111,214,0) 65%)}
+.st{position:absolute;left:250px;top:170px;width:720px}
+.chip{font-size:22px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4d82ec;margin-bottom:26px}
+h1{font-size:62px;line-height:1.1;white-space:nowrap;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
+mark{background:#4d82ec;color:#fff;padding:0 14px 6px;margin-left:-14px;border-radius:14px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sub{margin-top:30px;font-size:27px;font-weight:500;color:#aeb6c8}
+.sub b{color:#eef1f8;font-weight:700}
+svg{position:absolute;left:960px;top:66px}
+.n{font:700 26px "Geist",sans-serif;fill:#eef1f8}
+.brand{position:absolute;left:250px;bottom:120px;display:flex;align-items:center;gap:16px;font-size:30px}
+.brand img{width:58px;height:58px;border-radius:14px}.brand b{font-weight:800}.brand span{color:#4d82ec;font-weight:600}
+</style></head><body>
+<div id="c">
+  <div class="grid"></div><div class="g1"></div><div class="g2"></div>
+  <div class="st">
+    <div class="chip">Departamentul extern de IT &amp; AI</div>
+    <h1>Tehnologia firmei tale,<br><mark>un singur sistem.</mark></h1>
+    <p class="sub"><b>IT</b> · <b>Securitate</b> · <b>Site-uri</b> · <b>Marketing</b> · <b>VITIM AI</b></p>
+  </div>
+  <!-- ecosistemul: cinci noduri legate de unul central, ca în sigla VITIM -->
+  <svg width="450" height="450" viewBox="0 0 520 520" aria-hidden="true">
+    <g stroke="rgba(238,241,248,.85)" stroke-width="7" stroke-linecap="round">
+      <line x1="260" y1="270" x2="110" y2="120"/><line x1="260" y1="270" x2="410" y2="120"/>
+      <line x1="260" y1="270" x2="70" y2="330"/><line x1="260" y1="270" x2="450" y2="330"/>
+      <line x1="260" y1="270" x2="260" y2="450"/>
+    </g>
+    <g fill="#0a0e18" stroke="#eef1f8" stroke-width="7">
+      <circle cx="110" cy="120" r="24"/><circle cx="410" cy="120" r="24"/><circle cx="70" cy="330" r="24"/><circle cx="450" cy="330" r="24"/><circle cx="260" cy="450" r="24"/>
+    </g>
+    <circle cx="260" cy="270" r="46" fill="#4d82ec"/>
+    <text class="n" x="110" y="76" text-anchor="middle">Site</text>
+    <text class="n" x="410" y="76" text-anchor="middle">CRM</text>
+    <text class="n" x="70" y="386" text-anchor="middle">Email</text>
+    <text class="n" x="450" y="386" text-anchor="middle">Facturi</text>
+    <text class="n" x="260" y="506" text-anchor="middle">Asistent AI</text>
+  </svg>
+  <div class="brand"><img src="../../assets/img/logo.png" alt=""><b>VITIM</b><span>vitim.ro</span></div>
+</div>
+</body></html>
