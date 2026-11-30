@@ -6,6 +6,7 @@ Textele sunt în ecosistem.json și spun doar ce scrie în studiile de caz de pe
 Capturile site-urilor sunt cele reale, din app/Data/images/proiecte/.
 """
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -15,8 +16,8 @@ from genereaza import E as _E
 
 
 def E(text: str) -> str:
-    """Text pentru pagină; cratima din „dintr-o”, „într-un” nu se rupe la capăt de rând."""
-    return _E(text).replace("tr-", "tr\u2011")
+    """Text pentru pagină; cratima dintre litere („dintr-o”, „display-uri”) nu se rupe la capăt de rând."""
+    return re.sub(r"(?<=\w)-(?=\w)", "\u2011", _E(text))
 
 DATE = json.loads((AICI / (sys.argv[2] if len(sys.argv) > 2 else "ecosistem.json")).read_text(encoding="utf-8"))
 ALBASTRU = "linear-gradient(160deg,#5a8cef 0%,#3f6fd6 55%,#2f57b3 100%)"
