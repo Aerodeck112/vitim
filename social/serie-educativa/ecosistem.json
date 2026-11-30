@@ -1,44 +1,194 @@
 {
   "serie": "Ecosistem, nu bucăți",
   "episoade": [
-    {"slug": "e1-ecosistem", "eticheta": "De ce un ecosistem",
-     "hook": ["Șase programe care", "nu vorbesc între ele?"],
-     "inainte": {"cipuri": ["Email", "Excel", "WhatsApp", "Telefon", "Hârtii", "Site"], "text": "Aceeași informație, rescrisă de mână în fiecare."},
-     "flux": {"titlu": "Un ecosistem", "pasi": ["Cererea intră o singură dată", "Ajunge singură la omul potrivit", "Clientul vede unde a ajuns", "Tu vezi totul într-un loc"]},
-     "rezultat": "Un flux bine definit. Făcut pe firma ta, nu pe un șablon.",
-     "text": "Cele mai multe firme nu au o problemă cu programele. Au o problemă cu spațiile dintre ele.\n\nCererea vine pe site, se mută în email, de acolo într-un tabel, apoi pe WhatsApp. De fiecare dată o rescrie cineva de mână. De fiecare dată se poate pierde ceva.\n\nUn ecosistem înseamnă un singur flux, definit o dată:\n\n• cererea intră o singură dată;\n• ajunge singură la omul potrivit;\n• clientul vede unde a ajuns;\n• tu vezi totul într-un loc.\n\nȘi încă un lucru: fluxul se construiește pe firma ta, nu firma ta pe un șablon. O clinică, un producător și un magazin nu lucrează la fel.\n\nÎn postările următoare arătăm cum arată asta la proiecte pe care le-am construit.",
-     "hashtaguri": "#ecosistemdigital #automatizari #softwarepersonalizat #fluxdelucru #IMM #VITIM"},
-    {"slug": "e2-hikevet", "eticheta": "Proiect · HiKeVet", "captura": "hikevet-platforma-abonamente-clinica-veterinara", "site": "hikevet.com",
-     "hook": ["O clinică veterinară.", "O singură platformă."],
-     "inainte": {"cipuri": ["Abonamente", "Contracte", "Programări", "Fișe", "Emailuri"], "text": "Erau în mai multe locuri, cu mult lucru manual."},
-     "construit": "O platformă proprie, gândită după fluxul real al clinicii.",
-     "flux": {"titlu": "Fluxul", "pasi": ["Proprietarul își alege abonamentul", "Semnează contractul digital", "Își urmărește animalul din cont", "Medicii lucrează din panoul lor"]},
-     "rezultat": "Abonamente, contracte, programări și fișe: dintr-o singură platformă.",
-     "text": "HiKeVet este o clinică veterinară. Abonamentele pentru animale, contractele, programările și comunicarea cu proprietarii se făceau în mai multe locuri și cereau mult lucru manual.\n\nAm construit o platformă proprie, gândită după fluxul real al clinicii:\n\n• proprietarul își alege abonamentul;\n• semnează digital contractul;\n• își urmărește animalul din contul lui;\n• medicii lucrează dintr-un panou dedicat.\n\nAcum abonamentele, contractele, programările, fișele animalelor și comunicarea cu proprietarii sunt gestionate dintr-o singură platformă.\n\nNu am pornit de la un program gata făcut. Am pornit de la cum lucrează clinica.",
-     "hashtaguri": "#studiudecaz #HiKeVet #clinicaveterinara #softwarepersonalizat #ecosistemdigital #VITIM"},
-    {"slug": "e3-podreg", "eticheta": "Proiect · Podreg", "captura": "podreg-configurator-si-ofertare-automata", "site": "podreg.ro",
-     "hook": ["Cerere de ofertă,", "fără schimb de mesaje"],
-     "inainte": {"cipuri": ["Telefoane", "Emailuri", "Întrebări", "Calcule"], "text": "Fiecare cerere însemna discuții și calcule manuale."},
-     "construit": "Un configurator pe site, care adună exact datele necesare.",
-     "flux": {"titlu": "Fluxul", "pasi": ["Clientul își configurează produsul", "Cererea vine cu toate datele", "Pașii de ofertare sunt automatizați"]},
-     "rezultat": "Cererile ajung structurate, cu datele necesare pentru preț.",
-     "text": "La Podreg, fiecare cerere de ofertă presupunea discuții și calcule manuale înainte ca firma să poată trimite un preț.\n\nAm construit un configurator pe site: clientul își configurează singur produsul, iar cererea de ofertă vine cu toate datele necesare. Pașii de ofertare sunt automatizați.\n\nCe s-a schimbat: cererile ajung structurate, cu datele de care firma are nevoie pentru preț, fără schimb de mesaje înainte.\n\nUn configurator nu e un formular mai lung. E fluxul de ofertare al firmei, pus pe site.",
-     "hashtaguri": "#studiudecaz #Podreg #configurator #ofertare #automatizari #VITIM"},
-    {"slug": "e4-dental-arena", "eticheta": "Proiect · Dental Arena", "captura": "dental-arena-site-si-crm", "site": "dentalarena.ro",
-     "hook": ["Două clinici.", "Un singur loc."],
-     "inainte": {"cipuri": ["Cristești", "Luduș", "Telefoane", "Cereri"], "text": "Două locații, fiecare cu programul și programările ei."},
-     "construit": "Un site nou, legat de un CRM în care lucrează echipa.",
-     "flux": {"titlu": "Fluxul", "pasi": ["Pacientul alege ora liberă", "Sau cere să fie sunat", "Programarea ajunge direct la echipă"]},
-     "rezultat": "Programările din ambele clinici, într-un singur loc.",
-     "text": "Dental Arena lucrează în două locații, Cristești și Luduș. Clinica avea nevoie de un site care să ducă pacientul direct spre programare și de un singur loc în care echipa să vadă programările și cererile.\n\nAm construit site-ul de la zero și un CRM legat de el:\n\n• pacientul alege ora liberă la clinica dorită sau cere să fie sunat;\n• programarea ajunge direct la echipă;\n• medicul vede înainte de consultație ce a răspuns pacientul la întrebarea „Cum vă simțiți când vă gândiți la dentist?”.\n\nPacienții își aleg singuri ora, iar programările și cererile din ambele clinici ajung într-un singur loc.",
-     "hashtaguri": "#studiudecaz #DentalArena #CRM #programarionline #ecosistemdigital #VITIM"},
-    {"slug": "e5-local-mures", "eticheta": "Proiect propriu · Local Mureș", "captura": "localmures-ecosistem-digital-local", "site": "localmures.ro",
-     "hook": ["Un panou.", "Trei locuri în care apari."],
-     "inainte": {"cipuri": ["Website", "Aplicație", "Display-uri"], "text": "Trei canale care, de obicei, se actualizează separat."},
-     "construit": "Website, aplicație și rețea de display-uri, legate între ele.",
-     "flux": {"titlu": "Fluxul", "pasi": ["Conținutul se scrie o dată", "Apare pe website", "Apare în aplicație", "Apare pe display-uri"]},
-     "rezultat": "Același conținut peste tot, dintr-un singur panou.",
-     "text": "Local Mureș este proiectul nostru propriu, pentru afacerile locale din județul Mureș: un loc comun în care să fie găsite și promovate, online și în spațiile prin care trec oamenii.\n\nL-am construit ca un ecosistem: website, aplicație și rețea de display-uri, legate între ele și administrate dintr-un singur loc.\n\nConținutul se scrie o dată și apare peste tot. Website-ul, aplicația și display-urile primesc același conținut, actualizat dintr-un singur panou.\n\nAsta înseamnă pentru noi un ecosistem: nu trei proiecte, ci unul singur cu trei ieșiri.",
-     "hashtaguri": "#LocalMures #ecosistemdigital #afacerilocale #Mures #softwarepersonalizat #VITIM"}
+    {
+      "slug": "e1-ecosistem",
+      "eticheta": "De ce un ecosistem",
+      "hook": [
+        "Șase programe care",
+        "nu vorbesc între ele?"
+      ],
+      "inainte": {
+        "cipuri": [
+          "Email",
+          "Excel",
+          "WhatsApp",
+          "Telefon",
+          "Hârtii",
+          "Site"
+        ],
+        "text": "Aceeași informație, rescrisă de mână în fiecare."
+      },
+      "flux": {
+        "titlu": "Un ecosistem",
+        "pasi": [
+          "Cererea intră o singură dată",
+          "Ajunge singură la omul potrivit",
+          "Clientul vede unde a ajuns",
+          "Tu vezi totul într-un loc"
+        ]
+      },
+      "rezultat": "Un flux bine definit. Făcut pe firma ta, nu pe un șablon.",
+      "text": "Cele mai multe firme nu au o problemă cu programele. Au o problemă cu spațiile dintre ele.\n\nCererea vine pe site, se mută în email, de acolo într-un tabel, apoi pe WhatsApp. De fiecare dată o rescrie cineva de mână. De fiecare dată se poate pierde ceva.\n\nUn ecosistem înseamnă un singur flux, definit o dată:\n\n• cererea intră o singură dată;\n• ajunge singură la omul potrivit;\n• clientul vede unde a ajuns;\n• tu vezi totul într-un loc.\n\nȘi încă un lucru: fluxul se construiește pe firma ta, nu firma ta pe un șablon. O clinică, un producător și un magazin nu lucrează la fel.\n\nÎn postările următoare arătăm cum arată asta la proiecte pe care le-am construit.",
+      "hashtaguri": "#ecosistemdigital #automatizari #softwarepersonalizat #fluxdelucru #IMM #VITIM"
+    },
+    {
+      "slug": "e2-hikevet",
+      "eticheta": "Proiect · HiKeVet",
+      "captura": "hikevet-platforma-abonamente-clinica-veterinara",
+      "site": "hikevet.ro",
+      "hook": [
+        "O clinică veterinară.",
+        "O singură platformă."
+      ],
+      "inainte": {
+        "cipuri": [
+          "Abonamente",
+          "Contracte",
+          "Programări",
+          "Fișe",
+          "Emailuri"
+        ],
+        "text": "Erau în mai multe locuri, cu mult lucru manual."
+      },
+      "construit": "O platformă proprie: site, abonamente, contracte, cont de client.",
+      "flux": {
+        "titlu": "Fluxul",
+        "pasi": [
+          "Proprietarul își alege abonamentul",
+          "Semnează contractul digital",
+          "Își urmărește animalul din cont",
+          "Echipa lucrează din panoul ei"
+        ]
+      },
+      "rezultat": "Abonamente, contracte, programări și fișe: dintr-o singură platformă.",
+      "text": "HiKeVet este o clinică veterinară din Târgu Mureș. Abonamentele pentru animale, contractele, programările și comunicarea cu proprietarii se făceau în mai multe locuri și cereau mult lucru manual.\n\nAm construit o platformă proprie, gândită după fluxul real al clinicii:\n\n• proprietarul își alege abonamentul;\n• semnează digital contractul;\n• își urmărește animalul din contul lui;\n• echipa clinicii lucrează dintr-un panou dedicat.\n\nSite-ul public face parte din aceeași platformă și este în română, engleză și maghiară.\n\nNu am pornit de la un program gata făcut. Am pornit de la cum lucrează clinica.",
+      "hashtaguri": "#studiudecaz #HiKeVet #clinicaveterinara #softwarepersonalizat #ecosistemdigital #VITIM"
+    },
+    {
+      "slug": "e3-podreg",
+      "eticheta": "Proiect · Podreg",
+      "captura": "podreg-configurator-si-ofertare-automata",
+      "site": "podreg.ro",
+      "hook": [
+        "Cerere de ofertă,",
+        "fără schimb de mesaje"
+      ],
+      "inainte": {
+        "cipuri": [
+          "Telefoane",
+          "Emailuri",
+          "Întrebări",
+          "Calcule"
+        ],
+        "text": "Fiecare cerere însemna discuții și calcule manuale."
+      },
+      "construit": "Un configurator pe site, care adună exact datele necesare.",
+      "flux": {
+        "titlu": "Fluxul",
+        "pasi": [
+          "Clientul își configurează produsul",
+          "Cererea vine cu toate datele",
+          "Pașii de ofertare sunt automatizați"
+        ]
+      },
+      "rezultat": "Cererile ajung structurate, cu datele necesare pentru preț.",
+      "text": "La Podreg, fiecare cerere de ofertă presupunea discuții și calcule manuale înainte ca firma să poată trimite un preț.\n\nAm construit un configurator pe site: clientul își configurează singur produsul, iar cererea de ofertă vine cu toate datele necesare. Pașii de ofertare sunt automatizați.\n\nCe s-a schimbat: cererile ajung structurate, cu datele de care firma are nevoie pentru preț, fără schimb de mesaje înainte.\n\nUn configurator nu e un formular mai lung. E fluxul de ofertare al firmei, pus pe site.",
+      "hashtaguri": "#studiudecaz #Podreg #configurator #ofertare #automatizari #VITIM"
+    },
+    {
+      "slug": "e4-dental-arena",
+      "eticheta": "Proiect · Dental Arena",
+      "captura": "dental-arena-site-si-crm",
+      "site": "dentalarena.ro",
+      "hook": [
+        "Două clinici.",
+        "Un singur loc."
+      ],
+      "inainte": {
+        "cipuri": [
+          "Cristești",
+          "Luduș",
+          "Telefoane",
+          "Cereri"
+        ],
+        "text": "Două locații, fiecare cu programul și programările ei."
+      },
+      "construit": "Un site nou, legat de un CRM în care lucrează echipa.",
+      "flux": {
+        "titlu": "Fluxul",
+        "pasi": [
+          "Pacientul alege ora liberă",
+          "Sau cere să fie sunat",
+          "Programarea ajunge direct la echipă"
+        ]
+      },
+      "rezultat": "Programările din ambele clinici, într-un singur loc.",
+      "text": "Dental Arena lucrează în două locații, Cristești și Luduș. Clinica avea nevoie de un site care să ducă pacientul direct spre programare și de un singur loc în care echipa să vadă programările și cererile.\n\nAm construit site-ul de la zero și un CRM legat de el:\n\n• pacientul alege ora liberă la clinica dorită sau cere să fie sunat;\n• programarea ajunge direct la echipă;\n• medicul vede înainte de consultație ce a răspuns pacientul la întrebarea „Cum vă simțiți când vă gândiți la dentist?”.\n\nPacienții își aleg singuri ora, iar programările și cererile din ambele clinici ajung într-un singur loc.",
+      "hashtaguri": "#studiudecaz #DentalArena #CRM #programarionline #ecosistemdigital #VITIM"
+    },
+    {
+      "slug": "e5-local-mures",
+      "eticheta": "Proiect propriu · Local Mureș",
+      "captura": "localmures-ecosistem-digital-local",
+      "site": "localmures.ro",
+      "hook": [
+        "Un panou.",
+        "Trei locuri în care apari."
+      ],
+      "inainte": {
+        "cipuri": [
+          "Website",
+          "Aplicație",
+          "Display-uri"
+        ],
+        "text": "Trei canale care, de obicei, se actualizează separat."
+      },
+      "construit": "Website, aplicație și rețea de display-uri, legate între ele.",
+      "flux": {
+        "titlu": "Fluxul",
+        "pasi": [
+          "Conținutul se scrie o dată",
+          "Apare pe website",
+          "Apare în aplicație",
+          "Apare pe display-uri"
+        ]
+      },
+      "rezultat": "Același conținut peste tot, dintr-un singur panou.",
+      "text": "Local Mureș este proiectul nostru propriu, pentru afacerile locale din județul Mureș: un loc comun în care să fie găsite și promovate, online și în spațiile prin care trec oamenii.\n\nL-am construit ca un ecosistem: website, aplicație și rețea de display-uri, legate între ele și administrate dintr-un singur loc.\n\nConținutul se scrie o dată și apare peste tot. Website-ul, aplicația și display-urile primesc același conținut, actualizat dintr-un singur panou.\n\nAsta înseamnă pentru noi un ecosistem: nu trei proiecte, ci unul singur cu trei ieșiri.",
+      "hashtaguri": "#LocalMures #ecosistemdigital #afacerilocale #Mures #softwarepersonalizat #VITIM"
+    },
+    {
+      "slug": "e6-pet-market",
+      "eticheta": "Proiect · Pet Market",
+      "captura": "pet-market-magazin-online-pe-platforma-proprie",
+      "site": "pet-market.ro",
+      "hook": [
+        "Magazin online mutat.",
+        "Aceleași adrese."
+      ],
+      "inainte": {
+        "cipuri": [
+          "WordPress",
+          "WooCommerce",
+          "Module",
+          "Reguli"
+        ],
+        "text": "Un magazin crescut în timp, din multe module adăugate."
+      },
+      "construit": "Magazinul, reconstruit pe o platformă proprie.",
+      "flux": {
+        "titlu": "Fluxul unei comenzi",
+        "pasi": [
+          "Clientul comandă pe site",
+          "Comanda pleacă spre curier din admin",
+          "Numărul de expediție se întoarce singur",
+          "Clientul este anunțat pe email"
+        ]
+      },
+      "rezultat": "Produse, comenzi și livrări: dintr-un singur loc.",
+      "text": "Pet Market este un magazin online pentru animale de companie. Rula pe WordPress și WooCommerce, cu multe module adăugate în timp.\n\nL-am reconstruit pe o platformă proprie:\n\n• catalogul și conturile clienților au fost preluate din magazinul vechi;\n• adresele paginilor au rămas aceleași sau duc automat spre cele noi;\n• produsele cu rețetă se văd, dar nu se pot comanda online;\n• comanda pleacă spre curier din admin, iar numărul de expediție și starea livrării se întorc singure.\n\nCând muți un magazin, cel mai ușor de pierdut sunt adresele pe care Google le știe deja. De aceea au fost primul lucru pe care l-am păstrat.",
+      "hashtaguri": "#studiudecaz #PetMarket #magazinonline #ecommerce #softwarepersonalizat #VITIM"
+    }
   ]
 }
