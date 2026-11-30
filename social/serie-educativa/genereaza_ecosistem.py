@@ -18,7 +18,7 @@ def E(text: str) -> str:
     """Text pentru pagină; cratima din „dintr-o”, „într-un” nu se rupe la capăt de rând."""
     return _E(text).replace("tr-", "tr\u2011")
 
-DATE = json.loads((AICI / "ecosistem.json").read_text(encoding="utf-8"))
+DATE = json.loads((AICI / (sys.argv[2] if len(sys.argv) > 2 else "ecosistem.json")).read_text(encoding="utf-8"))
 ALBASTRU = "linear-gradient(160deg,#5a8cef 0%,#3f6fd6 55%,#2f57b3 100%)"
 # așezarea cipurilor „înainte”: (stânga %, sus px, rotație grade), ca să pară împrăștiate
 LOCURI = [(0, 0, -5), (36, 122, 4), (8, 244, 3), (42, 366, -5), (2, 488, 5), (30, 610, -3)]

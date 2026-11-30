@@ -1,0 +1,132 @@
+{
+  "serie": "Pe înțelesul firmei",
+  "primul_numar": 7,
+  "episoade": [
+    {
+      "slug": "07-flux-cerere",
+      "hook": "Ce se întâmplă cu o cerere după „Trimite”?",
+      "puncte": [
+        [
+          "Cine o primește",
+          "O cerere fără un nume pe ea e a nimănui. Stabilește un singur responsabil."
+        ],
+        [
+          "În cât timp",
+          "Hotărăște un termen de răspuns și fă-l vizibil pentru toată echipa."
+        ],
+        [
+          "Unde rămâne",
+          "Într-un singur loc, cu istoricul ei. Nu în emailul unui coleg."
+        ]
+      ],
+      "concluzie": "Un flux e răspunsul la trei întrebări: cine, când și unde.",
+      "text": "Clientul completează formularul și apasă „Trimite”. Ce se întâmplă după?\n\nÎn multe firme, răspunsul sincer este „depinde cine vede emailul”.\n\nUn flux de lucru nu e ceva complicat. E răspunsul, stabilit dinainte, la trei întrebări:\n\n1. Cine primește cererea? Un om anume, nu „biroul”.\n2. În cât timp răspunde? Un termen pe care îl știe toată echipa.\n3. Unde rămâne? Într-un singur loc, cu tot istoricul ei.\n\nAbia după ce ai aceste răspunsuri merită să vorbim despre programe.",
+      "hashtaguri": "#fluxdelucru #procese #ecosistemdigital #IMM #organizare #VITIM"
+    },
+    {
+      "slug": "08-tabelul",
+      "hook": "Tabelul acela nu mai ține pasul",
+      "puncte": [
+        [
+          "Îl știe un singur om",
+          "Dacă lipsește el, nimeni nu mai știe ce este la zi."
+        ],
+        [
+          "Are mai multe versiuni",
+          "„final”, „final2”, „final_bun”: nimeni nu e sigur care e cel corect."
+        ],
+        [
+          "Nu te anunță",
+          "Un tabel nu îți spune că o ofertă așteaptă de o săptămână."
+        ]
+      ],
+      "concluzie": "Tabelul e bun la calcule. Nu la urmărit oameni și termene.",
+      "text": "Aproape orice firmă a pornit cu un tabel. E normal: e la îndemână și face treaba la început.\n\nTrei semne că l-ați depășit:\n\n1. Îl înțelege un singur om. Când lipsește, se oprește tot.\n2. Există mai multe versiuni și nimeni nu știe sigur care e cea bună.\n3. Nu vă anunță nimic: o ofertă poate aștepta o săptămână fără să observe cineva.\n\nTabelul rămâne foarte bun la calcule. Pentru urmărit cereri, oameni și termene e nevoie de altceva.",
+      "hashtaguri": "#Excel #CRM #procese #organizare #IMM #VITIM"
+    },
+    {
+      "slug": "09-raft-sau-masura",
+      "hook": "Program la raft sau pe măsură?",
+      "puncte": [
+        [
+          "La raft",
+          "Bun când firma ta lucrează la fel ca celelalte din domeniu."
+        ],
+        [
+          "Pe măsură",
+          "Merită când felul tău de lucru este chiar avantajul tău."
+        ],
+        [
+          "Întrebarea corectă",
+          "Te adaptezi tu la program sau programul la tine?"
+        ]
+      ],
+      "concluzie": "Nu există un răspuns bun pentru toți. Există unul bun pentru firma ta.",
+      "text": "Program gata făcut sau făcut pe firmă? Nu există un răspuns bun pentru toată lumea.\n\nUn program la raft e alegerea bună când lucrați la fel ca majoritatea firmelor din domeniu: e mai ieftin și îl aveți mâine.\n\nUnul făcut pe măsură merită când felul vostru de lucru este chiar motivul pentru care clienții vă aleg. Atunci nu vreți să vă schimbați procesul ca să încapă într-un program.\n\nÎntrebarea de pus la început: ne adaptăm noi la program sau programul la noi?\n\nDe multe ori răspunsul e la mijloc: un program existent, legat de câteva piese făcute special.",
+      "hashtaguri": "#softwarepersonalizat #digitalizare #procese #IMM #ecosistemdigital #VITIM"
+    },
+    {
+      "slug": "10-asistent-pe-site",
+      "hook": "Un asistent pe site nu e un om",
+      "puncte": [
+        [
+          "Ce poate",
+          "Răspunde la orice oră la întrebările care se repetă, din informațiile firmei."
+        ],
+        [
+          "Ce nu poate",
+          "Nu decide în locul tău și nu trebuie să inventeze ce nu știe."
+        ],
+        [
+          "Când cheamă un om",
+          "La o cerere serioasă, ia datele și o dă mai departe echipei."
+        ]
+      ],
+      "concluzie": "Un asistent bun știe când să spună: „vă sună un coleg”.",
+      "text": "Un asistent pe site nu înlocuiește un om. Și e în regulă.\n\nCe poate face bine: să răspundă la orice oră la întrebările care se repetă (program, servicii, cum se face o programare), din informațiile firmei.\n\nCe nu trebuie să facă: să decidă în locul vostru sau să inventeze un răspuns când nu îl știe.\n\nCe îl face cu adevărat util: știe când să se oprească. La o cerere serioasă, ia datele omului și o dă mai departe echipei.\n\nAșa am construit și VITIM AI: răspunde din datele firmei, iar deciziile rămân la oameni.",
+      "hashtaguri": "#asistentAI #VITIMAI #chatbot #serviciiclienti #IMM #VITIM"
+    },
+    {
+      "slug": "11-cum-incepem",
+      "hook": "Nu începem cu codul",
+      "puncte": [
+        [
+          "Analizăm",
+          "Întâi înțelegem cum lucrează firma: cine face ce și unde se pierde timp."
+        ],
+        [
+          "Construim și integrăm",
+          "Legăm ce există deja cu ce lipsește, ca să lucreze împreună."
+        ],
+        [
+          "Administrăm",
+          "După lansare rămânem: întreținem, măsurăm și îmbunătățim."
+        ]
+      ],
+      "concluzie": "Un proiect bun începe cu întrebări, nu cu ecrane.",
+      "text": "Când începem un proiect, primele zile nu au nimic de-a face cu programarea.\n\nÎntâi analizăm: cum lucrează firma, cine face ce, unde se pierde timp. Abia apoi construim și integrăm, adică legăm ce aveți deja cu ce lipsește, ca să lucreze împreună.\n\nDupă lansare nu plecăm: administrăm și optimizăm ce am construit.\n\nAnalizăm, construim, integrăm, administrăm, optimizăm. În ordinea asta.",
+      "hashtaguri": "#cumlucram #procese #softwarepersonalizat #ecosistemdigital #TarguMures #VITIM"
+    },
+    {
+      "slug": "12-inainte-de-concediu",
+      "hook": "Pleci în concediu? Trei verificări",
+      "puncte": [
+        [
+          "Backup-ul",
+          "Verifică data ultimei copii reușite, nu doar că este pornit."
+        ],
+        [
+          "Răspunsul automat",
+          "Spune când revii și cui se poate scrie până atunci."
+        ],
+        [
+          "Accesul",
+          "Cineva de încredere trebuie să poată intra în conturile importante."
+        ]
+      ],
+      "concluzie": "Zece minute înainte de plecare, pentru un concediu liniștit.",
+      "text": "Înainte să închideți biroul de sărbători, trei verificări care durează zece minute:\n\n1. Backup-ul. Nu dacă e pornit, ci când a reușit ultima dată.\n2. Răspunsul automat la email: când reveniți și cui se poate scrie până atunci.\n3. Accesul. Dacă apare o urgență, cineva de încredere trebuie să poată intra în conturile importante.\n\nSărbători liniștite!",
+      "hashtaguri": "#concediu #backup #securitateIT #ITpentrufirme #IMM #VITIM"
+    }
+  ]
+}

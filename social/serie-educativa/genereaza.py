@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generează proiectele video (HyperFrames) și paginile de carusel ale seriei educative VITIM.
 
-Folosire:  python3 genereaza.py <folder-de-lucru>
+Folosire:  python3 genereaza.py <folder-de-lucru> [fisier.json]   (implicit episoade.json)
 Pentru fiecare episod din episoade.json scrie <folder>/<slug>/ (proiect video 1080x1920) și <folder>/<slug>/carusel.html.
 """
 import html
@@ -12,7 +12,7 @@ from pathlib import Path
 
 AICI = Path(__file__).resolve().parent
 RADACINA = AICI.parent.parent
-DATE = json.loads((AICI / "episoade.json").read_text(encoding="utf-8"))
+DATE = json.loads((AICI / (sys.argv[2] if len(sys.argv) > 2 and Path(sys.argv[0]).name == "genereaza.py" else "episoade.json")).read_text(encoding="utf-8"))
 E = html.escape
 
 CSS_BAZA = """
@@ -195,7 +195,7 @@ h2.end{{font-size:96px;line-height:1.08}}
 
 def main() -> None:
     lucru = Path(sys.argv[1]).resolve()
-    for nr, ep in enumerate(DATE["episoade"], 1):
+    for nr, ep in enumerate(DATE["episoade"], DATE.get("primul_numar", 1)):
         tinta = lucru / ep["slug"]
         video(ep, nr, tinta)
         carusel(ep, nr, tinta)

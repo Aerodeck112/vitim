@@ -1,0 +1,36 @@
+{
+  "serie": "Ecosistem, nu bucăți",
+  "episoade": [
+    {
+      "slug": "e7-another-world-cluj",
+      "eticheta": "Proiect · Another World Cluj",
+      "captura": "another-world-cluj-site-si-rezervari",
+      "site": "anotherworldcluj.ro",
+      "hook": [
+        "Rezervarea se face",
+        "direct pe site"
+      ],
+      "inainte": {
+        "cipuri": [
+          "Aniversări",
+          "Prieteni",
+          "Familii",
+          "Companii"
+        ],
+        "text": "Patru feluri de grupuri, fiecare cu alte întrebări."
+      },
+      "construit": "Un site construit în jurul rezervării online.",
+      "flux": {
+        "titlu": "Fluxul",
+        "pasi": [
+          "Vizitatorul alege experiența",
+          "Alege ziua și ora",
+          "Primește confirmarea pe e-mail"
+        ]
+      },
+      "rezultat": "Vizitatorii rezervă singuri, online.",
+      "text": "Another World Cluj este o arenă de realitate virtuală din Cluj-Napoca. Avea nevoie de un site care să explice clar experiența pentru fiecare tip de grup (aniversări, prieteni, familii, companii) și să ducă vizitatorul direct spre rezervare.\n\nAm construit site-ul de la zero, cu rezervarea online în centrul lui:\n\n• vizitatorul alege experiența, ziua și ora;\n• primește confirmarea pe e-mail;\n• pentru aniversări și team building trimite o cerere cu detaliile grupului și primește oferta pe e-mail.\n\nVizitatorii rezervă singuri, online, iar cererile pentru evenimente ajung la echipă cu detaliile necesare pentru ofertă.",
+      "hashtaguri": "#studiudecaz #AnotherWorldCluj #rezervarionline #VR #ClujNapoca #VITIM"
+    }
+  ]
+}
