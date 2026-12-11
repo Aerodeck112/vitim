@@ -54,14 +54,41 @@ $recover = [
     ['calendar', 'Programări ratate', 'Reprogramare propusă automat.', 'req'],
     ['refresh', 'Reînnoiri', 'Abonamente și contracte care expiră.', 'req'],
 ];
-$intOk = [['WordPress', 'modul VITIM'], ['WooCommerce', 'comenzi, produse, coș'], ['Website (orice platformă)', 'cod de instalare'], ['Email', 'SMTP: adresa firmei, inclusiv Gmail și Microsoft 365'], ['WhatsApp Business', 'contul firmei'], ['SMS', 'furnizor românesc']];
-$intReq = ['Gmail și Outlook (căsuța de email)', 'Google Calendar', 'Microsoft 365', 'Facebook și Instagram', 'Google Ads', 'GA4', 'SmartBill', 'Oblio', 'CRM existent', 'ERP', 'API custom'];
+$intOk = [['WordPress', 'modul VITIM'], ['WooCommerce', 'comenzi, produse, coș'], ['Website (orice platformă)', 'cod de instalare'], ['Site-uri Laravel și PHP', 'conector VITIM: chat, formulare, monitorizare'], ['Email', 'SMTP: adresa firmei, inclusiv Gmail și Microsoft 365'], ['WhatsApp Business', 'contul firmei'], ['SMS', 'furnizor românesc']];
+$intReq = ['Gmail și Outlook (căsuța de email)', 'Google Calendar', 'Microsoft 365', 'Facebook și Instagram (mesaje)', 'Facebook și Instagram (citirea postărilor)', 'Google Drive (materiale pentru postări)', 'Google Ads', 'GA4', 'SmartBill', 'Oblio', 'CRM existent', 'ERP', 'API custom'];
 $log = [
     ['14:32', 'Sales AI a creat lead-ul', 'Popescu Logistic · Mentenanță IT'],
     ['14:33', 'Email trimis', 'Confirmare cerere + întrebări pentru ofertă'],
     ['14:35', 'Oferta a fost deschisă', 'de 2 ori, de pe telefon'],
     ['15:02', 'CRM actualizat', 'Etapa: Ofertă · valoare 4.500 RON'],
     ['17:30', 'Follow-up programat', 'mâine, 10:00'],
+];
+$agents = [
+    ['headset', 'Asistentul de pe site', 'Răspunde vizitatorilor din informațiile firmei, preia datele și predă conversația unui om când e nevoie.', 'ok'],
+    ['search', 'Documentaristul', 'Citește site-ul firmei, ca asistentul și ceilalți agenți să lucreze cu informații la zi.', 'ok'],
+    ['trending', 'Specialistul SEO', 'Verifică zilnic site-ul și, pe WordPress, repară singur problemele obișnuite, o dată pe săptămână.', 'ok'],
+    ['shield', 'Paznicul', 'Securitate și actualizări: pluginuri actualizate noaptea, cu backup înainte și verificare după.', 'ok'],
+    ['hard-drive', 'Arhivarul', 'Urmărește backup-urile site-ului și anunță când unul nu reușește.', 'ok'],
+    ['megaphone', 'Agentul de social media', 'Scrie planul săptămânii, câte o postare pe zi, din datele reale ale firmei. Tu aprobi și publici.', 'ok'],
+    ['message', 'Seniorul audio', 'Pune voce în limba română, muzică și efecte peste video-urile pentru rețelele sociale.', 'req'],
+    ['send', 'Curierul', 'Trimite campaniile și mesajele automate pe email, SMS și WhatsApp.', 'ok'],
+    ['eye', 'Agentul de monitorizare', 'Anunță echipa VITIM când un site nu mai răspunde, un backup eșuează sau un certificat expiră.', 'ok'],
+];
+$care = [
+    ['Audit zilnic al site-ului', ['SEO', 'securitate', 'cerințe legale', 'vizibilitate în asistenții AI', 'pași „cum rezolvi”'], 'ok'],
+    ['Pilot automat SEO (WordPress)', ['titluri și descrieri', 'sitemap', 'text alternativ la imagini', 'date structurate', 'rezumat pentru asistenții AI'], 'ok'],
+    ['Actualizări automate (WordPress)', ['o dată pe săptămână, noaptea', 'backup înainte', 'verificare după', 'fără backup nu se actualizează nimic'], 'ok'],
+    ['Monitorizare', ['site care nu mai raportează', 'backup eșuat', 'HTTPS și certificate', 'alertă imediată', 'rezumat zilnic pentru echipa VITIM'], 'ok'],
+    ['Cookie-uri și formulare', ['banner de consimțământ', 'acord înregistrat', 'formulare de abonare', 'cereri din formulare, direct în panou'], 'ok'],
+    ['Raportul site-ului', ['scoruri pe înțelesul tău', 'ce e în lucru la echipa VITIM', 'ce s-a rezolvat', 'lucrările făcute'], 'ok'],
+];
+$social = [
+    ['calendar', 'Plan săptămânal', 'Câte o postare pe zi: text pentru Facebook și Instagram, hashtaguri, ideea de fotografie și scenariul unui video scurt.', 'ok'],
+    ['edit', 'Ciorne pe care le aprobi', 'Citești, corectezi, ceri altă variantă („mai scurt”, „despre livrare”) și aprobi. Publicarea o faci din contul firmei.', 'ok'],
+    ['image', 'Editor foto', 'Încadrezi fotografia, alegi formatul și pui titlul peste ea, în culoarea firmei. Descarci imaginea gata de urcat.', 'ok'],
+    ['monitor', 'Editor video', 'Scene cu text, fotografii sau clipuri, tranziții și muzică. Video-ul se montează în browser și se descarcă.', 'ok'],
+    ['search', 'Cercetare pe paginile firmei', 'Agentul citește postările deja publicate pe Facebook și Instagram și strânge fotografiile din site, ca să scrie în stilul firmei.', 'req'],
+    ['cloud', 'Materiale din Google Drive', 'Pui fotografiile și clipurile într-un folder al firmei, iar agentul le folosește la postări.', 'req'],
 ];
 $ask = ['Câte lead-uri au venit săptămâna asta?', 'Ce clienți trebuie sunați azi?', 'Ce oferte nu au primit răspuns?', 'Care sunt cele mai importante oportunități?', 'Trimite follow-up clienților care nu au răspuns.'];
 
@@ -84,6 +111,44 @@ echo View::partial('site/partials/page_hero', [
       <p class="pf-legend"><?= $badge('ok') ?> funcționează acum <?= $badge('req') ?> implementăm pentru firma ta <?= $badge('dev') ?> urmează în platformă</p>
     </div>
     <div data-reveal data-delay="100"><?= View::partial('site/partials/ai_dashboard') ?></div>
+  </div>
+</section>
+
+<section class="section bg-alt" id="agenti">
+  <div class="container">
+    <div class="section-head" data-reveal><span class="eyebrow">Ce face VITIM AI acum</span><h2>Un birou de agenți, fiecare cu treaba lui</h2>
+      <p>În panou, fiecare agent are biroul lui și răspunde de un singur lucru. Vezi dintr-o privire cine lucrează, cine te așteaptă pe tine și ce este în grija echipei VITIM.</p></div>
+    <div class="recover">
+      <?php foreach ($agents as $i => [$ic, $t, $d, $st]): ?>
+      <div class="rec" data-reveal data-delay="<?= ($i % 3) * 70 ?>"><?= icon($ic) ?><h3><?= e($t) ?></h3><p><?= e($d) ?></p><?= $badge($st) ?></div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="site-administrat">
+  <div class="container">
+    <div class="section-head" data-reveal><span class="eyebrow">Site-ul firmei</span><h2>Site-ul tău, verificat zilnic și îngrijit fără să ceri</h2>
+      <p>VITIM AI nu se oprește la conversații. Verifică site-ul în fiecare zi, repară ce se poate repara automat și anunță echipa VITIM când e nevoie de un om.</p></div>
+    <div class="inds">
+      <?php foreach ($care as $i => [$n, $items, $st]): ?>
+      <div class="ind" data-reveal data-delay="<?= ($i % 3) * 70 ?>"><h3><?= e($n) ?></h3><ul><?php foreach ($items as $it): ?><li><?= e($it) ?></li><?php endforeach; ?></ul><p style="margin:14px 0 0"><?= $badge($st) ?></p></div>
+      <?php endforeach; ?>
+    </div>
+    <p class="demo-note" style="margin-top:18px">Reparațiile și actualizările automate funcționează pe site-urile WordPress administrate de VITIM. Pe celelalte site-uri, auditul arată pașii de făcut, iar echipa VITIM îi aplică. Recomandarea de către asistenții AI nu se poate garanta; datele doar îi ajută să găsească informații corecte despre firmă.</p>
+  </div>
+</section>
+
+<section class="section bg-alt" id="social-media">
+  <div class="container">
+    <div class="section-head" data-reveal><span class="eyebrow">Social media</span><h2>Postări pentru fiecare zi, scrise din datele firmei tale</h2>
+      <p>Agentul de social media pregătește planul săptămânii și materialele. Nu inventează prețuri, reduceri sau rezultate, iar nimic nu se publică fără aprobarea ta.</p></div>
+    <div class="recover">
+      <?php foreach ($social as $i => [$ic, $t, $d, $st]): ?>
+      <div class="rec" data-reveal data-delay="<?= ($i % 3) * 70 ?>"><?= icon($ic) ?><h3><?= e($t) ?></h3><p><?= e($d) ?></p><?= $badge($st) ?></div>
+      <?php endforeach; ?>
+    </div>
+    <p class="demo-note" style="margin-top:18px">Publicarea automată pe Facebook, Instagram și TikTok nu este inclusă: postările aprobate le publici din contul firmei. Vocea în limba română, cercetarea pe paginile firmei și legătura cu Google Drive le configurează echipa VITIM, la cerere.</p>
   </div>
 </section>
 

@@ -41,10 +41,10 @@ final class ProjectSync
                 $row['result'] = $p['result'] ?? null;
             }
             $alt = 'Site-ul ' . ($p['site'] ?: $p['client']) . ' (' . $p['client'] . ')';
-            if ($c = self::image($p['slug'] . '.webp', $alt . ' pe calculator')) {
+            if ($c = self::image($p['slug'] . ($p['shot'] ?? '') . '.webp', $alt . ' pe calculator')) {
                 $row['cover'] = $c;
             }
-            if ($c = self::image($p['slug'] . '-m.webp', $alt . ' pe telefon')) {
+            if ($c = self::image($p['slug'] . ($p['shot'] ?? '') . '-m.webp', $alt . ' pe telefon')) {
                 $row['cover_mobile'] = $c;
             }
             $id = DB::val('SELECT id FROM projects WHERE slug = ?', [$p['slug']]);

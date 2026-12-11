@@ -1,5 +1,24 @@
 # Istoric versiuni
 
+## 1.13.0 — VITIM AI la zi și proiecte noi
+
+- **Pagina VITIM AI**, trei secțiuni noi despre ce face platforma acum:
+  - **biroul cu agenți**: asistentul de pe site, documentaristul, specialistul SEO, paznicul, arhivarul, agentul de social media, seniorul audio, curierul și agentul de monitorizare, fiecare cu statusul lui;
+  - **site-ul firmei, îngrijit automat**: audit zilnic (SEO, securitate, cerințe legale, vizibilitate în asistenții AI), pilot automat SEO și actualizări automate pe WordPress, monitorizare, cookie-uri și formulare, raportul site-ului;
+  - **social media**: plan săptămânal, ciorne aprobate de client, editor foto și editor video. Vocea în limba română, cercetarea pe paginile firmei și materialele din Google Drive apar „La cerere”. Scrie clar că publicarea automată nu este inclusă.
+- La integrări apare conectorul pentru site-uri Laravel și PHP; întrebările frecvente au fost aduse la zi.
+- **Proiecte noi**, cu capturi: **FUMURI** (comenzi, precomenzi și rezervări pentru un restaurant), **Benuti Company** (site în trei limbi și CRM pentru cererile de transport), **ELGAROM** (site în patru limbi și cereri de ofertă), **ARGENTO GROUP** (platformă pentru un grup industrial, marcată „în dezvoltare”).
+- **Studii de caz aduse la zi:**
+  - **Optoplus**: magazin pe platformă proprie, cu configurator de ochelari (adresa veche a studiului redirecționează spre cea nouă);
+  - **Sevalia**: platformă proprie, cu programare online și panoul clinicii;
+  - **Dental Arena**: CRM-ul cu planuri de tratament, laborator, sterilizare și rapoarte;
+  - **HiKeVet**: carduri cadou și de abonament, servicii noi;
+  - **Pet Market**: gestiunea de prețuri;
+  - **FerestrePartner.ro**: platforma nouă cu configurator și CRM, marcată „în dezvoltare”;
+  - **Argento Metal**: magazinul argento.md și portalul B2B, marcate „în dezvoltare”.
+- Reparat: o captură înlocuită la un proiect existent nu ajungea pe site-urile deja instalate (rămânea cea veche). Captura nouă HiKeVet din 1.12.0 apare acum.
+- Fără cifre sau rezultate inventate. Ce nu este încă lansat scrie „în dezvoltare”.
+
 ## 1.12.0 — HiKeVet la zi și proiectul Pet Market
 
 - **HiKeVet**, studiu de caz actualizat: site-ul public face acum parte din platforma clinicii (hikevet.ro), în română, engleză și maghiară. Lista de funcții include Wallet-ul, consimțămintele semnate digital și asistentul Hiko. Tableta de recepție apare marcată „în dezvoltare”. Capturi noi, pe calculator și pe telefon.

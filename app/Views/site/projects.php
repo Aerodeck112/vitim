@@ -5,7 +5,7 @@ echo View::partial('site/partials/page_hero', [
     'crumbs' => [['Proiecte', '/proiecte']],
     'eyebrow' => icon('award') . ' Studii de caz',
     'title' => 'Proiecte reale. Companii reale. Soluții reale.',
-    'lead' => 'Pentru fiecare proiect: problema de la care am pornit, ce face VITIM și ce am implementat concret. Imaginile sunt capturi ale site-urilor reale.',
+    'lead' => 'Pentru fiecare proiect: problema de la care am pornit, ce face VITIM și ce am implementat concret. Imaginile sunt capturi ale site-urilor reale; la proiectele în dezvoltare, capturile sunt din mediul de test.',
     'actions' => '<a class="btn btn-primary btn-lg" href="' . e(url('/contact')) . '">Solicită o evaluare ' . icon('arrow-right', 'ico ico-move') . '</a>',
 ]);
 ?>
