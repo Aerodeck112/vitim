@@ -71,6 +71,72 @@
     } catch (e) {}
   }
 
+
+  // Așezare inteligentă: butoanele plutitoare urcă deasupra barelor fixe ale site-ului (meniu de jos, „Sună”, alt buton plutitor)
+  // și se ascund cât timp site-ul are deschis un meniu sau o fereastră pe tot ecranul. Cod comun cu cookies.js (primul încărcat îl definește).
+  function vitimDock() {
+    if (window.__vitimDock) return window.__vitimDock;
+    var items = [], timer = null, OWN = '#vitim-ai-widget,[data-vitim-cookies],[data-vitim-cookie-fab],[data-vitim-dock]';
+    function pinnedAt(x, y) {
+      var hits = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [];
+      for (var i = 0; i < hits.length; i++) {
+        var e = hits[i], pin = null, shown = true;
+        if (e === document.documentElement || e === document.body) return null;
+        if (e.closest && e.closest(OWN)) continue;
+        for (var n = e; n && n !== document.body && n !== document.documentElement; n = n.parentElement) {
+          var cs = getComputedStyle(n);
+          if (parseFloat(cs.opacity) < 0.05) { shown = false; break; }
+          if (!pin && (cs.position === 'fixed' || cs.position === 'sticky')) pin = { el: n, cs: cs };
+        }
+        if (!shown) continue;
+        return pin; // primul element vizibil de sub buton: fie e prins de ecran, fie e conținut obișnuit
+      }
+      return null;
+    }
+    function scan(x, y, size, vw, vh) {
+      var out = { top: null, overlay: false }, fx = [4, size / 2, size - 4];
+      for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) {
+        var px = Math.min(vw - 1, Math.max(0, x + fx[i])), py = Math.min(vh - 1, Math.max(0, y + fx[j]));
+        var p = pinnedAt(px, py); if (!p) continue;
+        var r = p.el.getBoundingClientRect();
+        if (r.height >= vh * 0.6 && r.width >= vw * 0.6) { if (p.cs.zIndex !== 'auto') out.overlay = true; continue; }
+        if (p.cs.position === 'sticky' && r.bottom < vh - 2) continue;
+        out.top = out.top === null ? r.top : Math.min(out.top, r.top);
+      }
+      return out;
+    }
+    function place() {
+      var vw = document.documentElement.clientWidth || window.innerWidth, vh = window.innerHeight, next = { left: 0, right: 0 };
+      var covered = items.some(function (it) { return it.covers && it.covers(vw); }); // chatul deschis pe tot ecranul
+      items.sort(function (a, b) { return a.order - b.order; }).forEach(function (it) {
+        if (it.el.isConnected === false) return;
+        var base = Math.max(it.margin, next[it.side]), b = base, hide = false, free = false;
+        var x = it.side === 'left' ? it.margin : vw - it.margin - it.size;
+        for (var i = 0; i < 6; i++) {
+          var o = scan(x, vh - b - it.size, it.size, vw, vh);
+          if (o.overlay) { hide = true; break; }
+          if (o.top === null) { free = true; break; }
+          b = Math.round(vh - o.top + 10);
+          if (b + it.size > vh * 0.7) break; // n-are rost să urce în mijlocul ecranului
+        }
+        if (!free) b = base;
+        hide = hide && !(it.busy && it.busy());
+        if (covered && !it.covers) hide = true;
+        next[it.side] = b + it.size + 10;
+        if (it._b !== b || it._h !== hide) { it._b = b; it._h = hide; it.apply(b - it.margin, hide); }
+      });
+    }
+    function kick() {
+      if (!timer) timer = setTimeout(function () { timer = null; place(); }, 120);
+      setTimeout(place, 600); // după animația meniului
+    }
+    ['resize', 'orientationchange', 'click', 'touchend', 'transitionend', 'animationend'].forEach(function (ev) { window.addEventListener(ev, kick, true); });
+    window.addEventListener('scroll', kick, { passive: true, capture: true });
+    window.addEventListener('load', kick);
+    setInterval(function () { if (!document.hidden) place(); }, 2000);
+    return (window.__vitimDock = { add: function (it) { items.push(it); kick(); }, refresh: kick });
+  }
+
   function build(cfg) {
     state.cfg = cfg;
     var c = /^#[0-9a-f]{6}$/i.test(cfg.color) ? cfg.color : '#2f6bff';
@@ -83,16 +149,16 @@
       ':host{all:initial}*{box-sizing:border-box;font-family:"Mulish",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}' +
       'button{font:inherit}button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid ' + c + ';outline-offset:2px}' +
       // butonul rotund
-      '.launch{position:fixed;bottom:20px;' + side + ':20px;width:62px;height:62px;border-radius:50%;border:0;background:' + c + ';color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 22px rgba(0,0,0,.24);transition:transform .2s}' +
+      '.launch{position:fixed;bottom:calc(20px + var(--vd,0px));' + side + ':20px;width:62px;height:62px;border-radius:50%;border:0;background:' + c + ';color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 22px rgba(0,0,0,.24);transition:transform .2s,bottom .25s,opacity .2s}.launch.away,.pop.away{opacity:0;pointer-events:none}' +
       '.launch:hover{transform:scale(1.07)}.launch .i{display:flex;transition:transform .25s,opacity .2s}.launch .i2{position:absolute;opacity:0;transform:rotate(-90deg)}' +
       '.launch.on .i1{opacity:0;transform:rotate(90deg)}.launch.on .i2{opacity:1;transform:none}' +
       '.badge{position:absolute;top:-3px;right:-3px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ff3b5c;color:#fff;font:700 12px/22px system-ui,sans-serif;text-align:center;border:2px solid #fff;display:none}.badge.on{display:block}' +
       // mesajul de lângă buton (proactiv / previzualizare)
-      '.pop{position:fixed;bottom:94px;' + side + ':20px;max-width:300px;background:#fff;color:#111;border-radius:16px;padding:14px 34px 14px 14px;box-shadow:0 10px 34px rgba(0,0,0,.18);display:none;gap:10px;align-items:flex-start;cursor:pointer;animation:up .35s ease}' +
+      '.pop{position:fixed;bottom:calc(94px + var(--vd,0px));' + side + ':20px;max-width:300px;background:#fff;color:#111;border-radius:16px;padding:14px 34px 14px 14px;box-shadow:0 10px 34px rgba(0,0,0,.18);display:none;gap:10px;align-items:flex-start;cursor:pointer;animation:up .35s ease}' +
       '.pop.on{display:flex}.pop p{margin:0;font-size:14.5px;line-height:1.45;color:#111}.pop .pn{display:block;font-size:12px;color:#6b7280;margin-bottom:2px}.pop .av{width:34px;height:34px;font-size:14px;border:0;background:' + c + '1f;color:' + c + '}.pop .av.op{background:#10b981;color:#fff}' +
       '.pop .px{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;border-radius:50%;background:#f1f3f6;color:#555;cursor:pointer;display:flex;align-items:center;justify-content:center}' +
       // fereastra
-      '.panel{position:fixed;bottom:96px;' + side + ':20px;width:380px;max-width:calc(100vw - 24px);height:640px;max-height:calc(100vh - 116px);background:#fff;color:#111;border-radius:18px;box-shadow:0 18px 60px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;transform-origin:bottom ' + side + '}' +
+      '.panel{position:fixed;bottom:calc(96px + var(--vd,0px));' + side + ':20px;width:380px;max-width:calc(100vw - 24px);height:640px;max-height:calc(100vh - 116px - var(--vd,0px));background:#fff;color:#111;border-radius:18px;box-shadow:0 18px 60px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;transform-origin:bottom ' + side + '}' +
       '.panel.on{display:flex;animation:pop .22s ease}@keyframes pop{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:none}}@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}' +
       '.hd{background:linear-gradient(135deg,' + c + ' 0%,' + c + 'cc 100%);color:#fff;padding:16px 16px 18px;position:relative;flex-shrink:0;transition:padding .2s}' +
       '.bar{display:flex;align-items:center;gap:10px}.bar .tt{flex:1;min-width:0}.bar b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
@@ -194,6 +260,9 @@
     panel.appendChild(hd); panel.appendChild(list); panel.appendChild(foot);
     root.appendChild(pop); root.appendChild(panel); root.appendChild(launch);
     document.body.appendChild(host);
+    vitimDock().add({ el: host, side: side, size: 62, margin: 20, order: 0, busy: function () { return state.open; }, covers: function (vw) { return state.open && vw <= 480; }, apply: function (up, hide) {
+      host.style.setProperty('--vd', up + 'px'); launch.classList.toggle('away', hide); pop.classList.toggle('away', hide);
+    } });
 
     var typing = el('div', { class: 'row a typing' });
     typing.appendChild(avatar()); var td = el('div', { class: 'm', 'aria-label': 'scrie…' });
@@ -504,7 +573,7 @@
     consent.managed = true;
     var start = function () { window.VitimCookies.start(c, { call: call, onChange: onConsent }); if (pendingVtm) identify(pendingVtm); };
     if (window.VitimCookies) return start();
-    var s = document.createElement('script'); s.src = API + '/cookies.js?v=1'; s.async = true; s.onload = start; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = API + '/cookies.js?v=2'; s.async = true; s.onload = start; document.head.appendChild(s);
   }
 
   // cine e pe site acum: un identificator aleator ținut doar în memoria paginii (nimic salvat pe dispozitiv, fără cookie)

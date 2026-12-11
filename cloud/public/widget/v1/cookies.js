@@ -107,7 +107,7 @@
     + '.desc{color:#475569;font-size:13px;margin-top:4px}details{margin-top:6px;font-size:13px}summary{cursor:pointer;color:#334155}'
     + 'table{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px}th,td{text-align:left;padding:5px 6px;border-bottom:1px solid #eef1f6;vertical-align:top}th{color:#64748b;font-weight:600}'
     + '.x{background:none;border:0;font-size:22px;line-height:1;cursor:pointer;color:#475569;padding:4px}.links{margin-top:8px;font-size:12.5px;color:#64748b}'
-    + '.fab{position:fixed;bottom:16px;z-index:2147483630;width:44px;height:44px;border-radius:50%;border:1px solid #e5e8f0;background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.18);cursor:pointer;font-size:20px;line-height:42px;text-align:center;padding:0}.fab.left{left:16px}.fab.right{right:16px}'
+    + '.fab{position:fixed;bottom:calc(16px + var(--vd,0px));transition:bottom .25s,opacity .2s;z-index:2147483630;width:44px;height:44px;border-radius:50%;border:1px solid #e5e8f0;background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.18);cursor:pointer;font-size:20px;line-height:42px;text-align:center;padding:0}.fab.left{left:16px}.fab.right{right:16px}.fab.away{opacity:0;pointer-events:none}'
     + '@media (max-width:640px){.bar{padding:14px}.btn{min-width:0;flex:1 1 30%}.box{left:8px!important;right:8px;width:auto;bottom:8px}}';
 
   function mount() {
@@ -173,6 +173,71 @@
     }
   }
   function close() { if (host) { host.parentNode && host.parentNode.removeChild(host); host = null; root = null; } }
+
+  // Așezare inteligentă: butoanele plutitoare urcă deasupra barelor fixe ale site-ului (meniu de jos, „Sună”, alt buton plutitor)
+  // și se ascund cât timp site-ul are deschis un meniu sau o fereastră pe tot ecranul. Cod comun cu loader.js (primul încărcat îl definește).
+  function vitimDock() {
+    if (window.__vitimDock) return window.__vitimDock;
+    var items = [], timer = null, OWN = '#vitim-ai-widget,[data-vitim-cookies],[data-vitim-cookie-fab],[data-vitim-dock]';
+    function pinnedAt(x, y) {
+      var hits = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [];
+      for (var i = 0; i < hits.length; i++) {
+        var e = hits[i], pin = null, shown = true;
+        if (e === document.documentElement || e === document.body) return null;
+        if (e.closest && e.closest(OWN)) continue;
+        for (var n = e; n && n !== document.body && n !== document.documentElement; n = n.parentElement) {
+          var cs = getComputedStyle(n);
+          if (parseFloat(cs.opacity) < 0.05) { shown = false; break; }
+          if (!pin && (cs.position === 'fixed' || cs.position === 'sticky')) pin = { el: n, cs: cs };
+        }
+        if (!shown) continue;
+        return pin; // primul element vizibil de sub buton: fie e prins de ecran, fie e conținut obișnuit
+      }
+      return null;
+    }
+    function scan(x, y, size, vw, vh) {
+      var out = { top: null, overlay: false }, fx = [4, size / 2, size - 4];
+      for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) {
+        var px = Math.min(vw - 1, Math.max(0, x + fx[i])), py = Math.min(vh - 1, Math.max(0, y + fx[j]));
+        var p = pinnedAt(px, py); if (!p) continue;
+        var r = p.el.getBoundingClientRect();
+        if (r.height >= vh * 0.6 && r.width >= vw * 0.6) { if (p.cs.zIndex !== 'auto') out.overlay = true; continue; }
+        if (p.cs.position === 'sticky' && r.bottom < vh - 2) continue;
+        out.top = out.top === null ? r.top : Math.min(out.top, r.top);
+      }
+      return out;
+    }
+    function place() {
+      var vw = document.documentElement.clientWidth || window.innerWidth, vh = window.innerHeight, next = { left: 0, right: 0 };
+      var covered = items.some(function (it) { return it.covers && it.covers(vw); }); // chatul deschis pe tot ecranul
+      items.sort(function (a, b) { return a.order - b.order; }).forEach(function (it) {
+        if (it.el.isConnected === false) return;
+        var base = Math.max(it.margin, next[it.side]), b = base, hide = false, free = false;
+        var x = it.side === 'left' ? it.margin : vw - it.margin - it.size;
+        for (var i = 0; i < 6; i++) {
+          var o = scan(x, vh - b - it.size, it.size, vw, vh);
+          if (o.overlay) { hide = true; break; }
+          if (o.top === null) { free = true; break; }
+          b = Math.round(vh - o.top + 10);
+          if (b + it.size > vh * 0.7) break; // n-are rost să urce în mijlocul ecranului
+        }
+        if (!free) b = base;
+        hide = hide && !(it.busy && it.busy());
+        if (covered && !it.covers) hide = true;
+        next[it.side] = b + it.size + 10;
+        if (it._b !== b || it._h !== hide) { it._b = b; it._h = hide; it.apply(b - it.margin, hide); }
+      });
+    }
+    function kick() {
+      if (!timer) timer = setTimeout(function () { timer = null; place(); }, 120);
+      setTimeout(place, 600); // după animația meniului
+    }
+    ['resize', 'orientationchange', 'click', 'touchend', 'transitionend', 'animationend'].forEach(function (ev) { window.addEventListener(ev, kick, true); });
+    window.addEventListener('scroll', kick, { passive: true, capture: true });
+    window.addEventListener('load', kick);
+    setInterval(function () { if (!document.hidden) place(); }, 2000);
+    return (window.__vitimDock = { add: function (it) { items.push(it); kick(); }, refresh: kick });
+  }
   function reopenButton() {
     if (!cfg.reopen || document.querySelector('[data-vitim-cookie-fab]')) return;
     var b = document.createElement('div'); b.setAttribute('data-vitim-cookie-fab', '');
@@ -180,6 +245,10 @@
     r.innerHTML = '<style>' + CSS + '</style><button type="button" class="fab ' + (cfg.position === 'right' && cfg.layout === 'box' ? 'right' : 'left') + '" aria-label="Setări cookie-uri" title="Setări cookie-uri">🍪</button>';
     r.querySelector('button').addEventListener('click', function () { settings(); });
     document.body.appendChild(b);
+    var fab = r.querySelector('button');
+    vitimDock().add({ el: b, side: fab.classList.contains('right') ? 'right' : 'left', size: 44, margin: 16, order: 1, apply: function (up, hide) {
+      b.style.setProperty('--vd', up + 'px'); fab.classList.toggle('away', hide);
+    } });
   }
   // pagina de politică: tabelul complet, în pagina firmei (moștenește stilul site-ului)
   function policies() {

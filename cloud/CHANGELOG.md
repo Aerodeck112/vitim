@@ -1,5 +1,14 @@
 # VITIM AI Cloud — versiuni
 
+## 0.36.2 — butoanele de pe site nu mai acoperă meniul
+
+- **Asistentul și iconița de cookie-uri își aleg singure locul.** Dacă site-ul are o bară fixă jos (meniu pe telefon, „Sună”, coș) sau alt buton plutitor, butoanele urcă deasupra lor, în loc să le acopere. Dacă ajung pe aceeași parte, se așază unul peste altul, nu suprapuse.
+- **Când vizitatorul deschide meniul site-ului** sau o fereastră pe tot ecranul, butoanele se retrag și revin la închidere.
+- Pe telefon, cu chatul deschis, iconița de cookie-uri nu mai stă peste conversație.
+
+**Actualizare:**
+- Nu trebuie schimbat nimic în site-uri: codul de instalare rămâne același, iar noua așezare se aplică după actualizarea panoului (browserele pot păstra varianta veche a scriptului câteva ore).
+
 ## 0.36.1 — biroul și raportul site-ului, pe înțelesul clientului
 
 - În **Birou**, ce ține de echipa VITIM (site, SEO, securitate, actualizări, backup) apare ca „în grija echipei VITIM”, cu mesajul că nu ai nimic de făcut. Rămâne „te așteaptă” doar ce poți rezolva chiar tu: un vizitator care vrea un om, postări de aprobat, o voce de generat.
