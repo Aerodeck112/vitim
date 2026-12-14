@@ -191,6 +191,8 @@ Route::middleware(['auth', '2fa'])->group(function () {
         Route::post('/contacte/{contact}/consimtamant', [Portal\ContactController::class, 'consent'])->middleware('can:manage_consent')->where('contact', $id)->name('contacts.consent');
 
         Route::get('/site-uri/{site}', [Portal\SiteReportController::class, 'show'])->middleware('can:view_reports')->where('site', $id)->name('sites.report');
+        Route::get('/site-uri/{site}/clasament', [Portal\RankingController::class, 'show'])->middleware('can:view_reports')->where('site', $id)->name('sites.rankings');
+        Route::post('/site-uri/{site}/clasament', [Portal\RankingController::class, 'refresh'])->middleware(['can:manage_sites', 'throttle:6,1'])->where('site', $id)->name('sites.rankings.refresh');
         Route::get('/conversatii', [Portal\ConversationController::class, 'index'])->middleware('can:view_contacts')->name('conversations.index');
         Route::get('/conversatii/{conversation}', [Portal\ConversationController::class, 'show'])->middleware('can:view_contacts')->where('conversation', $id)->name('conversations.show');
         Route::get('/conversatii/{conversation}/mesaje', [Portal\ConversationController::class, 'poll'])->middleware('can:view_contacts')->where('conversation', $id)->name('conversations.poll');

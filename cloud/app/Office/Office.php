@@ -9,12 +9,14 @@ use App\Models\Agent;
 use App\Models\Campaign;
 use App\Models\Conversation;
 use App\Models\Flow;
+use App\Models\SearchRanking;
 use App\Models\Site;
 use App\Models\SiteBackup;
 use App\Models\SiteIssue;
 use App\Models\SitePage;
 use App\Models\SocialAsset;
 use App\Models\SocialPost;
+use App\Seo\RankTracker;
 use App\Social\SocialPlanner;
 use App\Social\VoiceStudio;
 use App\Tenancy\TenantContext;
@@ -30,7 +32,7 @@ final class Office
     public const STATES = ['problem' => ['are o problemă', 'err'], 'needs' => ['te așteaptă', 'warn'], 'care' => ['în grija echipei VITIM', 'ok'], 'working' => ['lucrează', 'ok'], 'idle' => ['în așteptare', ''], 'off' => ['oprit', 'off']];
 
     /** Birourile de care răspunde echipa VITIM, nu clientul. */
-    public const VITIM_DESKS = ['knowledge', 'seo', 'security', 'backup'];
+    public const VITIM_DESKS = ['knowledge', 'seo', 'rank', 'legal', 'security', 'backup'];
 
     public const ZONES = ['clienti' => 'Relația cu clienții', 'site' => 'Site-ul', 'marketing' => 'Marketing'];
 
@@ -108,6 +110,34 @@ final class Office
                 $sites->isEmpty() => 'Niciun site conectat.', $seoOpen === 0 => 'Nicio problemă deschisă.', default => "{$seoOpen} probleme de SEO și vizibilitate deschise."
             },
             'facts' => ['ultimul audit: '.$date($sites->max('last_audit_at')), 'ultima reparație automată: '.$date($sites->max('seo_autopilot_at'))], 'url' => self::siteUrl($slug, $sites)];
+
+        // --- clasamentul în Google
+        $linked = $sites->filter(fn (Site $s) => ($s->search_console['state'] ?? '') === 'ok');
+        $rankDay = SearchRanking::query()->whereIn('site_id', $siteIds)->max('day');
+        $rankTotals = $rankDay ? SearchRanking::query()->whereIn('site_id', $siteIds)->totals()->whereDate('day', $rankDay)->get() : collect();
+        $tracked = $rankDay ? SearchRanking::query()->whereIn('site_id', $siteIds)->queries()->whereDate('day', $rankDay)->count() : 0;
+        $desks[] = ['key' => 'rank', 'zone' => 'site', 'name' => 'Analistul de clasament', 'role' => 'Urmărește zilnic pozițiile site-ului în Google',
+            'state' => match (true) {
+                $sites->isEmpty() => 'off', ! RankTracker::configured() => 'idle', $linked->isEmpty() => 'needs', default => 'working'
+            },
+            'line' => match (true) {
+                $sites->isEmpty() => 'Niciun site conectat.', ! RankTracker::configured() => 'Nu este pornit încă.',
+                $linked->isEmpty() => 'Site-ul nu este legat încă de Google Search Console.',
+                default => "{$tracked} căutări urmărite, ".number_format((int) $rankTotals->sum('clicks'), 0, ',', '.').' clicuri din Google în 7 zile.'
+            },
+            'facts' => ['ultima citire: '.$date($sites->max('rankings_at')), 'sursa: Google Search Console'],
+            'url' => $sites->isEmpty() ? null : route('portal.sites.rankings', [$slug, ($linked->first() ?? $sites->first())->id])];
+
+        // --- cerințele legale
+        $legalOpen = $issues('legal');
+        $desks[] = ['key' => 'legal', 'zone' => 'site', 'name' => 'Consilierul legal', 'role' => 'Verifică zilnic cerințele legale ale site-ului',
+            'state' => match (true) {
+                $sites->isEmpty() => 'off', $issues('legal', 'critical') > 0 => 'problem', $legalOpen > 0 => 'needs', default => 'working'
+            },
+            'line' => match (true) {
+                $sites->isEmpty() => 'Niciun site conectat.', $legalOpen === 0 => 'Niciun punct deschis.', default => "{$legalOpen} puncte legale de rezolvat."
+            },
+            'facts' => ['verifică: politici, cookie-uri, ANPC și SOL, datele firmei, acordul din formulare', 'ultimul audit: '.$date($sites->max('last_audit_at'))], 'url' => self::siteUrl($slug, $sites)];
 
         // --- securitate și actualizări
         $updates = SiteIssue::query()->whereIn('site_id', $siteIds)->where('status', 'open')->where('category', 'updates')->count();

@@ -1,5 +1,17 @@
 # VITIM AI Cloud — versiuni
 
+## 0.37.0 — agentul de clasament în Google și consilierul legal
+
+- **Clasament Google** (pagină nouă, din raportul fiecărui site): căutările pe care apare site-ul în Google, poziția medie, clicurile și afișările din ultimele 7 zile, cu schimbarea față de săptămâna dinainte. Vezi separat ce a urcat, ce a coborât și căutările noi, plus evoluția clicurilor în timp.
+- Cifrele vin din Google Search Console și sunt cele raportate de Google, cu o întârziere de aproximativ 3 zile. Agentul le citește zilnic, singur.
+- În **Birou** apar două birouri noi: **Analistul de clasament** și **Consilierul legal**. Consilierul legal arată câte puncte legale are site-ul de rezolvat (politici, cookie-uri, ANPC și SOL, datele firmei, acordul din formulare), din auditul zilnic.
+
+**Actualizare:**
+- Clasamentul folosește contul de serviciu Google deja încărcat pentru Drive (Admin → Agent AI). În proiectul Google trebuie pornit „Google Search Console API”, iar adresa contului se adaugă ca utilizator „Restricționat” la proprietatea fiecărui site, în Search Console → Setări → Utilizatori și permisiuni. Pașii apar și în pagina de clasament a site-ului, doar pentru echipa VITIM.
+- Agentul potrivește singur domeniul cu proprietatea (de domeniu sau cu prefix https/http, cu sau fără www). Dacă proprietatea are altă adresă, se scrie de mână în aceeași pagină. Butonul **Verifică acum** citește pe loc.
+- Comanda `php artisan vitim:rankings` rulează din cronul existent, câteva site-uri la 10 minute, fiecare o dată pe zi. Se păstrează primele 100 de căutări pe fereastră, 120 de zile; totalurile, 400 de zile.
+- Consilierul legal doar raportează deocamdată; nu modifică site-ul.
+
 ## 0.36.2 — butoanele de pe site nu mai acoperă meniul
 
 - **Asistentul și iconița de cookie-uri își aleg singure locul.** Dacă site-ul are o bară fixă jos (meniu pe telefon, „Sună”, coș) sau alt buton plutitor, butoanele urcă deasupra lor, în loc să le acopere. Dacă ajung pe aceeași parte, se așază unul peste altul, nu suprapuse.

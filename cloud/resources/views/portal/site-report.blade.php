@@ -4,6 +4,7 @@
 <div class="head"><div><h1>{{ $site->domain }}</h1>
   <p>Raport de sănătate al site-ului · verificat {{ $site->last_audit_at ? $site->last_audit_at->format('d.m.Y H:i') : 'în curând' }}</p></div></div>
 @include('partials.site-scores', ['site' => $site])
+<p style="margin:0 0 14px"><a class="btn" href="{{ route('portal.sites.rankings', [$organization->slug, $site->id]) }}">Clasament Google</a></p>
 @if ($site->seo_autopilot && \App\Services\SeoAutopilot::supported($site))
   <div class="alert alert-ok">Pilot automat SEO pornit: o dată pe săptămână reparăm automat descrierile, titlurile, sitemap-ul, textul alternativ al imaginilor și datele structurate. @if ($site->seo_autopilot_at)Ultima verificare: {{ $site->seo_autopilot_at->setTimezone('Europe/Bucharest')->format('d.m.Y') }}. @endif Fiecare remediere apare mai jos, la lucrări.</div>
 @endif

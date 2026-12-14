@@ -26,6 +26,8 @@ class Site extends Model
             'seo_autopilot_at' => 'datetime',
             'update_autopilot' => 'boolean',
             'update_autopilot_at' => 'datetime',
+            'search_console' => 'array',
+            'rankings_at' => 'datetime',
             'learned_at' => 'datetime',
             'widget_config' => 'array',
             'cookie_config' => 'array',

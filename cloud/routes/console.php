@@ -36,3 +36,6 @@ Schedule::command('vitim:maintain')->everyTenMinutes()->withoutOverlapping(20);
 
 // agentul de social media: planul săptămânii (duminica) și postarea zilei (dimineața)
 Schedule::command('vitim:social')->hourlyAt(7)->withoutOverlapping(30);
+
+// agentul de clasament: pozițiile din Google (Search Console), câteva site-uri la 10 minute, fiecare o dată pe zi
+Schedule::command('vitim:rankings')->everyTenMinutes()->withoutOverlapping(20);

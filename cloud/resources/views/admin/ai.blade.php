@@ -57,7 +57,8 @@
   </section>
 
   <section class="card" aria-labelledby="d-h">
-    <h2 id="d-h">Google Drive (materialele firmelor)</h2>
+    <h2 id="d-h">Google: Drive și Search Console</h2>
+    <p class="small muted">Aceeași cheie citește și clasamentul site-urilor din Google Search Console: pornește „Google Search Console API” în proiectul Google, apoi adaugă adresa contului ca utilizator (Restricționat) la proprietatea fiecărui site.</p>
     <p class="small muted">Fiecare firmă își poate lega un folder de Google Drive, din care agentul de social media ia fotografii și clipuri video. Platforma citește folderele printr-un cont de serviciu Google, doar pentru citire. Cheia lui (fișierul JSON) se salvează criptat și nu se afișează înapoi.</p>
     <p><span class="badge {{ \App\Social\DriveLibrary::configured() ? 'ok' : 'warn' }}">{{ \App\Social\DriveLibrary::configured() ? 'configurat' : 'neconfigurat' }}</span>
       @if (\App\Social\DriveLibrary::configured()) folderele se partajează cu <span class="mono">{{ \App\Social\DriveLibrary::email() }}</span>@endif</p>

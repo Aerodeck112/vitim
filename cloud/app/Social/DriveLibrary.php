@@ -170,16 +170,23 @@ final class DriveLibrary
     /** Jeton de acces doar pentru citire, obținut cu cheia contului de serviciu (valabil o oră; îl ținem 50 de minute). */
     private function token(): string
     {
+        return self::accessToken('https://www.googleapis.com/auth/drive.readonly');
+    }
+
+    /** Jeton pentru un serviciu Google citit cu același cont de serviciu (Drive, Search Console). */
+    public static function accessToken(string $scope): string
+    {
         $account = self::account();
         if ($account === null) {
-            throw new DriveError('Google Drive nu este configurat încă pentru platformă.');
+            throw new DriveError('Contul de serviciu Google nu este configurat încă pentru platformă.');
         }
+        $cache = str_ends_with($scope, '/drive.readonly') ? 'drive.token' : 'google.token.'.md5($scope);
 
-        return Cache::remember('drive.token', 3000, function () use ($account): string {
+        return Cache::remember($cache, 3000, function () use ($account, $scope): string {
             $encode = fn (string $data) => rtrim(strtr(base64_encode($data), '+/', '-_'), '=');
             $now = time();
             $unsigned = $encode((string) json_encode(['alg' => 'RS256', 'typ' => 'JWT'])).'.'.$encode((string) json_encode([
-                'iss' => $account['client_email'], 'scope' => 'https://www.googleapis.com/auth/drive.readonly', 'aud' => self::TOKEN_URL, 'iat' => $now, 'exp' => $now + 3600]));
+                'iss' => $account['client_email'], 'scope' => $scope, 'aud' => self::TOKEN_URL, 'iat' => $now, 'exp' => $now + 3600]));
             if (! openssl_sign($unsigned, $signature, $account['private_key'], OPENSSL_ALGO_SHA256)) {
                 throw new DriveError('Cheia contului de serviciu nu poate semna cererea. Salveaz-o din nou.');
             }
