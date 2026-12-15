@@ -1,5 +1,15 @@
 # Istoric versiuni
 
+## 1.14.0 — creare site-uri web: WordPress și cod propriu, pagini pe orașe, GEO
+
+- **Creare site-uri web**, serviciul rescris ca pagină principală pentru căutările de creare site: WordPress și cod propriu, tabel de comparație, cum lucrăm în cinci pași, proiecte realizate cu link spre studiile de caz, secțiune pentru Târgu Mureș și nouă întrebări frecvente. Titlul paginii: „Creare site web Târgu Mureș | WordPress și cod propriu | VITIM”.
+- **Trei servicii noi**, fiecare cu pagina lui: **Creare site WordPress**, **Site-uri și platforme pe cod propriu**, **Creare magazin online**.
+- **Pagini pe orașe**, „Creare site web în …”: Târgu Mureș, Reghin, Sighișoara, Bistrița, Alba Iulia, Cluj-Napoca, Brașov, Sibiu, București, Timișoara. Fiecare spune cinstit cum lucrăm acolo (față în față în județele unde venim la sediu, online în rest) și arată proiecte din zonă doar unde există. Sediul apare doar la Târgu Mureș.
+- **Trei articole noi**: „WordPress sau site pe cod propriu”, „Cum alegi firma care îți face site-ul: 9 întrebări” și „GEO: cum ajunge firma ta în răspunsurile asistenților AI”.
+- **Pentru asistenții AI**: rezumatul site-ului (llms.txt) include acum și proiectele realizate; paginile noi au date structurate de serviciu și de întrebări frecvente și intră în sitemap.
+- Textul vechi al serviciului „Site-uri web & magazine online” se păstrează în baza de date (setarea `backup_site_uri_web_v113`).
+- Fără prețuri, cifre sau promisiuni de poziție în Google.
+
 ## 1.13.0 — VITIM AI la zi și proiecte noi
 
 - **Pagina VITIM AI**, trei secțiuni noi despre ce face platforma acum:

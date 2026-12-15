@@ -23,7 +23,7 @@ return function (): void {
                 'excerpt' => $s['excerpt'],
                 'body' => trim($s['body']),
                 'features' => json_encode($s['features'] ?? [], JSON_UNESCAPED_UNICODE),
-                'process' => '[]',
+                'process' => json_encode($s['process'] ?? [], JSON_UNESCAPED_UNICODE),
                 'faq' => json_encode($s['faq'] ?? [], JSON_UNESCAPED_UNICODE),
                 'keywords' => $s['keywords'] ?? '',
                 'onsite' => (int)($s['onsite'] ?? 0),

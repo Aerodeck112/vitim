@@ -659,51 +659,275 @@ HTML,
     [
         'slug' => 'site-uri-web',
         'category' => 'marketing',
-        'title' => 'Site-uri web & magazine online',
-        'h1' => 'Site-uri web rapide și magazine online care convertesc',
-        'tagline' => 'Rapide, SEO-ready, cu CRM integrat',
+        'title' => 'Creare site-uri web',
+        'h1' => 'Creare site-uri web în WordPress și pe cod propriu',
+        'tagline' => 'WordPress sau cod propriu, cu SEO din start',
         'icon' => 'globe',
         'onsite' => 0,
-        'featured' => 0,
-        'excerpt' => 'Site-uri de prezentare, pagini de destinație și magazine online rapide, optimizate SEO din start, cu tracking, formulare conectate la CRM și panou de administrare simplu.',
-        'meta_title' => 'Creare site-uri web și magazine online rapide, optimizate SEO',
-        'meta_description' => 'Creare site de prezentare, landing page și magazin online: design modern, viteză excelentă, SEO tehnic din start, tracking conversii și integrare cu CRM și email marketing.',
-        'keywords' => 'creare site, creare site web, web design, magazin online, landing page, site prezentare, creare site targu mures',
+        'featured' => 1,
+        'excerpt' => 'Construim site-uri de prezentare, magazine online și platforme web, în WordPress sau pe cod propriu. Rapide, gândite pentru Google și pentru asistenții AI, cu formularele legate de CRM și cu mentenanță după lansare. Din Târgu Mureș, pentru firme din toată țara.',
+        'meta_title' => 'Creare site web Târgu Mureș | WordPress și cod propriu | VITIM',
+        'meta_description' => 'Creare site-uri web în WordPress și pe cod propriu: site de prezentare, magazin online, platformă cu CRM. SEO tehnic din start, viteză, mentenanță. Târgu Mureș și toată țara.',
+        'keywords' => 'creare site, creare site web, creare site targu mures, web design targu mures, creare site wordpress, site custom, magazin online, firma creare site-uri',
         'features' => [
-            ['icon' => 'zap', 'title' => 'Viteză excelentă', 'text' => 'Core Web Vitals în verde, încărcare rapidă pe mobil, fără module inutile.'],
-            ['icon' => 'search', 'title' => 'SEO din start', 'text' => 'Structură, date structurate, sitemap, meta și redirecționări gândite de la început.'],
-            ['icon' => 'monitor', 'title' => 'Design modern', 'text' => 'Interfață curată, adaptată pe mobil, cu accent pe încredere și conversie.'],
-            ['icon' => 'kanban', 'title' => 'CRM & email marketing', 'text' => 'Formularele ajung direct în CRM, cu newsletter și automatizări.'],
-            ['icon' => 'shopping', 'title' => 'Magazine online', 'text' => 'WooCommerce sau Shopify, plăți online, curierat, facturare și feed-uri.'],
-            ['icon' => 'shield', 'title' => 'Securitate & mentenanță', 'text' => 'Actualizări, backup, monitorizare și suport după lansare.'],
+            ['icon' => 'globe', 'title' => 'WordPress', 'text' => 'Pentru site-uri de prezentare și magazine pe care vrei să le editezi singur, cu o temă construită curat, fără zeci de module.'],
+            ['icon' => 'code', 'title' => 'Cod propriu', 'text' => 'Pentru site-uri și platforme cu reguli proprii: programări, configuratoare, abonamente, portal B2B, CRM legat de site.'],
+            ['icon' => 'shopping', 'title' => 'Magazine online', 'text' => 'WooCommerce sau magazin pe platformă proprie, cu plată online, curier, facturare și reguli de preț.'],
+            ['icon' => 'search', 'title' => 'SEO și GEO din start', 'text' => 'Structură, date structurate, sitemap, redirecționări și rezumat pentru asistenții AI, gândite înainte de design.'],
+            ['icon' => 'zap', 'title' => 'Viteză pe telefon', 'text' => 'Imagini optimizate, cod puțin și curat, pagini care se încarcă repede și pe o conexiune slabă.'],
+            ['icon' => 'shield', 'title' => 'Mentenanță după lansare', 'text' => 'Actualizări, backup verificat, monitorizare și modificări. Site-ul nu rămâne al nimănui după ce îl predăm.'],
+        ],
+        'process' => [
+            ['title' => 'Analizăm', 'text' => 'Ce vinzi, cui, ce caută oamenii în Google și ce face deja concurența. Stabilim paginile și ce trebuie să facă fiecare.'],
+            ['title' => 'Alegem tehnologia', 'text' => 'WordPress sau cod propriu, după ce are nevoie firma, nu după ce e mai comod pentru noi. Îți explicăm de ce.'],
+            ['title' => 'Construim', 'text' => 'Design, texte, programare și testare pe telefon. Vezi site-ul pe o adresă de test înainte de lansare.'],
+            ['title' => 'Lansăm fără pierderi', 'text' => 'Redirecționări pentru adresele vechi, verificarea indexării, măsurarea cererilor și instruire pentru echipa ta.'],
+            ['title' => 'Administrăm', 'text' => 'Actualizări, backup, monitorizare și îmbunătățiri, în abonament sau la cerere.'],
         ],
         'faq' => [
-            ['q' => 'Cât costă un site de prezentare?', 'a' => 'Depinde de numărul de pagini, funcționalități și conținut. După o discuție scurtă primești o ofertă fixă, cu tot ce include clar specificat.'],
-            ['q' => 'Cât durează realizarea unui site?', 'a' => 'Un site de prezentare durează de obicei 2–5 săptămâni, iar un magazin online 4–10 săptămâni, în funcție de complexitate și de cât de repede avem conținutul.'],
-            ['q' => 'Voi putea modifica singur site-ul?', 'a' => 'Da. Primești un panou de administrare simplu și o scurtă instruire. Pentru modificări mai mari suntem mereu disponibili.'],
-            ['q' => 'Mutați site-ul existent fără să pierd pozițiile din Google?', 'a' => 'Da, facem migrarea cu redirecționări 301 pentru toate adresele vechi, păstrăm conținutul valoros și monitorizăm indexarea după lansare.'],
+            ['q' => 'Cât costă crearea unui site?', 'a' => 'Depinde de numărul de pagini, de funcții și de cine pregătește textele și fotografiile. După o discuție scurtă primești o ofertă fixă, în scris, cu tot ce include și ce nu include. Nu lucrăm cu prețuri „de la” care se dublează pe parcurs.'],
+            ['q' => 'WordPress sau site pe cod propriu?', 'a' => 'WordPress se potrivește când ai nevoie de un site de prezentare sau de un magazin obișnuit, pe care vrei să-l editezi singur. Codul propriu se potrivește când site-ul trebuie să facă ceva specific firmei tale: programări cu reguli, configurator de produs, abonamente, portal pentru clienți, CRM legat de site. Le facem pe amândouă și îți spunem sincer care ți se potrivește.'],
+            ['q' => 'Cât durează realizarea unui site?', 'a' => 'Un site de prezentare durează de obicei 2–5 săptămâni, iar un magazin online 4–10 săptămâni, în funcție de complexitate și de cât de repede avem conținutul. Platformele pe cod propriu se stabilesc pe etape, cu livrări intermediare.'],
+            ['q' => 'Lucrați doar cu firme din Târgu Mureș?', 'a' => 'Nu. Sediul este în Târgu Mureș, dar lucrăm cu firme din toată țara. Tot procesul se poate face online: discuții video, adresă de test pentru site și instruire la distanță. În județul Mureș ne putem vedea și față în față.'],
+            ['q' => 'Voi putea modifica singur site-ul?', 'a' => 'Da. Primești un panou de administrare și o instruire scurtă. Textele, fotografiile, produsele și articolele le poți schimba fără programator.'],
+            ['q' => 'Mutați site-ul existent fără să pierd pozițiile din Google?', 'a' => 'Da. Facem inventarul adreselor vechi, redirecționări 301 pentru fiecare, păstrăm conținutul valoros și urmărim indexarea după lansare. Pozițiile nu pot fi garantate de nimeni, dar o migrare făcută corect evită pierderile care apar de obicei la schimbarea site-ului.'],
+            ['q' => 'Site-ul va apărea în Google și în răspunsurile asistenților AI?', 'a' => 'Îl construim ca să poată fi găsit și înțeles: structură clară, date structurate, pagini de întrebări frecvente și un rezumat al firmei pentru asistenții AI. Poziția în Google și recomandarea de către un asistent AI nu se pot garanta; se pot însă pregăti corect și urmări în timp.'],
+            ['q' => 'Ce se întâmplă cu site-ul după lansare?', 'a' => 'Îl putem administra noi: actualizări, backup verificat, monitorizare și modificări. Dacă preferi să-l administrezi singur, primești toate accesele și documentația.'],
+            ['q' => 'Al cui este site-ul?', 'a' => 'Al tău. Domeniul, găzduirea și conținutul sunt pe numele firmei tale, iar la final primești toate accesele.'],
         ],
         'body' => <<<'HTML'
-<h2>Un site care lucrează pentru tine, nu doar arată bine</h2>
-<p>Un site bun în 2026 trebuie să fie <strong>rapid, clar, credibil și ușor de găsit</strong>. Trebuie să răspundă în câteva secunde la întrebarea vizitatorului – „mă poate ajuta firma asta?” – și să-i facă foarte ușor pasul următor: un apel, un mesaj, o cerere de ofertă sau o comandă.</p>
+<h2>Un site care aduce cereri, nu doar arată bine</h2>
+<p>Un site bun răspunde în câteva secunde la întrebarea vizitatorului, „mă poate ajuta firma asta?”, și îi face ușor pasul următor: un apel, un mesaj, o cerere de ofertă, o programare sau o comandă. Pentru asta trebuie să fie <strong>rapid, clar, credibil și ușor de găsit</strong>.</p>
+<p>VITIM construiește site-uri din Târgu Mureș pentru firme din toată țara. Lucrăm atât în <a href="/servicii/creare-site-wordpress">WordPress</a>, cât și pe <a href="/servicii/site-uri-custom-cod-propriu">cod propriu</a>, și alegem împreună cu tine varianta potrivită.</p>
 
 <h2>Ce construim</h2>
 <ul>
-<li><strong>Site-uri de prezentare</strong> pentru firme de servicii, cabinete, producători.</li>
+<li><strong>Site-uri de prezentare</strong> pentru firme de servicii, clinici, producători și restaurante.</li>
+<li><strong><a href="/servicii/creare-magazin-online">Magazine online</a></strong>, pe WooCommerce sau pe platformă proprie, cu plată online, curier și facturare.</li>
+<li><strong>Platforme pe cod propriu</strong>: programări, abonamente, configuratoare, portaluri pentru clienți, CRM legat de site.</li>
 <li><strong>Pagini de destinație</strong> pentru campanii Google Ads și Meta Ads.</li>
-<li><strong>Magazine online</strong> cu plăți, curierat, facturare automată și feed-uri pentru comparatoare.</li>
-<li><strong>Portaluri și aplicații web</strong> personalizate, inclusiv cu funcții AI.</li>
+<li><strong>Refacerea unui site existent</strong>, cu păstrarea adreselor și a pozițiilor câștigate.</li>
 </ul>
+
+<h2>WordPress sau cod propriu: cum alegem</h2>
+<table>
+<thead><tr><th></th><th>WordPress</th><th>Cod propriu</th></tr></thead>
+<tbody>
+<tr><td><strong>Se potrivește pentru</strong></td><td>Site de prezentare, blog, magazin obișnuit</td><td>Site sau platformă cu reguli proprii firmei</td></tr>
+<tr><td><strong>Editare de către tine</strong></td><td>Da, din panoul WordPress</td><td>Da, dintr-un panou făcut pe fluxul tău</td></tr>
+<tr><td><strong>Funcții speciale</strong></td><td>Prin module, cât timp există unul potrivit</td><td>Construite exact cum lucrează firma</td></tr>
+<tr><td><strong>Întreținere</strong></td><td>Actualizări dese de module și temă</td><td>Actualizări ale platformei, livrate de noi</td></tr>
+<tr><td><strong>Durată</strong></td><td>Mai scurtă</td><td>Mai lungă, pe etape</td></tr>
+</tbody>
+</table>
+<p>Regula noastră: dacă un site WordPress curat rezolvă problema, îl recomandăm pe acela. Trecem pe cod propriu când modulele încep să se bată cap în cap sau când firma are un mod de lucru pe care niciun modul nu îl acoperă.</p>
 
 <h2>Standardul VITIM pentru fiecare site</h2>
 <ul>
-<li>Design responsive, optimizat întâi pentru mobil.</li>
-<li>Viteză: imagini optimizate, cache, cod curat, fără pluginuri inutile.</li>
-<li>SEO tehnic complet: meta, schema.org, sitemap, redirecționări, URL-uri curate.</li>
-<li>Tracking de conversii și banner de cookies pentru gestionarea consimțământului (GDPR).</li>
-<li>Formulare conectate la CRM, cu notificări instant.</li>
-<li>Pagini legale și securitate (HTTPS, backup, actualizări).</li>
+<li>Design făcut întâi pentru telefon.</li>
+<li>Viteză: imagini optimizate, cod curat, fără module inutile.</li>
+<li>SEO tehnic: titluri și descrieri, date structurate, sitemap, adrese curate, redirecționări.</li>
+<li>Pregătit pentru asistenții AI: pagini de întrebări frecvente, date structurate complete și rezumatul firmei (llms.txt).</li>
+<li>Formulare legate de CRM, cu notificare imediată.</li>
+<li>Banner de cookie-uri cu acord înregistrat, pagini legale, HTTPS și backup.</li>
+<li>Măsurarea cererilor, ca să știi de unde vin clienții.</li>
 </ul>
+
+<h2>Site-uri construite de VITIM</h2>
+<p>Câteva exemple, fiecare cu studiul lui de caz:</p>
+<ul>
+<li><a href="/proiecte/hikevet-platforma-abonamente-clinica-veterinara">HiKeVet</a>: platformă proprie pentru o clinică veterinară, cu abonamente, contracte semnate digital și cont de client.</li>
+<li><a href="/proiecte/dental-arena-site-si-crm">Dental Arena</a>: site nou și CRM pentru două clinici stomatologice, cu programare online.</li>
+<li><a href="/proiecte/optoplus-magazin-cu-configurator-de-ochelari">Optoplus</a>: magazin online pe platformă proprie, cu configurator de ochelari.</li>
+<li><a href="/proiecte/pet-market-magazin-online-pe-platforma-proprie">Pet Market</a>: magazin mutat de pe WooCommerce pe platformă proprie, cu aceleași adrese de pagini.</li>
+<li><a href="/proiecte/sc-profil-woocommerce-harta-distribuitori">SCProfil.ro</a>: magazin WooCommerce cu hartă de distribuitori.</li>
+</ul>
+<p><a href="/proiecte">Vezi toate proiectele</a>.</p>
+
+<h2>Creare site web în Târgu Mureș</h2>
+<p>Sediul VITIM este în Târgu Mureș. Pentru firmele din oraș și din județul Mureș ne putem întâlni la sediul tău, vedem cum lucrați și construim site-ul pe fluxul real al firmei. Pe lângă site, aceeași echipă se poate ocupa de <a href="/servicii/seo">SEO</a>, de <a href="/servicii/google-ads">reclame</a> și de <a href="/servicii/mentenanta-it">mentenanța IT</a>, deci nu coordonezi mai mulți furnizori.</p>
+
+<h2>Creare site web pe orașe</h2>
+<p><a href="/creare-site-web/targu-mures">Târgu Mureș</a> · <a href="/creare-site-web/reghin">Reghin</a> · <a href="/creare-site-web/sighisoara">Sighișoara</a> · <a href="/creare-site-web/bistrita">Bistrița</a> · <a href="/creare-site-web/alba-iulia">Alba Iulia</a> · <a href="/creare-site-web/cluj-napoca">Cluj-Napoca</a> · <a href="/creare-site-web/brasov">Brașov</a> · <a href="/creare-site-web/sibiu">Sibiu</a> · <a href="/creare-site-web/bucuresti">București</a> · <a href="/creare-site-web/timisoara">Timișoara</a></p>
+HTML,
+    ],
+
+    [
+        'slug' => 'creare-site-wordpress',
+        'category' => 'marketing',
+        'title' => 'Creare site WordPress',
+        'h1' => 'Creare site WordPress, construit curat și ușor de administrat',
+        'tagline' => 'Temă proprie, puține module, viteză bună',
+        'icon' => 'pen',
+        'onsite' => 0,
+        'featured' => 0,
+        'excerpt' => 'Site-uri de prezentare și magazine în WordPress și WooCommerce, cu temă construită pentru firma ta, puține module, viteză bună și SEO tehnic din start. Le poți edita singur, iar noi le ținem actualizate.',
+        'meta_title' => 'Creare site WordPress și WooCommerce | Târgu Mureș și toată țara',
+        'meta_description' => 'Creare site WordPress: temă proprie, puține module, viteză, SEO tehnic, WooCommerce, mentenanță și actualizări. Firmă din Târgu Mureș, pentru clienți din toată țara.',
+        'keywords' => 'creare site wordpress, site wordpress, firma wordpress, woocommerce, mentenanta wordpress, creare site wordpress targu mures',
+        'features' => [
+            ['icon' => 'pen', 'title' => 'Temă făcută pentru tine', 'text' => 'Nu o temă cumpărată, încărcată cu funcții pe care nu le folosești. Doar ce are nevoie site-ul tău.'],
+            ['icon' => 'plug', 'title' => 'Puține module', 'text' => 'Fiecare modul în plus încetinește site-ul și trebuie actualizat. Folosim strictul necesar.'],
+            ['icon' => 'edit', 'title' => 'Editezi singur', 'text' => 'Texte, fotografii, pagini și articole, din panoul WordPress, după o instruire scurtă.'],
+            ['icon' => 'shopping', 'title' => 'WooCommerce', 'text' => 'Magazin cu plată online, curier, facturare și module scrise de noi unde cele existente nu ajung.'],
+            ['icon' => 'search', 'title' => 'SEO tehnic', 'text' => 'Titluri, descrieri, date structurate, sitemap și redirecționări, verificate la lansare și după.'],
+            ['icon' => 'refresh', 'title' => 'Actualizări și backup', 'text' => 'Module, temă și WordPress ținute la zi, cu backup înainte și verificare după fiecare actualizare.'],
+        ],
+        'process' => [],
+        'faq' => [
+            ['q' => 'De ce WordPress?', 'a' => 'Pentru că este cunoscut, îl poți edita singur și are soluții gata făcute pentru aproape orice nevoie obișnuită. Pentru un site de prezentare sau un magazin fără reguli speciale este, de cele mai multe ori, alegerea rezonabilă.'],
+            ['q' => 'Site-urile WordPress sunt lente și nesigure?', 'a' => 'Devin lente și vulnerabile când sunt făcute cu o temă grea și zeci de module neactualizate. Un WordPress cu temă curată, puține module, actualizări la zi și backup este rapid și se poate ține în siguranță.'],
+            ['q' => 'Faceți și module WordPress la comandă?', 'a' => 'Da. Când niciun modul existent nu face ce trebuie, îl scriem noi: formulare de ofertă, hărți de distribuitori, legături cu programe de facturare sau cu CRM-ul.'],
+            ['q' => 'Am deja un site WordPress. Îl puteți prelua?', 'a' => 'Da. Începem cu o verificare: viteză, securitate, module, SEO. Îți spunem ce merită păstrat, ce trebuie reparat și dacă e cazul să fie refăcut.'],
+            ['q' => 'Când nu recomandați WordPress?', 'a' => 'Când site-ul trebuie să facă lucruri specifice firmei, pentru care ar fi nevoie de multe module legate între ele: programări cu reguli, abonamente, configuratoare, portal pentru clienți. Acolo un site pe cod propriu este mai sigur și mai ușor de întreținut.'],
+        ],
+        'body' => <<<'HTML'
+<h2>WordPress făcut cum trebuie</h2>
+<p>WordPress este o alegere bună pentru multe firme, cu o condiție: să fie construit curat. Cele mai multe probleme pe care le vedem la site-urile preluate vin din același loc: o temă cumpărată, grea, peste care s-au adăugat în timp zeci de module. Site-ul merge încet, se strică la actualizări și nimeni nu mai știe ce face fiecare modul.</p>
+<p>Noi pornim invers: o temă construită pentru site-ul tău și doar modulele de care chiar este nevoie.</p>
+
+<h2>Ce primești</h2>
+<ul>
+<li>Design făcut pentru firma ta și pentru telefon.</li>
+<li>Pagini pe care le editezi singur, fără să strici aspectul.</li>
+<li>Formulare care trimit cererile în CRM și pe email.</li>
+<li>SEO tehnic complet și măsurarea cererilor.</li>
+<li>Banner de cookie-uri cu acord înregistrat și pagini legale.</li>
+<li>Instruire pentru echipa ta și documentație scurtă.</li>
+</ul>
+
+<h2>Magazine WooCommerce</h2>
+<p>Pentru magazine construim pe WooCommerce: catalog, variante, plată online, curier, facturare și feed-uri de produse. Unde modulele existente nu ajung, scriem funcțiile lipsă, cum am făcut pentru <a href="/proiecte/sc-profil-woocommerce-harta-distribuitori">SCProfil.ro</a>, cu harta de distribuitori. Detalii pe pagina <a href="/servicii/creare-magazin-online">Creare magazin online</a>.</p>
+
+<h2>Mentenanță WordPress</h2>
+<p>Un site WordPress trebuie îngrijit: module, temă și nucleu actualizate, backup verificat, monitorizare. Pentru site-urile pe care le administrăm, actualizările se fac noaptea, cu backup înainte și verificare după, iar problemele obișnuite de SEO se repară automat, săptămânal. Vezi <a href="/vitim-ai">VITIM AI</a>.</p>
+
+<h2>Când trecem de la WordPress la cod propriu</h2>
+<p>Unele firme cresc peste ce poate duce WordPress fără probleme. Semnele: multe module care trebuie să lucreze împreună, reguli de preț sau de vânzare aplicate diferit în locuri diferite, un panou în care echipa se pierde. În aceste cazuri mutăm site-ul pe o <a href="/servicii/site-uri-custom-cod-propriu">platformă proprie</a>, cu adresele păstrate, cum am făcut pentru <a href="/proiecte/pet-market-magazin-online-pe-platforma-proprie">Pet Market</a>.</p>
+HTML,
+    ],
+
+    [
+        'slug' => 'site-uri-custom-cod-propriu',
+        'category' => 'marketing',
+        'title' => 'Site-uri și platforme pe cod propriu',
+        'h1' => 'Site-uri și platforme web pe cod propriu, făcute pe fluxul firmei tale',
+        'tagline' => 'Fără module, fără limite de șablon',
+        'icon' => 'code',
+        'onsite' => 0,
+        'featured' => 0,
+        'excerpt' => 'Când un șablon nu mai ajunge: site-uri și platforme programate de la zero, cu programări, abonamente, configuratoare, portaluri pentru clienți și CRM legat de site. Platforma este a ta, cu actualizări livrate de noi.',
+        'meta_title' => 'Site custom pe cod propriu – platforme web la comandă | VITIM',
+        'meta_description' => 'Site-uri și platforme web pe cod propriu: programări, abonamente, configurator, portal B2B, CRM legat de site. Programate de la zero, cu actualizări și mentenanță.',
+        'keywords' => 'site custom, site custom code, site cod propriu, platforma web la comanda, dezvoltare web, aplicatie web, laravel, crm personalizat',
+        'features' => [
+            ['icon' => 'workflow', 'title' => 'Făcut pe fluxul tău', 'text' => 'Site-ul urmează felul în care lucrează firma, nu invers. Fără compromisuri impuse de un modul.'],
+            ['icon' => 'kanban', 'title' => 'Site și CRM împreună', 'text' => 'Cererile, programările și comenzile ajung într-un panou făcut pentru echipa ta.'],
+            ['icon' => 'zap', 'title' => 'Rapid', 'text' => 'Fără cod de care nu ai nevoie. Paginile se încarcă repede, inclusiv pe telefon.'],
+            ['icon' => 'lock', 'title' => 'Control al accesului', 'text' => 'Roluri, autentificare în doi pași și jurnal de acțiuni: cine, ce, când.'],
+            ['icon' => 'globe', 'title' => 'Mai multe limbi', 'text' => 'Site în două, trei sau mai multe limbi, cu traducerile administrate din panou.'],
+            ['icon' => 'refresh', 'title' => 'Actualizări livrate', 'text' => 'Versiuni noi instalate din panou, cu backup înainte. Platforma crește odată cu firma.'],
+        ],
+        'process' => [],
+        'faq' => [
+            ['q' => 'Ce înseamnă „pe cod propriu”?', 'a' => 'Site-ul este programat de la zero pentru firma ta, nu asamblat dintr-o temă și module. Folosim tehnologii consacrate (PHP cu Laravel, sau Next.js), deci codul poate fi preluat și de alt programator.'],
+            ['q' => 'Când merită un site pe cod propriu?', 'a' => 'Când site-ul trebuie să facă ceva specific firmei: programări cu reguli, abonamente, configurator de produs, portal pentru clienți sau distribuitori, prețuri diferite pe client, legătură cu programul de contabilitate. Pentru un site simplu de prezentare, WordPress este de obicei suficient.'],
+            ['q' => 'Este mai scump decât WordPress?', 'a' => 'La început, de obicei da, pentru că se programează mai mult. Pe termen lung se scutesc licențele de module, conflictele dintre ele și munca făcută de mână de echipă. Îți arătăm ambele variante, ca să alegi în cunoștință de cauză.'],
+            ['q' => 'Rămân dependent de voi?', 'a' => 'Nu. Codul și datele sunt ale tale, platforma rulează pe găzduirea ta și este scrisă în tehnologii pe care le cunosc mulți programatori.'],
+            ['q' => 'Puteți muta un site existent pe platformă proprie?', 'a' => 'Da. Preluăm conținutul, produsele și conturile clienților, păstrăm adresele paginilor sau le redirecționăm, apoi comutăm când noul site a fost verificat.'],
+        ],
+        'body' => <<<'HTML'
+<h2>Când un șablon nu mai ajunge</h2>
+<p>Multe firme pornesc cu un site făcut dintr-o temă și câteva module. Merge o vreme. Apoi apar lucrurile pe care niciun modul nu le face cum trebuie: programări care țin cont de medici și de cabinete, abonamente cu contract, un produs care trebuie configurat pas cu pas, prețuri diferite pentru fiecare firmă client. De aici încolo, fiecare modul adăugat aduce o problemă nouă.</p>
+<p>Un site pe cod propriu se programează pornind de la felul în care lucrează firma.</p>
+
+<h2>Ce am construit așa</h2>
+<ul>
+<li><a href="/proiecte/hikevet-platforma-abonamente-clinica-veterinara">HiKeVet</a>: abonamente pentru animale, contracte semnate digital, cont de client și panou pentru clinică, în trei limbi.</li>
+<li><a href="/proiecte/dental-arena-site-si-crm">Dental Arena</a>: site cu programare online și CRM pentru două clinici, cu planuri de tratament, laborator și rapoarte.</li>
+<li><a href="/proiecte/optoplus-magazin-cu-configurator-de-ochelari">Optoplus</a>: magazin cu configurator de ochelari, în care clientul vede prețul la fiecare pas.</li>
+<li><a href="/proiecte/sevalia-site-clinica-recuperare">Sevalia</a>: platformă pentru o clinică medicală, cu ghid după zona durerii și programare online.</li>
+<li><a href="/proiecte/fumuri-platforma-de-comenzi-si-rezervari">FUMURI</a>: comenzi, precomenzi pe intervale orare și rezervări pentru un restaurant.</li>
+<li><a href="/proiecte/benuti-company-site-si-crm-transport">Benuti Company</a>: site în trei limbi și CRM pentru cererile de transport, folosit de pe telefon.</li>
+</ul>
+
+<h2>Ce poate avea o platformă proprie</h2>
+<ul>
+<li>Programări online, cu orele libere afișate.</li>
+<li>Cereri de ofertă cu număr, etape și responsabil.</li>
+<li>Cont de client, abonamente, contracte și documente semnate digital.</li>
+<li>Configurator de produs, cu prețul calculat pe loc.</li>
+<li>Portal pentru firme: prețuri și condiții pe client, comenzi cu aprobare.</li>
+<li>Plată online, curier și facturare.</li>
+<li>Panou de administrare cu roluri, autentificare în doi pași și jurnal de acțiuni.</li>
+<li>Backup și actualizări instalate din panou.</li>
+</ul>
+
+<h2>Cum lucrăm la o platformă</h2>
+<p>Împărțim proiectul pe etape, fiecare cu ceva care se poate folosi. Vezi platforma pe o adresă de test, o încerci cu echipa și abia apoi o lansăm. După lansare primești versiuni noi, pe măsură ce apar nevoi noi.</p>
+<p>Dacă nu ești sigur că ai nevoie de cod propriu, citește și pagina despre <a href="/servicii/creare-site-wordpress">site-urile WordPress</a> sau întreabă-ne direct. Îți spunem sincer care variantă ți se potrivește.</p>
+HTML,
+    ],
+
+    [
+        'slug' => 'creare-magazin-online',
+        'category' => 'marketing',
+        'title' => 'Creare magazin online',
+        'h1' => 'Creare magazin online, pe WooCommerce sau pe platformă proprie',
+        'tagline' => 'Plată online, curier, facturare, reguli de preț',
+        'icon' => 'shopping',
+        'onsite' => 0,
+        'featured' => 0,
+        'excerpt' => 'Magazine online construite pe WooCommerce sau pe platformă proprie: catalog, plată cu cardul, curier, facturare, reduceri afișate corect și un panou din care echipa ta administrează comenzile.',
+        'meta_title' => 'Creare magazin online – WooCommerce sau platformă proprie | VITIM',
+        'meta_description' => 'Creare magazin online: WooCommerce sau platformă proprie, plată cu cardul, curier, facturare, reduceri afișate corect, SEO și migrare fără pierderea adreselor.',
+        'keywords' => 'creare magazin online, magazin online, woocommerce, magazin online custom, migrare magazin online, creare magazin online targu mures',
+        'features' => [
+            ['icon' => 'shopping', 'title' => 'Catalog și variante', 'text' => 'Produse, variante, stocuri, filtre și căutare care găsește ce caută clientul.'],
+            ['icon' => 'check-circle', 'title' => 'Plată și livrare', 'text' => 'Plată cu cardul, ramburs, curier cu număr de expediție și starea livrării în comandă.'],
+            ['icon' => 'tag', 'title' => 'Prețuri și reduceri', 'text' => 'Promoții cu dată de sfârșit, cupoane și prețul anterior afișat după regula celor 30 de zile.'],
+            ['icon' => 'search', 'title' => 'SEO pentru magazine', 'text' => 'Date structurate de produs, sitemap, adrese curate și feed pentru Google Merchant.'],
+            ['icon' => 'kanban', 'title' => 'Panou pentru comenzi', 'text' => 'Comenzi, clienți, stocuri și rapoarte, într-un panou pe care echipa îl învață repede.'],
+            ['icon' => 'refresh', 'title' => 'Migrare fără pierderi', 'text' => 'Produsele, clienții și adresele paginilor se păstrează la mutarea de pe magazinul vechi.'],
+        ],
+        'process' => [],
+        'faq' => [
+            ['q' => 'WooCommerce sau magazin pe platformă proprie?', 'a' => 'WooCommerce este potrivit pentru un magazin cu produse și reguli obișnuite. Platforma proprie se potrivește când vânzarea are reguli pe care modulele nu le acoperă: produse configurabile, produse cu rețetă, prețuri pe client, comenzi cu aprobare, legătură cu programul de contabilitate.'],
+            ['q' => 'Puteți muta magazinul meu fără să pierd pozițiile din Google?', 'a' => 'Păstrăm adresele paginilor sau le redirecționăm una câte una și urmărim indexarea după lansare. Pozițiile nu pot fi garantate, dar așa se evită pierderile care apar de obicei la schimbarea platformei.'],
+            ['q' => 'Cu ce curieri și procesatori de plăți lucrați?', 'a' => 'Cu cei pe care îi folosește deja firma ta sau pe care îi alegi. Legătura se face prin serviciile lor oficiale și se testează înainte de lansare.'],
+            ['q' => 'Magazinul respectă regulile de afișare a prețurilor și a cookie-urilor?', 'a' => 'Construim mecanismele: prețul cel mai mic din ultimele 30 de zile afișat la reduceri, banner de cookie-uri cu acord înregistrat, pagini legale și linkurile cerute pentru magazinele online. Textele juridice le validezi cu un avocat sau cu consultantul tău.'],
+            ['q' => 'Cine administrează magazinul după lansare?', 'a' => 'Echipa ta, din panou, pentru produse și comenzi. De partea tehnică (actualizări, backup, monitorizare) ne putem ocupa noi.'],
+        ],
+        'body' => <<<'HTML'
+<h2>Un magazin online care se administrează ușor</h2>
+<p>Un magazin online nu înseamnă doar o vitrină. În spatele lui sunt stocuri, prețuri, comenzi, curieri, facturi și retururi. Dacă acestea se fac de mână, în mai multe locuri, magazinul consumă mai mult timp decât aduce. Construim magazine în care comanda ajunge de la client la curier cu cât mai puține clicuri.</p>
+
+<h2>Două variante</h2>
+<h3>WooCommerce</h3>
+<p>Potrivit pentru magazinele cu produse și reguli obișnuite. Îl construim cu temă proprie și puține module și scriem noi funcțiile care lipsesc. Exemplu: <a href="/proiecte/sc-profil-woocommerce-harta-distribuitori">SCProfil.ro</a>, cu harta de distribuitori. Vezi și <a href="/servicii/creare-site-wordpress">Creare site WordPress</a>.</p>
+<h3>Platformă proprie</h3>
+<p>Potrivită când vânzarea are reguli speciale. Exemple:</p>
+<ul>
+<li><a href="/proiecte/optoplus-magazin-cu-configurator-de-ochelari">Optoplus</a>: clientul își configurează ochelarii pas cu pas, cu prețul la vedere, iar rețeta este verificată de un specialist.</li>
+<li><a href="/proiecte/pet-market-magazin-online-pe-platforma-proprie">Pet Market</a>: produsele cu rețetă se văd, dar nu se pot comanda online; comenzile pleacă spre curier din panou.</li>
+<li><a href="/proiecte/fumuri-platforma-de-comenzi-si-rezervari">FUMURI</a>: precomenzi pe zi și interval orar, cu capacitate și stocuri.</li>
+</ul>
+<p>Detalii pe pagina <a href="/servicii/site-uri-custom-cod-propriu">Site-uri și platforme pe cod propriu</a>.</p>
+
+<h2>Ce include un magazin făcut de VITIM</h2>
+<ul>
+<li>Catalog cu variante, filtre și căutare cu sugestii.</li>
+<li>Coș, cupoane și finalizarea comenzii pentru persoane fizice și firme.</li>
+<li>Plată cu cardul și plată la livrare.</li>
+<li>Trimiterea comenzilor către curier și urmărirea livrării.</li>
+<li>Cont de client: comenzi, adrese, „comandă din nou”.</li>
+<li>Reduceri afișate corect și istoric de prețuri.</li>
+<li>Emailuri automate pentru comandă și coș abandonat.</li>
+<li>Date structurate de produs, sitemap și feed pentru Google Merchant.</li>
+</ul>
+
+<h2>După lansare</h2>
+<p>Un magazin are nevoie de trafic și de clienți care revin. Aceeași echipă se poate ocupa de <a href="/servicii/seo">SEO</a>, <a href="/servicii/google-ads">Google Ads</a>, <a href="/servicii/meta-ads">Meta Ads</a> și de campaniile pe email prin <a href="/vitim-ai">VITIM AI</a>.</p>
 HTML,
     ],
 

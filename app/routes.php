@@ -41,6 +41,8 @@ $router->any('/newsletter/dezabonare/{token:[A-Za-z0-9_-]+}', [FormController::c
 $router->get('/e/o/{token:[A-Za-z0-9_-]+}.gif', [TrackController::class, 'open']);
 $router->get('/e/c/{token:[A-Za-z0-9_-]+}/{link:\d+}', [TrackController::class, 'click']);
 
+$router->get('/creare-site-web/{slug:[a-z-]+}', [\App\Controllers\Site\ServiceController::class, 'webCity']);
+
 $router->get('/sitemap.xml', [SeoController::class, 'sitemapIndex']);
 $router->get('/sitemap-{type:pagini|servicii|zone|blog|proiecte}.xml', [SeoController::class, 'sitemap']);
 $router->get('/sitemap.xsl', [SeoController::class, 'xsl']);

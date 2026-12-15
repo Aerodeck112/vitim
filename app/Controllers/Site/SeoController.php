@@ -58,6 +58,11 @@ final class SeoController extends SiteController
                 $add('/contact', DB::val("SELECT updated_at FROM pages WHERE slug='contact'"), 'yearly', '0.8');
                 $add('/despre-noi', DB::val("SELECT updated_at FROM pages WHERE slug='despre-noi'"), 'yearly', '0.7');
                 $add('/vitim-ai', null, 'monthly', '0.9');
+                if (DB::val("SELECT id FROM services WHERE slug = 'site-uri-web' AND published = 1")) {
+                    foreach (require APP_PATH . '/Data/web_cities.php' as $wc) {
+                        $add('/creare-site-web/' . $wc['slug'], DB::val("SELECT updated_at FROM services WHERE slug = 'site-uri-web'"), 'monthly', '0.8');
+                    }
+                }
                 if (Site::hasPosts()) {
                     $add('/blog', DB::val("SELECT MAX(published_at) FROM posts WHERE status='published'"), 'weekly', '0.7');
                 }
@@ -201,6 +206,14 @@ XSL;
             $out .= "## Articole\n\n";
             foreach ($posts as $p) {
                 $out .= '- [' . $p['title'] . '](' . abs_url('/blog/' . $p['slug']) . ')' . ($p['excerpt'] ? ': ' . $p['excerpt'] : '') . "\n";
+            }
+            $out .= "\n";
+        }
+        $projects = DB::all('SELECT slug, title, summary FROM projects WHERE published = 1 ORDER BY sort LIMIT 30');
+        if ($projects) {
+            $out .= "## Proiecte realizate (site-uri, magazine online și platforme construite de VITIM)\n\n";
+            foreach ($projects as $p) {
+                $out .= '- [' . $p['title'] . '](' . abs_url('/proiecte/' . $p['slug']) . ')' . ($p['summary'] ? ': ' . $p['summary'] : '') . "\n";
             }
             $out .= "\n";
         }

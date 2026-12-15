@@ -133,4 +133,114 @@ HTML,
 <p>Hai să discutăm cum te putem ajuta să fii primul în mintea și în căutările clienților tăi – vezi <a href="/servicii/seo">serviciile noastre de SEO avansat</a>.</p>
 HTML,
     ],
+    [
+        'slug' => 'wordpress-sau-site-pe-cod-propriu',
+        'title' => 'WordPress sau site pe cod propriu: cum alegi pentru firma ta',
+        'category' => 'Site-uri web',
+        'tags' => 'creare site, wordpress, site custom, cod propriu, magazin online',
+        'published_at' => '2026-12-15 07:00:00',
+        'excerpt' => 'WordPress nu este „pentru începători”, iar codul propriu nu este „pentru firme mari”. Alegerea ține de ce trebuie să facă site-ul. Un ghid scurt, cu întrebările care contează.',
+        'faq' => [
+            ['q' => 'Este WordPress mai slab decât un site pe cod propriu?', 'a' => 'Nu. Pentru un site de prezentare sau un magazin obișnuit, un WordPress construit curat este o alegere bună. Devine o problemă când trebuie să facă lucruri pentru care nu a fost gândit, prin multe module legate între ele.'],
+            ['q' => 'Pot începe cu WordPress și să trec mai târziu pe cod propriu?', 'a' => 'Da. Conținutul, produsele și conturile clienților se pot prelua, iar adresele paginilor se păstrează sau se redirecționează, ca să nu pierzi ce ai câștigat în Google.'],
+            ['q' => 'Care este mai bun pentru SEO?', 'a' => 'Niciunul prin el însuși. Contează viteza, structura, conținutul și datele structurate, iar acestea se pot face bine sau prost în ambele variante.'],
+        ],
+        'body' => <<<'HTML'
+<p>Când o firmă vrea un site, prima întrebare tehnică este aproape mereu aceeași: <strong>WordPress sau ceva făcut la comandă?</strong> Răspunsul nu ține de mărimea firmei și nici de buget în primul rând. Ține de ce trebuie să facă site-ul.</p>
+<h2>Ce este fiecare</h2>
+<p><strong>WordPress</strong> este un sistem gata făcut, la care adaugi o temă (aspectul) și module (funcțiile). <strong>Un site pe cod propriu</strong> este programat de la zero pentru firma ta: are exact paginile, regulile și panoul de care ai nevoie.</p>
+<h2>Când alegi WordPress</h2>
+<ul>
+<li>Ai nevoie de un site de prezentare, un blog sau un magazin cu produse obișnuite.</li>
+<li>Vrei să editezi singur texte, fotografii și pagini.</li>
+<li>Funcțiile de care ai nevoie există deja, făcute bine, ca module.</li>
+<li>Vrei să lansezi repede.</li>
+</ul>
+<h2>Când alegi cod propriu</h2>
+<ul>
+<li>Site-ul trebuie să urmeze un mod de lucru specific: programări cu reguli, abonamente, contracte, configurator de produs.</li>
+<li>Ai prețuri sau condiții diferite pe client, comenzi cu aprobare, portal pentru distribuitori.</li>
+<li>Site-ul trebuie legat strâns de CRM, de contabilitate sau de alt program al firmei.</li>
+<li>Ai deja un WordPress cu multe module și fiecare actualizare strică ceva.</li>
+</ul>
+<h2>Patru întrebări care decid</h2>
+<ol>
+<li><strong>Ce face vizitatorul pe site?</strong> Citește și sună, sau configurează, se programează, semnează, plătește?</li>
+<li><strong>Ce face echipa ta după aceea?</strong> Dacă cineva copiază de mână datele dintr-un loc în altul, acolo e locul în care un site făcut la comandă își scoate banii.</li>
+<li><strong>Câte module ar fi nevoie?</strong> Două, trei module bune sunt în regulă. Cincisprezece, legate între ele, sunt un risc la fiecare actualizare.</li>
+<li><strong>Cine îl întreține?</strong> Orice site trebuie actualizat și păzit. WordPress cere actualizări dese; o platformă proprie primește versiuni noi de la cine a construit-o.</li>
+</ol>
+<h2>Ce spune experiența noastră</h2>
+<p>Am construit în ambele feluri. <a href="/proiecte/sc-profil-woocommerce-harta-distribuitori">SCProfil.ro</a> este un magazin WooCommerce, completat cu funcții scrise de noi. <a href="/proiecte/pet-market-magazin-online-pe-platforma-proprie">Pet Market</a> a pornit pe WooCommerce și a fost mutat pe platformă proprie când regulile de vânzare (produse cu rețetă, prețuri, livrare) au devenit greu de ținut în module. <a href="/proiecte/hikevet-platforma-abonamente-clinica-veterinara">HiKeVet</a> a fost gândit de la început pe cod propriu, pentru că abonamentele și contractele semnate digital nu se potriveau în niciun modul.</p>
+<div class="callout">Nu ești sigur ce ți se potrivește? Spune-ne ce trebuie să facă site-ul și îți recomandăm o variantă, cu motivele. Vezi <a href="/servicii/site-uri-web">Creare site-uri web</a>.</div>
+HTML,
+    ],
+    [
+        'slug' => 'cum-alegi-firma-care-iti-face-site-ul',
+        'title' => 'Cum alegi firma care îți face site-ul: 9 întrebări de pus înainte să semnezi',
+        'category' => 'Site-uri web',
+        'tags' => 'creare site, firma creare site, oferta site, web design',
+        'published_at' => '2026-12-12 07:00:00',
+        'excerpt' => 'Ofertele pentru un site arată asemănător pe hârtie și foarte diferit după lansare. Nouă întrebări care îți arată din timp cu cine lucrezi.',
+        'faq' => [
+            ['q' => 'Ce trebuie să primesc la finalul proiectului?', 'a' => 'Toate accesele: domeniu, găzduire, panoul de administrare, conturile de măsurare. Plus o instruire scurtă și, ideal, o documentație de câteva pagini.'],
+            ['q' => 'Este normal ca oferta să fie un preț fix?', 'a' => 'Pentru un site cu cerințe clare, da. Pentru o platformă mai mare, este normal ca proiectul să fie împărțit pe etape, fiecare cu preț și livrabile clare.'],
+        ],
+        'body' => <<<'HTML'
+<p>Un site prost ales costă de două ori: o dată când îl plătești și a doua oară când îl refaci. Înainte să semnezi, pune aceste întrebări. Răspunsurile îți spun mai mult decât portofoliul.</p>
+<h2>1. Al cui este site-ul la final?</h2>
+<p>Domeniul și găzduirea trebuie să fie pe numele firmei tale, iar tu să ai toate accesele. Dacă site-ul rămâne „la agenție”, nu este al tău.</p>
+<h2>2. Ce este inclus și ce nu?</h2>
+<p>Cere lista în scris: câte pagini, cine scrie textele, cine face fotografiile, câte runde de modificări, ce se întâmplă cu site-ul vechi.</p>
+<h2>3. Pe ce este construit și de ce?</h2>
+<p>O firmă serioasă îți explică de ce a ales WordPress sau cod propriu pentru cazul tău. „Așa lucrăm noi” nu este un motiv. Am scris separat despre <a href="/blog/wordpress-sau-site-pe-cod-propriu">cum se face alegerea</a>.</p>
+<h2>4. Ce se întâmplă cu adresele vechi?</h2>
+<p>Dacă ai deja un site, fiecare adresă veche trebuie redirecționată spre cea nouă. Altfel pierzi pozițiile din Google câștigate în ani.</p>
+<h2>5. Cum arată pe telefon?</h2>
+<p>Cere să vezi site-urile din portofoliu pe telefon, nu în prezentare. Cei mai mulți vizitatori vin de acolo.</p>
+<h2>6. Ce face site-ul cu o cerere primită?</h2>
+<p>Un email care se pierde printre altele nu este suficient. Cererea ar trebui să ajungă într-un loc în care cineva o urmărește până la răspuns.</p>
+<h2>7. Cine îl actualizează după lansare?</h2>
+<p>Un site neactualizat devine lent și vulnerabil. Întreabă cine face actualizările și backup-ul, cât de des și ce se întâmplă dacă ceva se strică.</p>
+<h2>8. Cum știu dacă site-ul aduce clienți?</h2>
+<p>Măsurarea cererilor și a apelurilor trebuie pusă de la început, cu acordul vizitatorului pentru cookie-uri.</p>
+<h2>9. Pot vorbi cu un client al vostru?</h2>
+<p>Studiile de caz arată ce s-a construit. O discuție cu un client arată cum a fost colaborarea.</p>
+<div class="callout">La VITIM răspundem în scris la toate cele nouă, înainte de ofertă. Vezi <a href="/proiecte">proiectele</a> și pagina <a href="/servicii/site-uri-web">Creare site-uri web</a>.</div>
+HTML,
+    ],
+    [
+        'slug' => 'geo-cum-ajunge-firma-ta-in-raspunsurile-asistentilor-ai',
+        'title' => 'GEO: cum ajunge firma ta în răspunsurile asistenților AI',
+        'category' => 'SEO',
+        'tags' => 'geo, seo, asistenti ai, llms.txt, date structurate',
+        'published_at' => '2026-12-09 07:00:00',
+        'excerpt' => 'Tot mai mulți oameni întreabă un asistent AI „ce firmă îmi recomanzi pentru…”. Ce poți face ca răspunsul să găsească informații corecte despre firma ta, fără promisiuni imposibile.',
+        'faq' => [
+            ['q' => 'Ce înseamnă GEO?', 'a' => 'Optimizarea pentru motoarele generative: pregătirea site-ului astfel încât asistenții AI să găsească și să înțeleagă corect informațiile despre firmă atunci când răspund la o întrebare.'],
+            ['q' => 'Poate cineva garanta că un asistent AI îmi recomandă firma?', 'a' => 'Nu. Nimeni nu controlează răspunsurile asistenților. Se poate însă avea grijă ca informațiile despre firmă să fie clare, complete și ușor de citit de ei.'],
+            ['q' => 'GEO înlocuiește SEO?', 'a' => 'Nu. Se sprijină pe același fundament: un site rapid, bine structurat, cu conținut util. GEO adaugă câteva lucruri în plus, cum ar fi rezumatul firmei și datele structurate complete.'],
+        ],
+        'body' => <<<'HTML'
+<p>O parte din căutări nu mai trec prin lista clasică de rezultate. Omul întreabă direct un asistent AI și primește un răspuns, uneori cu două, trei firme numite. Pregătirea site-ului pentru aceste răspunsuri se numește <strong>GEO</strong> (optimizare pentru motoarele generative).</p>
+<p>Un lucru de spus de la început: <strong>nimeni nu poate garanta că un asistent AI îți va recomanda firma</strong>. Ce se poate face este ca, atunci când asistentul caută, să găsească informații clare și corecte despre tine.</p>
+<h2>1. Nu le bloca accesul</h2>
+<p>Fișierul robots.txt al site-ului poate bloca, uneori din greșeală, roboții asistenților AI. Dacă nu pot citi site-ul, nu au de unde să te cunoască.</p>
+<h2>2. Spune clar cine ești și ce faci</h2>
+<p>Pe prima pagină și pe pagina „Despre noi”, în text simplu: ce face firma, pentru cine, unde și cum poate fi contactată. Fără sloganuri în loc de informații.</p>
+<h2>3. Completează datele structurate</h2>
+<p>Datele structurate sunt informații scrise în pagină într-un format pe care roboții îl citesc fără să ghicească: numele firmei, adresa, telefonul, programul, zona deservită, serviciile și profilurile oficiale.</p>
+<h2>4. Răspunde la întrebări reale</h2>
+<p>Asistenții răspund la întrebări. Paginile care conțin întrebările clienților și răspunsuri scurte, corecte, sunt cele mai ușor de folosit de ei. O secțiune de întrebări frecvente pe fiecare pagină de serviciu ajută.</p>
+<h2>5. Adaugă un rezumat pentru asistenți (llms.txt)</h2>
+<p>Este un fișier text simplu, la rădăcina site-ului, care rezumă firma, serviciile și paginile importante. Nu este un standard oficial, dar este ușor de citit de asistenți.</p>
+<h2>6. Fii același peste tot</h2>
+<p>Numele, adresa și telefonul firmei ar trebui să fie identice pe site, în profilul Google al firmei și în directoarele în care apari. Informațiile care se contrazic scad încrederea.</p>
+<h2>7. Arată dovezi</h2>
+<p>Studii de caz cu nume reale, proiecte care pot fi verificate, recenzii adevărate. Fără cifre inventate: se verifică ușor și strică mai mult decât ajută.</p>
+<h2>Cum verifici unde ești</h2>
+<p>În raportul fiecărui site administrat de noi există un scor de vizibilitate în asistenții AI, care verifică punctele de mai sus și arată ce lipsește. Vezi <a href="/vitim-ai">VITIM AI</a> și serviciul de <a href="/servicii/seo">SEO</a>.</p>
+<div class="callout">Vrei să știi cum arată site-ul tău pentru un asistent AI? Scrie-ne și îți trimitem verificarea.</div>
+HTML,
+    ],
 ];
