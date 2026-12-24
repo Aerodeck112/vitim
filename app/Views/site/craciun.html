@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crăciun fericit de la Echipa VITIM</title>
+<meta name="description" content="O felicitare pe care o pornești chiar tu. Aprinde luminițele din brad și vezi ce urmează.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#05070d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crăciun fericit de la Echipa VITIM">
+<meta property="og:description" content="O felicitare pe care o pornești chiar tu. Aprinde luminițele din brad.">
+<meta property="og:image" content="{{BASE}}/assets/img/craciun.png">
+<meta property="og:url" content="{{BASE}}/craciun">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{BASE}}/assets/img/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Geist";src:url("{{BASE}}/assets/fonts/Geist-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("{{BASE}}/assets/fonts/GeistMono-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#05070d;--ink:#eef2fb;--dim:#8d99b3;--line:#1b2540;--blue:#4d82ec;--blue-2:#3f6fd6;--ok:#47d7a0;--gold:#ffc94d;--red:#ff5d6c;
+  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 58%,rgba(77,130,236,.16),transparent 70%),radial-gradient(40% 30% at 50% 100%,rgba(71,215,160,.07),transparent 70%);transition:opacity 1.2s}
+body.done .glow{background:radial-gradient(60% 45% at 50% 55%,rgba(255,201,77,.16),transparent 70%),radial-gradient(45% 35% at 50% 100%,rgba(77,130,236,.14),transparent 70%)}
+
+/* ecranul de pornire: terminal */
+.boot{position:fixed;inset:0;display:grid;place-items:center;padding:24px;z-index:5;transition:opacity .7s,visibility .7s}
+body.on .boot{opacity:0;visibility:hidden;pointer-events:none}
+.term{width:min(560px,100%);border:1px solid var(--line);border-radius:16px;background:rgba(9,13,24,.86);backdrop-filter:blur(8px);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line);font:500 12px/1 var(--mono);color:var(--dim)}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#26314f}
+.term-bar span{margin-left:8px}
+.term-body{padding:20px 20px 24px;font:400 14.5px/1.75 var(--mono);min-height:236px}
+.term-body p{margin:0;white-space:pre-wrap;word-break:break-word}
+.term-body .p{color:var(--blue)}
+.term-body .ok{color:var(--ok)}
+.term-body .hi{color:var(--gold)}
+.caret{display:inline-block;width:8px;height:1.05em;background:var(--ink);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.power{display:none;margin:20px 0 0;width:100%;align-items:center;justify-content:center;gap:12px;padding:16px 18px;border-radius:12px;border:1px solid rgba(77,130,236,.6);background:linear-gradient(180deg,#4d82ec,#3f6fd6);color:#fff;font:600 16.5px/1 var(--sans);box-shadow:0 10px 30px rgba(63,111,214,.45);transition:transform .15s,box-shadow .15s}
+.power.show{display:flex;animation:rise .5s ease both}
+.power:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(63,111,214,.6)}
+.power:active{transform:translateY(0) scale(.98)}
+.power svg{width:20px;height:20px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+
+/* scena */
+.stage{position:fixed;inset:0;opacity:0;transition:opacity 1s .2s;pointer-events:none}
+body.on .stage{opacity:1}
+.stage .hud a,.stage .hud button,.stage .orn{pointer-events:none}
+body.on .stage .hud a,body.on .stage .hud button,body.on .stage .orn{pointer-events:auto}
+.hud{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 18px 0;z-index:4;font:500 13px/1 var(--mono);color:var(--dim)}
+.hud b{color:var(--ink);font-weight:600}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 15px/1 var(--sans);letter-spacing:.02em}
+.brand small{font:500 11px/1 var(--mono);color:var(--dim);letter-spacing:.08em}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(9,13,24,.7);backdrop-filter:blur(6px)}
+.hud-r{display:flex;gap:8px;align-items:center}
+.snd{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(9,13,24,.7);display:grid;place-items:center;padding:0}
+.snd svg{width:17px;height:17px}
+.snd[aria-pressed="false"] .w{display:none}
+.snd[aria-pressed="true"] .x{display:none}
+
+.orn{position:fixed;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;background:transparent;padding:0;z-index:3;opacity:0;transform:scale(.4);transition:opacity .5s,transform .5s cubic-bezier(.2,1.4,.4,1)}
+.orn.in{opacity:1;transform:scale(1)}
+.orn::before{content:"";position:absolute;inset:13px;border-radius:50%;background:#101a33;border:1.5px solid #3a4c7a;transition:.35s}
+.orn::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px solid rgba(141,153,179,.55);animation:ring 1.9s ease-out infinite}
+@keyframes ring{from{transform:scale(.55);opacity:.9}to{transform:scale(1.15);opacity:0}}
+.orn:hover::before{border-color:var(--ink)}
+.orn.lit::before{inset:11px;background:var(--c);border-color:#fff;box-shadow:0 0 14px var(--c),0 0 38px var(--c)}
+.orn.lit::after{animation:none;inset:8px;border-color:var(--c);opacity:.5}
+.star{position:fixed;width:64px;height:64px;margin:-32px 0 0 -32px;border:0;background:transparent;padding:0;z-index:3;opacity:0;transition:opacity .8s,transform .8s cubic-bezier(.2,1.5,.4,1),filter .8s;transform:scale(.5) rotate(-30deg);color:#2a3861;pointer-events:none}
+.star.in{opacity:1;transform:none}
+.star svg{width:100%;height:100%}
+.star.lit{color:var(--gold);filter:drop-shadow(0 0 12px rgba(255,201,77,.9)) drop-shadow(0 0 40px rgba(255,201,77,.6));animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.hint{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;font:500 13.5px/1.4 var(--mono);color:var(--dim);text-align:center;width:max-content;max-width:calc(100% - 32px);transition:opacity .5s}
+.hint.off{opacity:0}
+.toast{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:4;width:min(440px,calc(100% - 28px));padding:14px 16px;border-radius:14px;border:1px solid var(--line);border-left:3px solid var(--c,var(--ok));background:rgba(9,13,24,.92);backdrop-filter:blur(8px);box-shadow:0 18px 50px rgba(0,0,0,.5);opacity:0;transition:opacity .35s,transform .35s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast small{display:block;font:600 11.5px/1 var(--mono);letter-spacing:.06em;color:var(--c,var(--ok));margin-bottom:7px}
+.toast p{margin:0;font-size:15.5px;line-height:1.45}
+
+/* finalul */
+.final{position:fixed;inset:0;display:grid;place-items:end center;padding:20px 16px calc(22px + env(safe-area-inset-bottom));z-index:6;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .9s,visibility .9s}
+body.done .final{opacity:1;visibility:visible}
+.card{width:min(600px,100%);padding:26px 24px 22px;border-radius:20px;border:1px solid rgba(255,201,77,.28);background:linear-gradient(180deg,rgba(13,18,33,.95),rgba(7,10,19,.97));box-shadow:0 30px 90px rgba(0,0,0,.6);text-align:center;pointer-events:auto;transform:translateY(24px);transition:transform .9s cubic-bezier(.2,1,.3,1)}
+body.done .card{transform:none}
+.card .eyebrow{font:600 11.5px/1 var(--mono);letter-spacing:.16em;color:var(--gold)}
+.card h1{margin:12px 0 12px;font-size:clamp(30px,7vw,46px);line-height:1.05;letter-spacing:-.03em;font-weight:650;text-wrap:balance}
+.card p{margin:0 auto 10px;max-width:46ch;color:#c5cee2;font-size:16.5px;line-height:1.6;text-wrap:pretty}
+.card .sign{margin-top:16px;color:var(--ink);font-weight:600}
+.card .sign span{display:block;font:500 12px/1.6 var(--mono);color:var(--dim);letter-spacing:.06em}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.btn{padding:13px 18px;border-radius:12px;border:1px solid var(--line);background:#0e1528;font-weight:600;font-size:15px;transition:.15s}
+.btn:hover{border-color:#39497a;transform:translateY(-1px)}
+.btn.pri{background:linear-gradient(180deg,#4d82ec,#3f6fd6);border-color:transparent;color:#fff}
+.card a.site{display:inline-block;margin-top:16px;font:500 12.5px/1 var(--mono);color:var(--dim);text-decoration:none}
+.card a.site:hover{color:var(--ink)}
+
+@media (max-width:520px){.brand small{display:none}.term-body{font-size:13.5px;padding:16px 16px 20px}.card{padding:20px 16px 14px}.card h1{font-size:29px;margin:10px 0}.card p{font-size:14.5px;line-height:1.5;margin-bottom:6px}.card .sign{margin-top:10px}.acts{margin-top:12px;gap:8px}.btn{padding:11px 14px;font-size:14.5px}.card a.site{margin-top:10px}}
+@media (max-height:620px){.card h1{font-size:28px}.card p{font-size:14.5px;margin-bottom:6px}.acts{margin-top:12px}}
+@media (prefers-reduced-motion:reduce){.orn::after,.star.lit,.caret{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+
+<main>
+  <section class="boot" id="boot" aria-label="Pornire">
+    <div class="term">
+      <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>vitim@sarbatori: ~</span></div>
+      <div class="term-body">
+        <div id="lines" aria-live="polite"></div>
+        <button class="power" id="power" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9"/><path d="M6.3 7.2a8 8 0 1 0 11.4 0"/></svg>
+          Pornește Crăciunul
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" id="stage" aria-label="Bradul">
+    <div class="hud">
+      <a class="brand" href="https://vitim.ro" target="_blank" rel="noopener">VITIM <small>IT &amp; AI</small></a>
+      <div class="hud-r">
+        <span class="pill" aria-live="polite">Luminițe <b id="count">0 / 8</b></span>
+        <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Sunet" title="Sunet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="orns"></div>
+    <button class="star" id="star" type="button" tabindex="-1" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.6l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17l-6.2 3.7 1.6-7L2 8.9l7.1-.7z"/></svg>
+    </button>
+    <p class="hint" id="hint">Atinge luminițele din brad ca să le aprinzi</p>
+    <div class="toast" id="toast" role="status"><small id="toast-k"></small><p id="toast-t"></p></div>
+  </section>
+
+  <section class="final" id="final" aria-label="Urare" aria-hidden="true">
+    <div class="card">
+      <div class="eyebrow">SISTEM PORNIT · 2026 → 2027</div>
+      <h1 id="wish">Crăciun fericit!</h1>
+      <p>Vă mulțumim că ați fost alături de noi anul acesta. Fiecare proiect făcut împreună a însemnat încredere, iar pentru asta vă suntem recunoscători.</p>
+      <p>Vă dorim sărbători liniștite, cu cei dragi, și un an nou cu sănătate și spor.</p>
+      <p class="sign">Echipa VITIM<span>departamentul vostru extern de IT &amp; AI</span></p>
+      <div class="acts">
+        <button class="btn pri" id="share" type="button">Trimite mai departe</button>
+        <button class="btn" id="again" type="button">Aprinde bradul din nou</button>
+      </div>
+      <a class="site" href="https://vitim.ro" target="_blank" rel="noopener">vitim.ro</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- pentru cine este felicitarea: ?pentru=Numele firmei (doar text) ----------
+  var who = '';
+  try { who = (new URLSearchParams(location.search).get('pentru') || '').replace(/[<>{}\[\]\\\/]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40); } catch (e) {}
+  if (who) { $('wish').textContent = 'Crăciun fericit, ' + who + '!'; document.title = 'Crăciun fericit, ' + who + '! · Echipa VITIM'; }
+
+  var WISHES = [
+    ['BACKUP FĂCUT', 'Am salvat tot ce a fost frumos anul acesta. Restul se poate șterge.', '#4d82ec'],
+    ['ACTUALIZARE INSTALATĂ', 'Versiunea de sărbători: mai multă răbdare, mai puține erori.', '#47d7a0'],
+    ['FIREWALL PORNIT', 'Grijile rămân afară până după Anul Nou.', '#ff5d6c'],
+    ['PING CĂTRE CEI DRAGI', 'Răspuns primit în mai puțin de o secundă. Conexiune stabilă.', '#ffc94d'],
+    ['CACHE GOLIT', 'Lăsăm în urmă ce n-a mers și pornim curat.', '#b98cff'],
+    ['TICHET ÎNCHIS', 'Stresul de peste an: rezolvat. Nu se redeschide.', '#4dd6ec'],
+    ['UPTIME DE SĂRBĂTORI', 'Timp cu familia: disponibil 100%, fără întreruperi.', '#ff9d5c'],
+    ['PAROLĂ NOUĂ PENTRU 2027', 'Sănătate, liniște și spor. Nu trebuie schimbată la 90 de zile.', '#ff7ac8'],
+  ];
+
+  // ---------- sunet: clopoței sintetizați, fără fișiere ----------
+  var AC = null, soundOn = true;
+  function bell(freq, when, dur, vol) {
+    if (!soundOn || !AC) return;
+    var t = AC.currentTime + (when || 0), g = AC.createGain(); g.connect(AC.destination);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.16, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 1.1));
+    [1, 2.01, 3.02].forEach(function (m, i) {
+      var o = AC.createOscillator(), og = AC.createGain(); o.type = 'sine'; o.frequency.value = freq * m; og.gain.value = [1, 0.32, 0.12][i];
+      o.connect(og); og.connect(g); o.start(t); o.stop(t + (dur || 1.1) + 0.05);
+    });
+  }
+  var N = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.0, A4: 440.0, C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99 };
+  var SCALE = [N.C4, N.E4, N.G4, N.A4, N.C5, N.D5, N.E5, N.G5];
+  function jingle() { // primele măsuri din „Jingle Bells” (melodie din domeniul public)
+    var seq = [[N.E5, 1], [N.E5, 1], [N.E5, 2], [N.E5, 1], [N.E5, 1], [N.E5, 2], [N.E5, 1], [N.G5, 1], [N.C5, 1.5], [N.D5, 0.5], [N.E5, 4]], t = 0.15;
+    seq.forEach(function (s) { bell(s[0], t, 0.9 + s[1] * 0.25, 0.14); bell(s[0] / 2, t, 0.7, 0.05); t += s[1] * 0.26; });
+  }
+
+  // ---------- pânza: rețea în formă de brad, zăpadă, artificii ----------
+  var cv = $('sky'), cx = cv.getContext('2d'), W = 0, H = 0, DPR = 1;
+  var nodes = [], edges = [], orn = [], top = { x: 0, y: 0 }, trunk = null;
+  var snow = [], sparks = [], pulses = [], ptr = { x: -999, y: -999 }, started = 0, lit = 0, finished = false, built = false;
+
+  function rnd(seed) { var x = Math.sin(seed * 127.1) * 43758.5453; return x - Math.floor(x); }
+
+  function layout() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var topY = Math.max(96, H * 0.17), botY = H * 0.76;
+    if (finished) { // bradul se strânge în spațiul rămas deasupra urării
+      var ct = document.querySelector('.card').getBoundingClientRect().top;
+      topY = Math.max(W < 520 ? 118 : 84, Math.min(topY, ct * 0.3)); botY = Math.max(topY + 90, ct - 30);
+    }
+    var rows = 7, half = Math.min(W * 0.43, (botY - topY) * 0.62, 330), mid = W / 2;
+    nodes = []; edges = [];
+    for (var r = 0; r < rows; r++) {
+      var n = r + 1, y = topY + (botY - topY) * (r / (rows - 1)), spread = half * (r / (rows - 1));
+      for (var i = 0; i < n; i++) {
+        var fx = n === 1 ? 0 : (i / (n - 1)) * 2 - 1, id = nodes.length;
+        nodes.push({ x: mid + fx * spread + (rnd(id + 3) - 0.5) * (r ? 12 : 0), y: y + (rnd(id + 11) - 0.5) * (r ? 12 : 0), r: r, i: i, d: r * 0.22 + rnd(id) * 0.15 });
+        if (r > 0) {
+          var base = id - i - (n - 1);
+          [i - 1, i].forEach(function (pi) { if (pi >= 0 && pi < n - 1) edges.push({ a: base + pi, b: id, d: (r - 1) * 0.22 + rnd(id * 7 + pi) * 0.2 }); });
+          if (i > 0) edges.push({ a: id - 1, b: id, d: r * 0.22 + 0.12, h: 1 });
+        }
+      }
+    }
+    top = nodes[0];
+    trunk = { x: mid, y: botY, h: Math.min(38, H * 0.05) };
+    // cele 8 luminițe: noduri fixe, răspândite pe brad
+    var pick = [[1, 0], [2, 2], [3, 1], [4, 3], [4, 0], [5, 2], [6, 5], [6, 1]];
+    orn.forEach(function (o, k) {
+      var p = pick[k], nd = nodes[(p[0] * (p[0] + 1)) / 2 + p[1]]; o.node = nd;
+      o.el.style.left = nd.x + 'px'; o.el.style.top = nd.y + 'px';
+    });
+    var st = $('star'); st.style.left = top.x + 'px'; st.style.top = (top.y - 30) + 'px';
+    var want = reduce ? 40 : Math.round(Math.min(170, W * H / 7000));
+    while (snow.length < want) snow.push(flake(true));
+    snow.length = want;
+  }
+  function flake(any) { return { x: Math.random() * W, y: any ? Math.random() * H : -8, r: 0.6 + Math.random() * 2.1, vy: 0.25 + Math.random() * 0.75, vx: 0, ph: Math.random() * 6.3, a: 0.25 + Math.random() * 0.6 }; }
+
+  function burst(x, y, color, n, power) {
+    if (reduce) n = Math.round(n / 4);
+    for (var i = 0; i < n; i++) {
+      var an = Math.random() * 6.283, sp = (0.4 + Math.random()) * (power || 3.2);
+      sparks.push({ x: x, y: y, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp - 0.6, life: 1, dec: 0.012 + Math.random() * 0.02, c: color, r: 1 + Math.random() * 1.8 });
+    }
+  }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    cx.clearRect(0, 0, W, H);
+    var t = started ? (now - started) / 1000 : 0;
+
+    // zăpada (se ferește de deget sau de cursor)
+    for (var i = 0; i < snow.length; i++) {
+      var f = snow[i], dx = f.x - ptr.x, dy = f.y - ptr.y, d2 = dx * dx + dy * dy;
+      if (d2 < 12000) { var k = (1 - d2 / 12000) * 0.9, d = Math.sqrt(d2) || 1; f.vx += (dx / d) * k; f.y += (dy / d) * k; }
+      f.vx *= 0.94; f.x += f.vx + Math.sin(now / 1400 + f.ph) * 0.3; f.y += f.vy;
+      if (f.y > H + 8 || f.x < -20 || f.x > W + 20) snow[i] = flake(false);
+      cx.globalAlpha = f.a * (started ? 1 : 0.55); cx.fillStyle = '#dfe8ff';
+      cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fill();
+    }
+    cx.globalAlpha = 1;
+    if (!started) return;
+
+    // cablurile bradului
+    var glowAll = finished ? 0.5 + 0.5 * Math.sin(now / 420) : 0;
+    cx.lineCap = 'round';
+    for (var e = 0; e < edges.length; e++) {
+      var ed = edges[e], A = nodes[ed.a], B = nodes[ed.b], p = Math.max(0, Math.min(1, (t - ed.d) / 0.6));
+      if (p <= 0) continue;
+      var warm = (lit / 8);
+      cx.strokeStyle = finished ? 'rgba(255,201,77,' + (0.22 + glowAll * 0.2) + ')' : 'rgba(' + Math.round(77 + warm * 40) + ',' + Math.round(130 + warm * 60) + ',236,' + (ed.h ? 0.16 : 0.3) + ')';
+      cx.lineWidth = ed.h ? 1 : 1.4;
+      cx.beginPath(); cx.moveTo(A.x, A.y); cx.lineTo(A.x + (B.x - A.x) * p, A.y + (B.y - A.y) * p); cx.stroke();
+    }
+    // trunchiul
+    var tp = Math.max(0, Math.min(1, (t - 1.7) / 0.5));
+    if (tp > 0) { cx.strokeStyle = 'rgba(141,153,179,.45)'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(trunk.x, trunk.y + 6); cx.lineTo(trunk.x, trunk.y + 6 + trunk.h * tp); cx.stroke(); }
+    // nodurile
+    for (var n = 0; n < nodes.length; n++) {
+      var nd = nodes[n], np = Math.max(0, Math.min(1, (t - nd.d - 0.3) / 0.4));
+      if (np <= 0) continue;
+      var tw = 0.6 + 0.4 * Math.sin(now / 600 + n * 1.7);
+      cx.fillStyle = finished ? WISHES[n % 8][2] : 'rgba(200,215,255,' + (0.45 + tw * 0.35) + ')';
+      cx.globalAlpha = finished ? 0.55 + tw * 0.45 : 1;
+      cx.beginPath(); cx.arc(nd.x, nd.y, (finished ? 3.1 : 2.2) * np, 0, 6.283); cx.fill();
+    }
+    cx.globalAlpha = 1;
+    // pachete de date care circulă prin rețea
+    if (t > 2 && !reduce && Math.random() < (finished ? 0.5 : 0.12 + lit * 0.03)) {
+      var pe = edges[(Math.random() * edges.length) | 0];
+      pulses.push({ e: pe, p: 0, s: 0.012 + Math.random() * 0.02, c: lit ? WISHES[(Math.random() * Math.max(1, lit)) | 0][2] : '#8fb2ff', up: Math.random() < 0.5 });
+    }
+    for (var q = pulses.length - 1; q >= 0; q--) {
+      var pu = pulses[q]; pu.p += pu.s; if (pu.p >= 1) { pulses.splice(q, 1); continue; }
+      var a1 = nodes[pu.e.a], b1 = nodes[pu.e.b], pp = pu.up ? 1 - pu.p : pu.p;
+      cx.fillStyle = pu.c; cx.shadowColor = pu.c; cx.shadowBlur = 8;
+      cx.beginPath(); cx.arc(a1.x + (b1.x - a1.x) * pp, a1.y + (b1.y - a1.y) * pp, 1.9, 0, 6.283); cx.fill();
+    }
+    cx.shadowBlur = 0;
+    // scântei
+    for (var s = sparks.length - 1; s >= 0; s--) {
+      var sp = sparks[s]; sp.life -= sp.dec; if (sp.life <= 0) { sparks.splice(s, 1); continue; }
+      sp.vy += 0.035; sp.vx *= 0.985; sp.vy *= 0.985; sp.x += sp.vx; sp.y += sp.vy;
+      cx.globalAlpha = sp.life; cx.fillStyle = sp.c; cx.beginPath(); cx.arc(sp.x, sp.y, sp.r, 0, 6.283); cx.fill();
+    }
+    cx.globalAlpha = 1;
+    if (!built && t > 2.3) { built = true; reveal(); }
+  }
+
+  // ---------- luminițele (butoane reale, se pot aprinde și de la tastatură) ----------
+  var box = $('orns');
+  WISHES.forEach(function (w, k) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'orn'; b.style.setProperty('--c', w[2]);
+    b.setAttribute('aria-label', 'Luminița ' + (k + 1) + ', stinsă'); b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () { light(k); });
+    box.appendChild(b); orn.push({ el: b, on: false, node: null });
+  });
+  function reveal() {
+    orn.forEach(function (o, k) { setTimeout(function () { o.el.classList.add('in'); }, k * 90); });
+    setTimeout(function () { $('star').classList.add('in'); }, 800);
+  }
+  var toastTimer = null;
+  function toast(k) {
+    var w = WISHES[k], el = $('toast'); el.style.setProperty('--c', w[2]);
+    $('toast-k').textContent = '✓ ' + w[0]; $('toast-t').textContent = w[1];
+    el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 4200);
+  }
+  function light(k) {
+    var o = orn[k]; if (o.on || finished) return;
+    o.on = true; lit++; o.el.classList.add('lit'); o.el.setAttribute('aria-pressed', 'true'); o.el.setAttribute('aria-label', 'Luminița ' + (k + 1) + ', aprinsă: ' + WISHES[k][1]);
+    $('count').textContent = lit + ' / 8'; $('hint').classList.add('off');
+    burst(o.node.x, o.node.y, WISHES[k][2], 34, 3);
+    bell(SCALE[lit - 1], 0, 1.3); bell(SCALE[lit - 1] * 1.5, 0.09, 1.0, 0.07);
+    toast(k);
+    if (lit === 8) setTimeout(finale, 1500);
+  }
+  function finale() {
+    finished = true; $('toast').classList.remove('show');
+    $('star').classList.add('lit'); document.body.classList.add('done'); $('final').setAttribute('aria-hidden', 'false');
+    layout(); setTimeout(layout, 1000); jingle();
+    var colors = WISHES.map(function (w) { return w[2]; }), shots = reduce ? 3 : 9;
+    for (var i = 0; i < shots; i++) (function (i) {
+      setTimeout(function () { burst(W * (0.15 + Math.random() * 0.7), H * (0.1 + Math.random() * 0.3), colors[i % 8], 70, 4.6); }, 250 + i * 420);
+    })(i);
+    burst(top.x, top.y - 30, '#ffc94d', 110, 5.2);
+    setTimeout(function () { try { $('share').focus({ preventScroll: true }); } catch (e) {} }, 1200);
+  }
+  function reset() {
+    finished = false; lit = 0; built = false; pulses = []; sparks = [];
+    document.body.classList.remove('done'); $('final').setAttribute('aria-hidden', 'true'); $('star').classList.remove('lit', 'in');
+    orn.forEach(function (o, k) { o.on = false; o.el.classList.remove('lit', 'in'); o.el.setAttribute('aria-pressed', 'false'); o.el.setAttribute('aria-label', 'Luminița ' + (k + 1) + ', stinsă'); });
+    $('count').textContent = '0 / 8'; $('hint').classList.remove('off');
+    layout(); started = performance.now();
+  }
+
+  // ---------- pornirea: terminalul ----------
+  var LINES = [
+    ['p', '$ ', 'verifică --anul 2026'],
+    ['ok', '', '  ✓ un an întreg lucrat împreună'],
+    ['p', '$ ', 'caută --clienți-de-nădejde'],
+    ['hi', '', '  ✓ găsit: ' + (who || 'chiar tu, cel care citește')],
+    ['p', '$ ', 'pregătește surpriza.exe'],
+    ['ok', '', '  ✓ gata. Lipsește un singur click.'],
+  ];
+  function type(done) {
+    var host = $('lines'), li = 0;
+    function next() {
+      if (li >= LINES.length) { done(); return; }
+      var L = LINES[li++], p = document.createElement('p'), pre = document.createElement('span'), txt = document.createElement('span'), car = document.createElement('span');
+      pre.className = 'p'; pre.textContent = L[1]; txt.className = L[0] === 'p' ? '' : L[0]; car.className = 'caret';
+      p.appendChild(pre); p.appendChild(txt); p.appendChild(car); host.appendChild(p);
+      var s = L[2], i = 0, fast = L[0] !== 'p' || reduce;
+      (function tick() {
+        if (fast) { txt.textContent = s; i = s.length; } else { txt.textContent = s.slice(0, ++i); }
+        if (i < s.length) setTimeout(tick, 22 + Math.random() * 38); else { p.removeChild(car); setTimeout(next, fast ? 260 : 180); }
+      })();
+    }
+    setTimeout(next, 450);
+  }
+  type(function () { $('power').classList.add('show'); });
+
+  $('power').addEventListener('click', function () {
+    try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { AC = null; }
+    document.body.classList.add('on'); started = performance.now();
+    bell(N.C4, 0, 1.6, 0.12); bell(N.G4, 0.12, 1.5, 0.1); bell(N.C5, 0.24, 1.8, 0.1);
+  });
+  $('snd').addEventListener('click', function () { soundOn = !soundOn; this.setAttribute('aria-pressed', soundOn ? 'true' : 'false'); if (soundOn) bell(N.E5, 0, 0.6, 0.1); });
+  $('again').addEventListener('click', reset);
+  $('share').addEventListener('click', function () {
+    var url = location.origin + location.pathname, btn = this, data = { title: 'Crăciun fericit de la Echipa VITIM', text: 'O felicitare pe care o pornești chiar tu.', url: url };
+    function copied() { var o = btn.textContent; btn.textContent = 'Link copiat'; setTimeout(function () { btn.textContent = o; }, 2200); }
+    if (navigator.share) { navigator.share(data).catch(function () {}); }
+    else if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(copied, function () { prompt('Copiază linkul:', url); }); }
+    else { prompt('Copiază linkul:', url); }
+  });
+
+  // ---------- atingeri ----------
+  function move(e) { var p = e.touches ? e.touches[0] : e; if (p) { ptr.x = p.clientX; ptr.y = p.clientY; } }
+  window.addEventListener('pointermove', move, { passive: true });
+  window.addEventListener('touchmove', move, { passive: true });
+  window.addEventListener('pointerleave', function () { ptr.x = ptr.y = -999; });
+  window.addEventListener('touchend', function () { ptr.x = ptr.y = -999; }, { passive: true });
+  cv.addEventListener('pointerdown', function (e) { if (started) { burst(e.clientX, e.clientY, '#dfe8ff', 16, 2.2); bell(N.E5 * (0.8 + Math.random() * 0.6), 0, 0.5, 0.05); } });
+  window.addEventListener('resize', layout);
+  window.addEventListener('orientationchange', function () { setTimeout(layout, 200); });
+
+  layout(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

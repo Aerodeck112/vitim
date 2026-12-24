@@ -74,6 +74,13 @@ final class PageController extends SiteController
         ];
     }
 
+    /** Felicitarea interactivă de sărbători: pagină de sine stătătoare, fără indexare. Numele destinatarului vine din ?pentru=. */
+    public function craciun(): string
+    {
+        header('X-Robots-Tag: noindex, nofollow');
+        return str_replace('{{BASE}}', rtrim(abs_url('/'), '/'), (string)file_get_contents(APP_PATH . '/Views/site/craciun.html'));
+    }
+
     public function contact(): string
     {
         $page = DB::row("SELECT * FROM pages WHERE slug = 'contact'") ?? ['title' => 'Contact', 'subtitle' => '', 'body' => '', 'slug' => 'contact'];

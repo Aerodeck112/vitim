@@ -1,5 +1,13 @@
 # Istoric versiuni
 
+## 1.14.1 — felicitarea interactivă de sărbători
+
+- Pagină nouă, **/craciun**: o felicitare pe care clientul o pornește singur. Un terminal „pornește Crăciunul”, apare un brad desenat ca o rețea, cu opt luminițe de aprins; fiecare arată o urare scurtă, pe tema IT. Când sunt toate aprinse, se aprinde steaua, pornesc artificiile și un colind, iar la final apare mulțumirea semnată de Echipa VITIM.
+- **Cu numele clientului**: adaugă `?pentru=Numele firmei` la link (de exemplu `/craciun?pentru=Dental Arena`) și numele apare în terminal și în urare.
+- Zăpada se ferește de deget sau de cursor; sunetul se poate opri; luminițele se pot aprinde și de la tastatură.
+- Linkul are imagine proprie când e trimis pe WhatsApp sau Facebook. Pagina nu apare în Google și nu este în sitemap.
+- Reparat: pe găzduirile lente, instalarea și actualizările care procesează capturile proiectelor se puteau opri la limita de 30 de secunde.
+
 ## 1.14.0 — creare site-uri web: WordPress și cod propriu, pagini pe orașe, GEO
 
 - **Creare site-uri web**, serviciul rescris ca pagină principală pentru căutările de creare site: WordPress și cod propriu, tabel de comparație, cum lucrăm în cinci pași, proiecte realizate cu link spre studiile de caz, secțiune pentru Târgu Mureș și nouă întrebări frecvente. Titlul paginii: „Creare site web Târgu Mureș | WordPress și cod propriu | VITIM”.

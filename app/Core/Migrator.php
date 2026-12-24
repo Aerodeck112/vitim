@@ -10,6 +10,7 @@ final class Migrator
 {
     public static function run(): array
     {
+        @set_time_limit(300); // migrările care procesează imagini pot depăși limita implicită de 30 de secunde
         // o singură rulare simultan (ex. actualizare din panou + vizitator pe site în același timp)
         $lock = @fopen(STORAGE_PATH . '/migrate.lock', 'c');
         if ($lock && !flock($lock, LOCK_EX | LOCK_NB)) {

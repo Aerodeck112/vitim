@@ -69,6 +69,7 @@ final class ProjectSync
         if ($existing) {
             return (string)$existing;
         }
+        @set_time_limit(120); // fiecare captură repornește cronometrul: găzduirile lente nu se opresc la jumătate
         $tmp = STORAGE_PATH . '/tmp/' . $file;
         copy($src, $tmp);
         [$m] = Uploader::image(['name' => $file, 'tmp_name' => $tmp, 'error' => UPLOAD_ERR_OK, 'size' => filesize($tmp)], $alt);
