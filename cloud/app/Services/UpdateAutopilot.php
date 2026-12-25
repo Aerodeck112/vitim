@@ -29,7 +29,7 @@ final class UpdateAutopilot
 
     public function due(Site $site): bool
     {
-        return $site->update_autopilot && $site->isActive() && $site->isOnline() && SeoAutopilot::supported($site)
+        return $site->update_autopilot && $site->isActive() && $site->isOnline() && SeoAutopilot::supported($site) && SeoAutopilot::wordpress($site)
             && ($site->update_autopilot_at === null || $site->update_autopilot_at->lt(now()->subDays(self::EVERY_DAYS)));
     }
 

@@ -72,10 +72,26 @@ final class Remediation
 
     public const SEO_PLUGIN_VERSION = '1.4.0';
 
+    /** Conectorul VITIM pentru site-urile construite pe cod propriu (Laravel): de la această versiune primește remedieri. */
+    public const CONNECTOR_VERSION = '2.0.0';
+
+    /** Ce poate repara conectorul pe un site pe cod propriu (restul rămân cu pașii din „Cum rezolvi”). */
+    public const CONNECTOR_FIXES = ['title', 'meta', 'lang', 'viewport', 'alt', 'schema', 'llms'];
+
+    /** Site-ul primește remedieri prin conectorul pentru cod propriu (nu prin pluginul WordPress). */
+    public static function viaConnector(?string $platform, ?string $connectorVersion): bool
+    {
+        return $platform === 'custom' && $connectorVersion !== null && version_compare($connectorVersion, self::CONNECTOR_VERSION, '>=');
+    }
+
     /** Remedierea automată pentru o problemă din audit, dacă site-ul o poate primi. */
-    public static function forAudit(string $code, ?string $connectorVersion): ?string
+    public static function forAudit(string $code, ?string $connectorVersion, ?string $platform = null): ?string
     {
         $fix = self::AUDIT_FIXES[$code] ?? null;
+        if ($platform === 'custom') {
+            return $fix !== null && self::viaConnector($platform, $connectorVersion) && str_starts_with($fix, 'seo_fix:')
+                && in_array(substr($fix, 8), self::CONNECTOR_FIXES, true) ? $fix : null;
+        }
         if ($fix === null || $connectorVersion === null || version_compare($connectorVersion, self::SEO_PLUGIN_VERSION, '<')) {
             return null;
         }

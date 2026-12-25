@@ -35,13 +35,13 @@
         <span class="sw-text"><span class="sw-label">Actualizări automate</span><span class="sw-state">{{ $site->update_autopilot ? 'pornite' : 'oprite' }}</span></span></button></form>
   </div>
   <p class="small" style="margin:10px 0 0">
-    @if (! \App\Services\SeoAutopilot::supported($site))<span class="badge warn">nu se poate aplica</span> Are nevoie de WordPress cu pluginul VITIM {{ \App\Services\Remediation::SEO_PLUGIN_VERSION }}+ și remedierile de la distanță permise.
+    @if (! (\App\Services\SeoAutopilot::supported($site) && \App\Services\SeoAutopilot::wordpress($site)))<span class="badge warn">nu se poate aplica</span> Are nevoie de WordPress cu pluginul VITIM {{ \App\Services\Remediation::SEO_PLUGIN_VERSION }}+ și remedierile de la distanță permise.
     @else Ultima rulare: <strong>{{ $site->update_autopilot_at ? $site->update_autopilot_at->setTimezone('Europe/Bucharest')->format('d.m.Y H:i') : 'încă nu' }}</strong>
       · pluginuri de actualizat acum: {{ app(\App\Services\UpdateAutopilot::class)->pending($site) }}
       @if ($site->update_autopilot_result)<br>{{ $site->update_autopilot_result }}@endif
     @endif
   </p>
-  @if (\App\Services\SeoAutopilot::supported($site))
+  @if (\App\Services\SeoAutopilot::supported($site) && \App\Services\SeoAutopilot::wordpress($site))
     <form method="post" action="{{ route('admin.sites.updates.run', [$slug, $site->id]) }}" style="margin-top:10px" onsubmit="return confirm('Faci acum backup și actualizezi pluginurile acestui site?')">@csrf<button class="btn" type="submit">Actualizează acum</button></form>
   @endif
 </div>
@@ -57,7 +57,7 @@
         <span class="sw-text"><span class="sw-label">Pilot automat</span><span class="sw-state">{{ $site->seo_autopilot ? 'pornit' : 'oprit' }}</span></span></button></form>
   </div>
   <p class="small" style="margin:10px 0 0">
-    @if (! $pilotOk)<span class="badge warn">nu se poate aplica</span> Are nevoie de WordPress cu pluginul VITIM {{ \App\Services\Remediation::SEO_PLUGIN_VERSION }}+ și remedierile de la distanță permise. Pe alte site-uri, problemele rămân cu pașii din „Cum rezolvi”.
+    @if (! $pilotOk)<span class="badge warn">nu se poate aplica</span> Are nevoie de WordPress cu pluginul VITIM {{ \App\Services\Remediation::SEO_PLUGIN_VERSION }}+ sau de un site pe cod propriu cu conectorul VITIM {{ \App\Services\Remediation::CONNECTOR_VERSION }}+, cu remedierile de la distanță permise. Pe alte site-uri, problemele rămân cu pașii din „Cum rezolvi”.
     @else Ultima rulare: <strong>{{ $site->seo_autopilot_at ? $site->seo_autopilot_at->setTimezone('Europe/Bucharest')->format('d.m.Y H:i') : 'încă nu' }}</strong>@if ($site->seo_autopilot) · următoarea: {{ $site->seo_autopilot_at ? $site->seo_autopilot_at->addDays(\App\Services\SeoAutopilot::EVERY_DAYS)->setTimezone('Europe/Bucharest')->format('d.m.Y') : 'la următorul audit' }}@endif
       · de reparat acum: {{ $pilotPending ? implode(', ', array_map(fn ($t) => mb_strtolower(\App\Services\Remediation::SEO_FIXES[$t]), $pilotPending)) : 'nimic' }}
     @endif

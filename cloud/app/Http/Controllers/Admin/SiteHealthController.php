@@ -101,7 +101,7 @@ final class SiteHealthController extends Controller
     {
         $model = Site::query()->findOrFail($site);
         $back = redirect()->route('admin.sites.health', [$this->context->organization()->slug, $model->id]);
-        if (! SeoAutopilot::supported($model)) {
+        if (! SeoAutopilot::supported($model) || ! SeoAutopilot::wordpress($model)) {
             return $back->with('error', 'Site-ul nu poate primi actualizări de la distanță.');
         }
         $result = $autopilot->run($model);

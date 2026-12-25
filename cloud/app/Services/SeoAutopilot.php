@@ -23,12 +23,21 @@ final class SeoAutopilot
 
     public function __construct(private readonly SiteCommandService $commands, private readonly SiteAuditService $audits) {}
 
-    /** Site-ul poate primi remedieri automate: WordPress cu pluginul 1.4.0+, conectat, cu remedierile de la distanță permise. */
+    /**
+     * Site-ul poate primi remedieri automate: WordPress cu pluginul 1.4.0+ sau site pe cod propriu cu conectorul 2.0.0+,
+     * conectat, cu remedierile de la distanță permise.
+     */
     public static function supported(Site $site): bool
     {
-        return in_array($site->platform?->value, ['wordpress', 'woocommerce'], true)
-            && $site->connector_version !== null && version_compare($site->connector_version, Remediation::SEO_PLUGIN_VERSION, '>=')
+        return (self::wordpress($site) || Remediation::viaConnector($site->platform?->value, $site->connector_version))
             && ! empty($site->health['command_url']) && ($site->health['remote_fixes'] ?? true) !== false;
+    }
+
+    /** WordPress cu pluginul VITIM destul de nou pentru remedieri. */
+    public static function wordpress(Site $site): bool
+    {
+        return in_array($site->platform?->value, ['wordpress', 'woocommerce'], true)
+            && $site->connector_version !== null && version_compare($site->connector_version, Remediation::SEO_PLUGIN_VERSION, '>=');
     }
 
     public function due(Site $site): bool
@@ -41,8 +50,9 @@ final class SeoAutopilot
     public function pending(Site $site): array
     {
         $fix = Remediation::combine(SiteIssue::query()->where('site_id', $site->id)->where('status', 'open')->pluck('fix'));
+        $safe = Remediation::viaConnector($site->platform?->value, $site->connector_version) ? array_intersect(self::SAFE, Remediation::CONNECTOR_FIXES) : self::SAFE;
 
-        return $fix ? array_values(array_intersect(explode('.', substr($fix, 8)), self::SAFE)) : [];
+        return $fix ? array_values(array_intersect(explode('.', substr($fix, 8)), $safe)) : [];
     }
 
     /** Rulează pilotul: întoarce comanda trimisă pluginului sau null dacă nu era nimic de reparat. */

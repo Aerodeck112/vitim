@@ -125,7 +125,7 @@ final class SiteCommandService
         $host = strtolower((string) ($parts['host'] ?? ''));
         $schemeOk = ($parts['scheme'] ?? '') === 'https' || (! app()->isProduction() && ($parts['scheme'] ?? '') === 'http');
         if ($url === '' || ! $schemeOk || ! in_array($host, [$site->domain, 'www.'.$site->domain], true)) {
-            throw ValidationException::withMessages(['fix' => 'Pluginul nu a raportat încă o adresă validă pentru remedieri (actualizează pluginul la 1.1.0 și apasă „Trimite acum” în WordPress).']);
+            throw ValidationException::withMessages(['fix' => 'Site-ul nu a raportat încă o adresă validă pentru remedieri (pe WordPress: pluginul 1.1.0+ și „Trimite acum”; pe cod propriu: conectorul 2.0.0+ și semnalul orar).']);
         }
 
         return $url;

@@ -1,5 +1,17 @@
 # VITIM AI Cloud — versiuni
 
+## 0.38.0 — specialistul SEO lucrează și pe site-urile construite pe cod propriu
+
+- Până acum, reparațiile automate de SEO mergeau doar pe WordPress. De acum merg și pe site-urile construite de VITIM pe cod propriu: titluri și descrieri lipsă, adresa canonică, etichetele pentru distribuire, limba paginii, afișarea pe telefon, textul alternativ al imaginilor, datele structurate ale firmei și rezumatul pentru asistenții AI.
+- Se completează doar ce lipsește: ce a fost scris deja pe site nu se înlocuiește. Fiecare reparație apare în **Lucrări VITIM**.
+- Pilotul automat SEO, o dată pe săptămână, funcționează la fel și pe aceste site-uri.
+
+**Actualizare:**
+- **Conectorul Laravel 2.0.0** (`connectors/laravel/Vitim.php`, tot un singur fișier) este acum în două sensuri: site-ul primește comenzi semnate de panou la `/vitim/command`. Față de 1.0.0 se adaugă două rânduri la instalare (`Vitim::routes()` în `routes/web.php` și middleware-ul în `bootstrap/app.php`); pașii sunt în README.
+- Panoul poate porni pe aceste site-uri doar șapte remedieri (`title`, `meta`, `lang`, `viewport`, `alt`, `schema`, `llms`). Ce ține de server (robots.txt, sitemap, HTTPS, antete, compresie) rămâne cu pașii din ghid. Actualizările automate de pluginuri rămân doar pe WordPress.
+- Comenzile folosesc aceeași semnătură ca pluginul WordPress, sunt valabile 5 minute și se acceptă o singură dată. Site-ul poate opri remedierile de la distanță din configurarea lui.
+- Niciun site nu are încă conectorul instalat: trebuie pus pe fiecare, prin actualizarea lui.
+
 ## 0.37.0 — agentul de clasament în Google și consilierul legal
 
 - **Clasament Google** (pagină nouă, din raportul fiecărui site): căutările pe care apare site-ul în Google, poziția medie, clicurile și afișările din ultimele 7 zile, cu schimbarea față de săptămâna dinainte. Vezi separat ce a urcat, ce a coborât și căutările noi, plus evoluția clicurilor în timp.
