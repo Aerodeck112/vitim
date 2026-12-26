@@ -14,6 +14,8 @@ use App\Models\Site;
 use App\Models\SiteCommand;
 use App\Models\SiteIssue;
 use App\Models\Subscription;
+use App\Services\ConnectorStatus;
+use App\Services\Remediation;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -97,6 +99,12 @@ final class FleetMonitor
             if ($latestPlugin !== null && $site->connector_version !== null && in_array($site->platform?->value, ['wordpress', 'woocommerce'], true)
                 && $site->isOnline() && version_compare($site->connector_version, $latestPlugin, '<')) {
                 $add('warning', 'site', $site->organization_id, "{$site->domain}: plugin vechi ({$site->connector_version}, disponibil {$latestPlugin})", null, $url, "plugin.{$site->id}.{$latestPlugin}");
+            }
+            $latestConnector = ConnectorStatus::latest()['laravel'];
+            if ($latestConnector !== null && $site->connector_version !== null && $site->platform?->value === 'custom'
+                && $site->isOnline() && version_compare($site->connector_version, $latestConnector, '<')) {
+                $add('warning', 'site', $site->organization_id, "{$site->domain}: conector vechi ({$site->connector_version}, disponibil {$latestConnector})",
+                    version_compare($site->connector_version, Remediation::CONNECTOR_VERSION, '<') ? 'Trimite doar date; nu primește remedieri.' : null, $url, "connector.{$site->id}.{$latestConnector}");
             }
             foreach ($previousScores[$site->id] ?? [] as $category => $before) {
                 $now = $site->scores[$category] ?? null;

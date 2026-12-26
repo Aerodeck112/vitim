@@ -77,6 +77,13 @@ final class ConnectorController extends Controller
         $host = strtolower((string) parse_url($data['site_url'], PHP_URL_HOST));
         $matches = $host === $site->domain || $host === 'www.'.$site->domain;
         $this->context->runAs($site->organization, function () use ($site, $data, $matches): void {
+            // site-ul știe cel mai bine ce este: platforma aleasă la adăugarea în panou se aliniază cu cea raportată
+            $wordpress = in_array($site->platform?->value, ['wordpress', 'woocommerce'], true);
+            if ($data['platform'] === 'wordpress' && ! $wordpress) {
+                $site->platform = 'wordpress';
+            } elseif ($data['platform'] === 'custom' && $wordpress) {
+                $site->platform = 'custom';
+            }
             $site->forceFill([
                 'health' => array_diff_key($data, array_flip(['connector_version'])) + ['received_at' => now()->toIso8601String()],
                 'connector_version' => $data['connector_version'],

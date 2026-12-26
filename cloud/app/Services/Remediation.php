@@ -31,7 +31,7 @@ final class Remediation
     /** Remedierile SEO făcute de plugin (1.4.0+); ținta e una sau mai multe, unite prin punct: „meta.robots”. */
     public const SEO_FIXES = [
         'meta' => 'Adaugă descrieri, canonical și Open Graph',
-        'title' => 'Activează titlurile generate de WordPress',
+        'title' => 'Completează titlurile paginilor',
         'robots' => 'Repară robots.txt',
         'sitemap' => 'Pornește sitemap-ul',
         'https' => 'Redirecționează spre HTTPS',

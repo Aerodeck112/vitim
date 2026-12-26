@@ -19,6 +19,7 @@ use App\Models\Subscription;
 use App\Models\UsageRecord;
 use App\Models\User;
 use App\Reports\ServiceCatalog;
+use App\Services\ConnectorStatus;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
@@ -73,6 +74,9 @@ final class DashboardController extends Controller
         return view('admin.sites.index', [
             // problemele deschise: doar numărul, peste toate firmele (cod de platformă)
             'sites' => Site::withoutTenancy()->with('organization')->orderBy('domain')->paginate(50),
+            // starea legăturii cu fiecare site, peste toate firmele (cod de platformă): câte sunt în fiecare stare
+            'links' => Site::withoutTenancy()->where('status', 'active')->get()->countBy(fn (Site $s) => ConnectorStatus::for($s)['key']),
+            'latest' => ConnectorStatus::latest(),
             'openIssues' => SiteIssue::withoutTenancy()->where('status', 'open')
                 ->select('site_id', DB::raw("sum(case when severity = 'critical' then 1 else 0 end) as critical"), DB::raw('count(*) as total'))
                 ->groupBy('site_id')->get()->keyBy('site_id'),

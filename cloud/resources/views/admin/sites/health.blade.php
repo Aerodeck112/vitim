@@ -13,10 +13,25 @@
 
 @include('partials.site-scores', ['site' => $site])
 
+@php($link = \App\Services\ConnectorStatus::for($site))
+<div class="card">
+  <h2>Legătura cu site-ul <span class="badge {{ $link['class'] }}">{{ $link['label'] }}</span></h2>
+  <p style="margin:0 0 6px">{{ $link['hint'] }}</p>
+  @if (\App\Services\ConnectorStatus::custom($site) || (! \App\Services\ConnectorStatus::wordpress($site) && $site->platform?->value === 'custom'))
+    <p class="small muted" style="margin:0">Pe site-urile pe cod propriu, panoul poate porni: {{ implode(', ', array_map(fn ($f) => mb_strtolower(\App\Services\Remediation::SEO_FIXES[$f]), \App\Services\Remediation::CONNECTOR_FIXES)) }}.
+      Se completează doar ce lipsește. Ce ține de server (robots.txt, sitemap, HTTPS, antete) rămâne cu pașii din „Cum rezolvi”.
+      @if ($link['key'] !== 'ok') <a href="{{ asset('downloads/vitim-laravel.php.txt') }}" download="Vitim.php">Conectorul Laravel</a> · <a href="{{ asset('downloads/vitim-laravel-instalare.md') }}" download="INSTALARE-VITIM.md">pașii de instalare</a>@endif</p>
+  @endif
+</div>
+
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px">
   <form method="post" action="{{ route('admin.sites.audit', [$slug, $site->id]) }}" onsubmit="var b=this.querySelector('button');b.disabled=true;b.textContent='Se auditează… (până la un minut)'">@csrf
     <button class="btn btn-p" type="submit">Rulează auditul SEO / securitate / legal</button></form>
-  @if (! empty($h['command_url']))
+  @if (! empty($h['command_url']) && \App\Services\ConnectorStatus::custom($site))
+    {{-- site pe cod propriu: conectorul primește doar remedieri SEO; aici doar verificăm legătura --}}
+    <form method="post" action="{{ route('admin.sites.command', [$slug, $site->id]) }}" onsubmit="var b=this.querySelector('button');b.disabled=true;b.textContent='Se verifică…'">@csrf
+      <input type="hidden" name="fix" value="scan"><button class="btn" type="submit">Verifică legătura cu site-ul</button></form>
+  @elseif (! empty($h['command_url']))
     @foreach (['scan', 'backup', 'update_all_plugins'] as $fix)
       <form method="post" action="{{ route('admin.sites.command', [$slug, $site->id]) }}" onsubmit="var b=this.querySelector('button');b.disabled=true;b.textContent='Se execută pe site…'">@csrf
         <input type="hidden" name="fix" value="{{ $fix }}"><button class="btn" type="submit">{{ $fix === 'scan' ? 'Scanează cu pluginul' : \App\Services\Remediation::label($fix) }}</button></form>

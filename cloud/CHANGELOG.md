@@ -1,5 +1,17 @@
 # VITIM AI Cloud — versiuni
 
+## 0.39.0 — legătura cu fiecare site, la vedere
+
+- Fără schimbări vizibile pentru clienți în această versiune.
+
+**Actualizare:**
+- **Site-uri (Admin):** casetă nouă „Legătura cu site-urile”, cu numărul de site-uri în fiecare stare: primește remedieri, conector vechi, remedieri oprite pe site, doar semnal, neconectat, altă adresă, fără semnal. În listă, fiecare site are starea și versiunea conectorului lui. Este lista de urmărit cât se instalează conectorul pe site-urile construite pe cod propriu.
+- **Fișa site-ului:** caseta „Legătura cu site-ul” spune într-un rând ce lipsește. Pe site-urile pe cod propriu apare doar „Verifică legătura cu site-ul”; butoanele de backup și de actualizare a pluginurilor rămân doar pe WordPress, unde au sens.
+- **Conectorul Laravel se descarcă din panou**, împreună cu pașii de instalare: din lista de site-uri, din fișa site-ului și de lângă codul de conectare.
+- **Monitorizare:** alertă nouă „conector vechi” pentru site-urile pe cod propriu, ca la pluginul WordPress.
+- Semnalul orar aliniază platforma site-ului din panou cu cea raportată de site (un site WordPress refăcut pe cod propriu trece singur pe „cod propriu” la primul semnal al conectorului).
+- În Lucrări VITIM, remedierea titlurilor se numește „Completează titlurile paginilor” (se potrivește și site-urilor pe cod propriu).
+
 ## 0.38.0 — specialistul SEO lucrează și pe site-urile construite pe cod propriu
 
 - Până acum, reparațiile automate de SEO mergeau doar pe WordPress. De acum merg și pe site-urile construite de VITIM pe cod propriu: titluri și descrieri lipsă, adresa canonică, etichetele pentru distribuire, limba paginii, afișarea pe telefon, textul alternativ al imaginilor, datele structurate ale firmei și rezumatul pentru asistenții AI.

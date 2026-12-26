@@ -61,7 +61,11 @@ foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($connector
 $plugin->close();
 copy($connectors.'/php/vitim-connector.php', $tmp.'/public/downloads/vitim-connector.php.txt');
 preg_match('/^\s*\*\s*Version:\s*(\S+)/m', (string) file_get_contents($connectors.'/wordpress/vitim-connector/vitim-connector.php'), $m);
-file_put_contents($tmp.'/public/downloads/vitim-connector.json', json_encode(['version' => $m[1] ?? '0.0.0']));
+// conectorul pentru site-urile pe cod propriu (Laravel): fișierul și pașii de instalare, descărcabile din panou
+copy($connectors.'/laravel/Vitim.php', $tmp.'/public/downloads/vitim-laravel.php.txt');
+copy($connectors.'/laravel/README.md', $tmp.'/public/downloads/vitim-laravel-instalare.md');
+preg_match("/const VERSION = '([^']+)'/", (string) file_get_contents($connectors.'/laravel/Vitim.php'), $lv);
+file_put_contents($tmp.'/public/downloads/vitim-connector.json', json_encode(['version' => $m[1] ?? '0.0.0', 'laravel' => $lv[1] ?? '0.0.0']));
 copy($tmp.'/public/downloads/vitim-connector.zip', dirname($root).'/dist/vitim-connector-wordpress.zip');
 copy($connectors.'/php/vitim-connector.php', dirname($root).'/dist/vitim-connector.php');
 
