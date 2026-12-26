@@ -117,6 +117,7 @@ return [
     'ai_daily_limit' => '300',
     'ai_max_turns' => '24',
     'home_hero_style' => 'proiecte',
+    'season_theme' => 'auto',
     'home_hero_image' => '',
     'about_image' => '',
 

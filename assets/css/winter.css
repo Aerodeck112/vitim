@@ -1,0 +1,35 @@
+/* VITIM — tema de iarnă. Se încarcă doar cât e activă (vezi site.js). Nimic de aici nu schimbă structura paginii. */
+.winter-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;opacity:.9}
+.winter-off .winter-snow,.winter-off .winter-lights{display:none}
+
+/* panglica de sus, spre felicitare */
+.winter-ribbon{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 44px 9px 16px;position:relative;text-align:center;font-size:14px;font-weight:500;line-height:1.35;color:#eaf1ff;background:linear-gradient(90deg,#0b1a3a,#16306a 45%,#0f2450);border-bottom:1px solid rgba(160,195,255,.22)}
+.winter-ribbon a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.5)}
+.winter-ribbon a:hover{text-decoration-color:#fff}
+.winter-ribbon svg{width:16px;height:16px;flex:none;color:#bcd4ff;animation:winter-turn 14s linear infinite}
+.winter-ribbon button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:#bcd4ff;cursor:pointer;font-size:18px;line-height:1}
+.winter-ribbon button:hover{background:rgba(255,255,255,.12);color:#fff}
+@keyframes winter-turn{to{transform:rotate(360deg)}}
+
+/* ghirlanda de luminițe de sub meniu */
+.site-header{overflow:visible}
+.winter-lights{position:absolute;left:0;right:0;top:100%;height:22px;pointer-events:none;overflow:hidden}
+.winter-lights::before{content:"";position:absolute;left:-2%;right:-2%;top:-11px;height:20px;border-bottom:1.5px solid rgba(150,170,210,.35);border-radius:0 0 50% 50%/0 0 100% 100%}
+.winter-lights i{position:absolute;top:var(--y,6px);left:var(--x);width:7px;height:9px;margin-left:-3.5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 8px var(--c),0 0 18px var(--c);animation:winter-glow 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes winter-glow{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* lumină rece în zona de sus a paginii */
+.season-winter .hero::after,.season-winter .page-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 55% at 78% 0%,rgba(150,195,255,.14),transparent 70%),radial-gradient(40% 40% at 8% 10%,rgba(190,225,255,.08),transparent 70%)}
+[data-theme="light"].season-winter .hero::after,[data-theme="light"].season-winter .page-hero::after{background:radial-gradient(60% 55% at 78% 0%,rgba(77,130,236,.12),transparent 70%)}
+
+/* butonul care oprește sau pornește ninsoarea */
+.winter-toggle{position:fixed;left:16px;bottom:16px;z-index:61;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface-solid,#0c1222);color:var(--text-2);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .15s,color .15s,opacity .2s;opacity:.75}
+.winter-toggle:hover{transform:translateY(-2px);color:var(--text);opacity:1}
+.winter-toggle svg{width:18px;height:18px}
+.winter-off .winter-toggle{opacity:.45}
+.winter-off .winter-toggle svg{opacity:.55}
+
+@media (max-width:720px){.winter-toggle{bottom:84px;left:12px;width:38px;height:38px}}
+@media (max-width:640px){.winter-ribbon{font-size:13px;padding-left:12px}.winter-lights i:nth-child(even){display:none}}
+@media (prefers-reduced-motion:reduce){.winter-ribbon svg,.winter-lights i{animation:none}}
+@media print{.winter-snow,.winter-ribbon,.winter-lights,.winter-toggle{display:none!important}}

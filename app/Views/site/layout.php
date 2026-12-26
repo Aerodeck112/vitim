@@ -34,7 +34,7 @@ $hasTags = $ga4 || $gtm || $gads || $pixel || $clarity;
 <link rel="apple-touch-icon" href="<?= e(url('/assets/img/apple-touch-icon.png')) ?>">
 <link rel="manifest" href="<?= e(url('/manifest.webmanifest')) ?>">
 <link rel="alternate" type="application/rss+xml" title="Blog <?= e(setting('brand_name')) ?>" href="<?= e(url('/feed.xml')) ?>">
-<script>window.VITIM={base:<?= json_encode(base_path()) ?>};
+<script>window.VITIM={base:<?= json_encode(base_path()) ?>,season:<?= json_encode((string)setting('season_theme', 'auto')) ?>,seasonCss:<?= json_encode(asset('css/winter.css')) ?>,seasonJs:<?= json_encode(asset('js/winter.js')) ?>};
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
 <?php if ($hasTags): ?>

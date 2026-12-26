@@ -5,6 +5,15 @@
   root.classList.remove('no-js');
   var cfg = window.VITIM || {};
 
+  // tema de iarnă: fișierele ei se încarcă doar cât e activă (automat: 1 decembrie – 15 ianuarie, după data vizitatorului)
+  (function () {
+    var now = new Date(), m = now.getMonth() + 1, day = now.getDate();
+    var winter = cfg.season === 'on' || (cfg.season === 'auto' && (m === 12 || (m === 1 && day <= 15)));
+    if (!winter || !cfg.seasonCss || !cfg.seasonJs) return;
+    var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = cfg.seasonCss; d.head.appendChild(l);
+    var j = d.createElement('script'); j.src = cfg.seasonJs; j.defer = true; d.head.appendChild(j);
+  })();
+
   function $(s, c) { return (c || d).querySelector(s); }
   function $$(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }
   function track(event, params) {

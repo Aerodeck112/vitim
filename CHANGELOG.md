@@ -1,5 +1,16 @@
 # Istoric versiuni
 
+## 1.14.2 — tema de iarnă
+
+- Site-ul primește o **temă de iarnă**, automat între 1 decembrie și 15 ianuarie:
+  - ninsoare discretă peste pagini, care se ferește de cursor;
+  - o ghirlandă de luminițe colorate sub meniu;
+  - o panglică sus cu urarea Echipei VITIM și linkul spre felicitarea interactivă; din 1 ianuarie devine „La mulți ani!”;
+  - o lumină rece în partea de sus a paginilor.
+- Vizitatorul poate opri ninsoarea din butonul cu fulg din stânga jos și poate închide panglica; alegerea lui se păstrează.
+- Din panou, **Setări → Tema de iarnă**: Automat, Pornită sau Oprită.
+- În afara perioadei nu se încarcă nimic în plus. Tema merge pe ambele teme ale site-ului (întunecată și luminoasă) și ține cont de setarea „mișcare redusă” a dispozitivului.
+
 ## 1.14.1 — felicitarea interactivă de sărbători
 
 - Pagină nouă, **/craciun**: o felicitare pe care clientul o pornește singur. Un terminal „pornește Crăciunul”, apare un brad desenat ca o rețea, cu opt luminițe de aprins; fiecare arată o urare scurtă, pe tema IT. Când sunt toate aprinse, se aprinde steaua, pornesc artificiile și un colind, iar la final apare mulțumirea semnată de Echipa VITIM.
