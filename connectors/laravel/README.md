@@ -86,6 +86,8 @@ Reguli:
 - **Se completează doar ce lipsește.** Un titlu, o descriere sau un canonical scris deja de site nu se înlocuiește.
 - Remedierile se aplică la afișarea paginilor publice; în baza de date și în fișierele site-ului nu se schimbă nimic.
   Starea lor stă în `storage/app/vitim.json` (ștergerea fișierului le oprește pe toate).
+- Paginile marcate „noindex” și cele afișate unui utilizator autentificat nu sunt atinse niciodată.
+- Dacă site-ul are deja ruta lui pentru `/llms.txt`, cheamă `Vitim::routes(llms: false)`: conectorul nu o atinge.
 - Paginile de administrare, API-ul și contul clientului nu sunt atinse (`admin/*`, `panou/*`, `control/*`,
   `dashboard/*`, `api/*`, `cont/*`, `livewire/*`, `filament/*`). Alte căi se adaugă în
   `config/services.php`: `'vitim' => ['code' => ..., 'except' => ['zona-mea/*']]`.

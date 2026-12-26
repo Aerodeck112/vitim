@@ -92,7 +92,7 @@ final class ConnectorTwoWayTest extends TestCase
         [, $site] = $this->connectedSite();
 
         $this->assertSame(SitePlatform::Custom, $site->platform);
-        $this->assertSame('2.0.0', $site->connector_version);
+        $this->assertSame(Vitim::VERSION, $site->connector_version);
         $this->assertSame('https://sevalia.ro/vitim/command', $site->health['command_url']);
         $this->assertTrue(SeoAutopilot::supported($site));
         $this->assertFalse(SeoAutopilot::wordpress($site));
@@ -140,6 +140,15 @@ final class ConnectorTwoWayTest extends TestCase
         $page = '<html lang="hu"><head><title>Titlul meu</title><meta name="description" content="Descrierea mea."><link rel="canonical" href="https://ex.ro/a"><meta property="og:title" content="OG"><meta name="viewport" content="width=device-width"></head><body><p>'.str_repeat('text ', 30).'</p><img src="/a.jpg" alt=""></body></html>';
 
         $this->assertSame($page, Vitim::apply($page, Vitim::FIXES, 'https://ex.ro/b', false, ['name' => 'Firma']));
+
+        // paginile „noindex” (confirmări, linkuri personale) nu sunt atinse
+        Route::middleware(Vitim::class)->get('/programarea-mea', fn () => response('<html><head><meta name="robots" content="noindex, nofollow"></head><body><p>'.str_repeat('date personale ', 10).'</p><img src="/a.jpg"></body></html>'));
+        Vitim::routes();
+        config(['services.vitim.code' => null]);
+        file_put_contents($this->storage.'/app/vitim.json', (string) json_encode(['fixes' => ['meta' => true, 'alt' => true, 'title' => true]]));
+        Vitim::forget();
+        $this->assertStringNotContainsString('canonical', (string) $this->get('/programarea-mea')->getContent());
+        $this->assertStringNotContainsString('alt=', (string) $this->get('/programarea-mea')->getContent());
 
         // prima pagină fără date structurate le primește; cu ele deja puse, rămâne neatinsă
         $home = Vitim::apply($page, ['schema'], 'https://ex.ro', true, ['name' => 'Firma', 'city' => 'Cluj-Napoca', 'about' => 'Text </script><b>x']);

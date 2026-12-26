@@ -27,7 +27,7 @@ use Throwable;
  *  2. În .env: VITIM_CONNECTION_CODE=VITIM1-...   ·   în config/services.php: 'vitim' => ['code' => env('VITIM_CONNECTION_CODE')],
  *  3. În layoutul public, înainte de </body>:   {{ \App\Support\Vitim::widget() }}
  *  4. În routes/console.php:   Schedule::call(fn () => \App\Support\Vitim::heartbeat())->hourly();
- *  5. În routes/web.php:   \App\Support\Vitim::routes();
+ *  5. În routes/web.php:   \App\Support\Vitim::routes();   (sau routes(llms: false) dacă site-ul are deja ruta lui /llms.txt)
  *  6. În bootstrap/app.php, la withMiddleware:   $middleware->web(append: [\App\Support\Vitim::class]);
  *  7. În controllerul formularului, după salvare:   \App\Support\Vitim::lead([...]);
  *
@@ -35,7 +35,7 @@ use Throwable;
  */
 final class Vitim
 {
-    public const VERSION = '2.0.0';
+    public const VERSION = '2.0.1';
 
     /** Intențiile acceptate de panou pentru o cerere. */
     public const INTENTS = ['buy_intent', 'quote_request', 'appointment', 'support', 'product_information', 'complaint', 'human_request', 'other'];
@@ -114,12 +114,23 @@ final class Vitim
     // Panou → site
     // =====================================================================================================
 
-    /** Rutele conectorului: adresa de comenzi (semnată, fără CSRF) și llms.txt. Se cheamă o dată, în routes/web.php. */
-    public static function routes(): void
+    /** Site-ul își servește singur /llms.txt: conectorul nu îl atinge. */
+    private static bool $ownLlms = false;
+
+    /**
+     * Rutele conectorului: adresa de comenzi (semnată, fără CSRF) și llms.txt. Se cheamă o dată, în routes/web.php.
+     * Cu `llms: false`, site-ul își păstrează ruta lui pentru /llms.txt, iar remedierea „llms” nu se aplică.
+     */
+    public static function routes(bool $llms = true): void
     {
         Route::post('/vitim/command', fn (Request $request) => self::command($request))
             ->withoutMiddleware(['web', \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class, \Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class])
             ->middleware('throttle:30,1')->name('vitim.command');
+        if (! $llms) {
+            self::$ownLlms = true;
+
+            return;
+        }
         Route::get('/llms.txt', function () {
             $text = is_file(public_path('llms.txt')) ? null : (self::state()['llms'] ?? null);
             abort_if(! is_string($text) || $text === '', 404);
@@ -175,8 +186,8 @@ final class Vitim
         $applied = [];
         foreach (array_intersect($targets, self::FIXES) as $fix) {
             if ($fix === 'llms') {
-                if (is_file(public_path('llms.txt'))) {
-                    continue; // site-ul are deja unul, scris de mână
+                if (self::$ownLlms || is_file(public_path('llms.txt'))) {
+                    continue; // site-ul are deja unul, al lui
                 }
                 $state['llms'] = self::llmsText($company);
             }
@@ -212,7 +223,10 @@ final class Vitim
                 return $response;
             }
             $html = $response->getContent();
-            if (! is_string($html) || strlen($html) > 2_000_000 || stripos($html, '</head>') === false) {
+            // doar paginile publice care pot apărea în Google: nimic pentru utilizatori autentificați sau pagini „noindex”
+            if (! is_string($html) || strlen($html) > 2_000_000 || stripos($html, '</head>') === false || $request->user() !== null
+                || stripos((string) $response->headers->get('X-Robots-Tag'), 'noindex') !== false
+                || preg_match('/<meta[^>]+name=["\']robots["\'][^>]*content=["\'][^"\']*noindex/i', $html) === 1) {
                 return $response;
             }
             $fixed = self::apply($html, $fixes, $request->url(), $request->path() === '/', self::state()['company'] ?? []);
