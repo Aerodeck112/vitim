@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Trei verificări de IT · VITIM</title>
+<style>
+@font-face{font-family:"Geist";src:url("../../assets/fonts/Geist-Variable.woff2") format("woff2");font-weight:100 900}
+@font-face{font-family:"Geist Mono";src:url("../../assets/fonts/GeistMono-Variable.woff2") format("woff2");font-weight:100 900}
+:root{--bg:#05070d;--ink:#eef2fb;--dim:#8d99b3;--line:#1b2540;--blue:#4d82ec;--ok:#47d7a0;--gold:#ffc94d;--red:#ff5d6c;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.grid{position:absolute;inset:-80px;background-image:linear-gradient(rgba(77,130,236,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(77,130,236,.07) 1px,transparent 1px);background-size:90px 90px;mask-image:radial-gradient(75% 60% at 50% 42%,#000,transparent)}
+.glow{position:absolute;border-radius:50%;filter:blur(120px);opacity:.55}
+.g1{width:760px;height:760px;left:-220px;top:120px;background:#1d3f8f}
+.g2{width:640px;height:640px;right:-240px;top:900px;background:#12305f}
+.top{position:absolute;left:72px;right:72px;top:84px;display:flex;align-items:center;justify-content:space-between;font:600 30px/1 var(--mono);letter-spacing:.14em;color:var(--dim)}
+.top b{color:var(--ink);font:650 40px/1 var(--sans);letter-spacing:.02em}
+.steps{display:flex;gap:14px}
+.steps i{width:56px;height:8px;border-radius:8px;background:#1b2540;overflow:hidden;position:relative}
+.steps i::after{content:"";position:absolute;inset:0;background:var(--blue);transform:scaleX(var(--p,0));transform-origin:left}
+.scene{position:absolute;left:72px;right:72px;top:250px;height:1180px;opacity:0;visibility:hidden}
+.num{font:650 300px/0.8 var(--sans);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:3px rgba(77,130,236,.75)}
+.kick{font:600 34px/1 var(--mono);letter-spacing:.16em;color:var(--blue);margin-bottom:28px}
+h1{font-weight:650;font-size:128px;line-height:.98;letter-spacing:-.045em}
+h1 span{display:inline-block}
+h1 em{font-style:normal;color:var(--blue)}
+h2{font-weight:650;font-size:92px;line-height:1.02;letter-spacing:-.04em;margin-top:34px}
+.sub{margin-top:36px;font-size:46px;line-height:1.3;color:#c5cee2;max-width:880px}
+.card{margin-top:64px;border:1.5px solid var(--line);border-radius:36px;background:rgba(10,15,28,.86);padding:48px;box-shadow:0 40px 120px rgba(0,0,0,.5)}
+.demo{position:absolute;right:0;bottom:-6px;font:500 24px/1 var(--mono);letter-spacing:.08em;color:#5d6a86}
+
+/* scena 0 */
+.clock{display:inline-flex;align-items:center;gap:18px;padding:18px 28px;border:1.5px solid var(--line);border-radius:999px;font:600 36px/1 var(--mono);color:var(--ink);background:rgba(10,15,28,.8);margin-bottom:56px}
+.clock i{width:16px;height:16px;border-radius:50%;background:var(--ok);box-shadow:0 0 18px var(--ok)}
+.three{display:flex;gap:22px;margin-top:70px}
+.three div{flex:1;height:200px;border-radius:30px;border:1.5px solid var(--line);background:rgba(10,15,28,.8);display:grid;place-items:center;font:650 96px/1 var(--sans);color:var(--blue)}
+
+/* scena 1: 2FA */
+.field{font:500 30px/1 var(--mono);color:var(--dim);margin-bottom:16px;letter-spacing:.06em}
+.pass{height:104px;border-radius:22px;border:1.5px solid var(--line);background:#070b16;display:flex;align-items:center;gap:16px;padding:0 30px}
+.pass i{width:20px;height:20px;border-radius:50%;background:#c5cee2}
+.code{display:flex;gap:18px;margin-top:8px}
+.code b{flex:1;height:150px;border-radius:24px;border:2px solid var(--line);background:#070b16;display:grid;place-items:center;font:650 84px/1 var(--mono);color:var(--ink)}
+.code b span{display:block;opacity:0}
+.okline{margin-top:36px;display:flex;align-items:center;gap:20px;font:600 42px/1 var(--sans);color:var(--ok);opacity:0}
+.okline svg,.row svg,.done svg{width:56px;height:56px;flex:none}
+
+/* scena 2: acces */
+.row{display:flex;align-items:center;gap:26px;padding:26px 0;border-bottom:1.5px solid var(--line);font-size:42px}
+.row:last-child{border-bottom:0}
+.av{width:84px;height:84px;border-radius:50%;background:#16223f;display:grid;place-items:center;font:650 34px/1 var(--sans);color:#9fb8ef;flex:none}
+.row div{flex:1}
+.row small{display:block;font:500 28px/1.3 var(--mono);color:var(--dim);margin-top:6px}
+.row .st{font:600 28px/1 var(--mono);padding:14px 22px;border-radius:999px;background:rgba(71,215,160,.12);color:var(--ok);letter-spacing:.04em}
+.row.gone .nm{position:relative;display:inline-block}
+.row.gone .nm::after{content:"";position:absolute;left:0;right:0;top:54%;height:4px;background:var(--red);transform:scaleX(var(--s,0));transform-origin:left}
+
+/* scena 3: backup */
+.bar{height:44px;border-radius:44px;background:#0b1224;border:1.5px solid var(--line);overflow:hidden;margin-top:26px}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#3f6fd6,#4d82ec 60%,#47d7a0);transform:scaleX(0);transform-origin:left}
+.pct{display:flex;justify-content:space-between;align-items:baseline;font:600 34px/1 var(--mono);color:var(--dim)}
+.pct b{font:650 110px/1 var(--sans);color:var(--ink);letter-spacing:-.04em}
+.files{margin-top:34px;font:500 30px/1.7 var(--mono);color:var(--dim)}
+.files p{opacity:0}
+.files p b{color:var(--ok);font-weight:600}
+.done{margin-top:26px;display:flex;align-items:center;gap:20px;font:600 44px/1 var(--sans);color:var(--ok);opacity:0}
+
+/* scena 4: final */
+.s4{text-align:center;top:540px}
+.s4 h1{font-size:132px}
+.logo{margin:110px auto 0;font:650 150px/1 var(--sans);letter-spacing:.02em}
+.logo small{display:block;margin-top:26px;font:600 34px/1 var(--mono);letter-spacing:.2em;color:var(--dim)}
+.url{margin-top:70px;display:inline-block;padding:26px 54px;border-radius:999px;background:linear-gradient(180deg,#4d82ec,#3f6fd6);font:650 54px/1 var(--sans);color:#fff;box-shadow:0 24px 70px rgba(63,111,214,.5)}
+
+/* subtitrarea */
+.cap{position:absolute;left:60px;right:60px;bottom:210px;min-height:230px;display:flex;align-items:center;justify-content:center;text-align:center;font:650 68px/1.18 var(--sans);letter-spacing:-.02em;text-wrap:balance}
+.cap span{display:inline-block;margin:0 .13em;color:#7f8aa6;transition:none}
+.cap span.on{color:#fff}
+.cap span.now{color:var(--gold)}
+.foot{position:absolute;left:0;right:0;bottom:92px;text-align:center;font:600 28px/1 var(--mono);letter-spacing:.2em;color:#55617d}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="grid"></div><div class="glow g1"></div><div class="glow g2"></div>
+  <div class="top"><b>VITIM</b><div class="steps"><i></i><i></i><i></i></div></div>
+
+  <section class="scene s0">
+    <div class="clock"><i></i><span>LUNI · 08:00</span></div>
+    <h1><span>Trei</span> <span>verificări</span><br><span>de</span> <span><em>IT</em></span></h1>
+    <p class="sub">care te scutesc de o săptămână proastă.</p>
+    <div class="three"><div>1</div><div>2</div><div>3</div></div>
+  </section>
+
+  <section class="scene s1">
+    <div class="num">01</div>
+    <h2>Autentificare<br>în doi pași</h2>
+    <div class="card">
+      <p class="field">PAROLĂ</p>
+      <div class="pass"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="field" style="margin-top:38px">COD DIN TELEFON</p>
+      <div class="code"><b><span>4</span></b><b><span>8</span></b><b><span>1</span></b><b><span>7</span></b><b><span>0</span></b><b><span>2</span></b></div>
+      <div class="okline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Acces permis doar cu ambele</div>
+    </div>
+  </section>
+
+  <section class="scene s2">
+    <div class="num">02</div>
+    <h2>Cine mai are<br>acces?</h2>
+    <div class="card" style="padding:22px 48px;position:relative">
+      <div class="row"><span class="av">AC</span><div>Contabilitate<small>email · facturare</small></div><span class="st">ACTIV</span></div>
+      <div class="row"><span class="av">VZ</span><div>Vânzări<small>email · CRM</small></div><span class="st">ACTIV</span></div>
+      <div class="row gone"><span class="av">??</span><div><span class="nm">Coleg plecat din firmă</span><small>email · CRM · bancă</small></div><span class="st">ACTIV</span></div>
+      <div class="row"><span class="av">AD</span><div>Administrator<small>toate conturile</small></div><span class="st">ACTIV</span></div>
+    </div>
+    <span class="demo">EXEMPLU</span>
+  </section>
+
+  <section class="scene s3">
+    <div class="num">03</div>
+    <h2>Restaurează<br>un backup</h2>
+    <div class="card">
+      <div class="pct"><span>RESTAURARE DE PROBĂ</span><b id="pct">0%</b></div>
+      <div class="bar"><i></i></div>
+      <div class="files"><p><b>✓</b> documente/contracte</p><p><b>✓</b> baza de date a firmei</p><p><b>✓</b> emailuri</p></div>
+      <div class="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Se poate restaura. Acum știi sigur.</div>
+    </div>
+    <span class="demo">EXEMPLU</span>
+  </section>
+
+  <section class="scene s4">
+    <h1><span>10</span> <span>minute</span><br><span><em>acum.</em></span></h1>
+    <p class="sub" style="margin:36px auto 0">Liniște toată săptămâna.</p>
+    <div class="logo">VITIM<small>IT &amp; AI PENTRU FIRME</small></div>
+    <div class="url">vitim.ro</div>
+  </section>
+
+  <div class="cap" id="cap"></div>
+  <div class="foot">ECHIPA VITIM</div>
+</div>
+
+<script src="../../assets/js/vendor/gsap.min.js"></script>
+<script>
+/* Cronologia clipului: un singur gsap.timeline pus pe pauză, derulat cadru cu cadru de render.cjs prin window.seek(t). */
+(function () {
+  var T = window.TIMP, S = T.scenes, tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  var at = function (i) { return Math.max(0, S[i].t0 - 0.18); };          // scena intră cu puțin înaintea vocii
+  var end = function (i) { return i < S.length - 1 ? at(i + 1) : T.duration; };
+  var word = function (i, n) { return S[i].words[Math.min(n, S[i].words.length - 1)].t0; }; // când începe al n-lea cuvânt
+
+  // fundalul se mișcă încet pe toată durata
+  tl.fromTo('.grid', { y: 0 }, { y: -90, duration: T.duration, ease: 'none' }, 0);
+  tl.fromTo('.g1', { x: 0, y: 0 }, { x: 160, y: 220, duration: T.duration, ease: 'sine.inOut' }, 0);
+  tl.fromTo('.g2', { x: 0, y: 0 }, { x: -140, y: -260, duration: T.duration, ease: 'sine.inOut' }, 0);
+  tl.from('.top', { y: -40, opacity: 0, duration: 0.6 }, 0.05);
+
+  function scene(i, build) {
+    var sel = '.s' + i, a = at(i), b = end(i);
+    tl.set(sel, { autoAlpha: 1 }, a);
+    build(sel, a);
+    if (i < S.length - 1) tl.to(sel, { autoAlpha: 0, y: -60, scale: 0.97, duration: 0.32, ease: 'power2.in' }, b - 0.32);
+  }
+  function steps(i, a) { // bara de progres din colț: câte un segment pentru fiecare verificare
+    tl.fromTo('.steps i:nth-child(' + i + ')', { '--p': 0 }, { '--p': 1, duration: end(i) - a, ease: 'none' }, a);
+  }
+
+  scene(0, function (s, a) {
+    tl.from(s + ' .clock', { y: 30, opacity: 0, duration: 0.5 }, a + 0.05);
+    tl.from(s + ' h1 span', { yPercent: 110, opacity: 0, rotate: 4, duration: 0.7, stagger: 0.09, ease: 'back.out(1.4)' }, word(0, 2) - 0.15);
+    tl.from(s + ' .sub', { y: 30, opacity: 0, duration: 0.6 }, word(0, 6) - 0.1);
+    tl.from(s + ' .three div', { y: 80, opacity: 0, scale: 0.8, duration: 0.55, stagger: 0.12, ease: 'back.out(1.7)' }, word(0, 2) + 0.35);
+  });
+
+  scene(1, function (s, a) {
+    steps(1, a);
+    tl.from(s + ' .num', { x: -120, opacity: 0, duration: 0.6 }, a);
+    tl.from(s + ' h2', { y: 50, opacity: 0, duration: 0.6 }, a + 0.12);
+    tl.from(s + ' .card', { y: 120, opacity: 0, duration: 0.7 }, a + 0.3);
+    tl.from(s + ' .pass i', { scale: 0, duration: 0.18, stagger: 0.07, ease: 'back.out(3)' }, word(1, 1));
+    tl.to(s + ' .code b span', { opacity: 1, duration: 0.01, stagger: 0.2 }, word(1, 3));
+    tl.fromTo(s + ' .code b', { borderColor: '#1b2540' }, { borderColor: '#4d82ec', duration: 0.15, stagger: 0.2 }, word(1, 3));
+    tl.to(s + ' .code b', { borderColor: '#47d7a0', duration: 0.3 }, word(1, 3) + 1.35);
+    tl.fromTo(s + ' .okline', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45 }, word(1, 3) + 1.4);
+  });
+
+  scene(2, function (s, a) {
+    steps(2, a);
+    tl.from(s + ' .num', { x: -120, opacity: 0, duration: 0.6 }, a);
+    tl.from(s + ' h2', { y: 50, opacity: 0, duration: 0.6 }, a + 0.12);
+    tl.from(s + ' .card', { y: 120, opacity: 0, duration: 0.7 }, a + 0.3);
+    tl.from(s + ' .row', { x: 80, opacity: 0, duration: 0.45, stagger: 0.12 }, a + 0.55);
+    var hit = word(2, 6); // „Colegii plecați…”
+    tl.to(s + ' .row.gone', { backgroundColor: 'rgba(255,93,108,.07)', duration: 0.3 }, hit);
+    tl.fromTo(s + ' .row.gone .nm', { '--s': 0 }, { '--s': 1, duration: 0.5, ease: 'power2.inOut' }, hit + 0.25);
+    tl.call(function () { document.querySelector(s + ' .row.gone .st').textContent = 'ACCES OPRIT'; }, null, hit + 0.75);
+    tl.call(function () { document.querySelector(s + ' .row.gone .st').textContent = 'ACTIV'; }, null, hit + 0.74); // la derulare înapoi
+    tl.to(s + ' .row.gone .st', { backgroundColor: 'rgba(255,93,108,.16)', color: '#ff5d6c', duration: 0.2 }, hit + 0.72);
+    tl.fromTo(s + ' .row.gone .st', { scale: 1 }, { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1 }, hit + 0.75);
+    tl.from(s + ' .demo', { opacity: 0, duration: 0.4 }, a + 1);
+  });
+
+  scene(3, function (s, a) {
+    steps(3, a);
+    tl.from(s + ' .num', { x: -120, opacity: 0, duration: 0.6 }, a);
+    tl.from(s + ' h2', { y: 50, opacity: 0, duration: 0.6 }, a + 0.12);
+    tl.from(s + ' .card', { y: 120, opacity: 0, duration: 0.7 }, a + 0.3);
+    var go = word(3, 1), len = 2.3, pct = { v: 0 };
+    tl.to(s + ' .bar i', { scaleX: 1, duration: len, ease: 'power1.inOut' }, go);
+    tl.to(pct, { v: 100, duration: len, ease: 'power1.inOut', onUpdate: function () { document.getElementById('pct').textContent = Math.round(pct.v) + '%'; } }, go);
+    tl.to(s + ' .files p', { opacity: 1, x: 0, duration: 0.3, stagger: 0.6 }, go + 0.5);
+    tl.fromTo(s + ' .done', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, go + len + 0.1);
+    tl.from(s + ' .demo', { opacity: 0, duration: 0.4 }, a + 1);
+  });
+
+  scene(4, function (s, a) {
+    tl.from(s + ' h1 span', { yPercent: 110, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'back.out(1.4)' }, a + 0.05);
+    tl.from(s + ' .sub', { y: 30, opacity: 0, duration: 0.5 }, word(4, 3) - 0.1);
+    tl.from(s + ' .logo', { scale: 0.7, opacity: 0, duration: 0.8, ease: 'back.out(1.6)' }, S[4].t1 - 0.5);
+    tl.from(s + ' .url', { y: 50, opacity: 0, duration: 0.6 }, S[4].t1 - 0.1);
+    tl.to('.cap, .foot', { opacity: 0, duration: 0.3 }, S[4].t1 + 0.1);
+  });
+
+  // subtitrarea: bucăți de cel mult patru cuvinte, cu cuvântul rostit evidențiat
+  var chunks = [];
+  S.forEach(function (sc) {
+    var cur = [];
+    sc.words.forEach(function (w, k) {
+      cur.push(w);
+      var stop = /[.,?!]$/.test(w.w) || cur.length === 4 || k === sc.words.length - 1;
+      if (stop) { chunks.push({ t0: cur[0].t0, t1: cur[cur.length - 1].t1, words: cur }); cur = []; }
+    });
+  });
+  chunks.forEach(function (c, i) { c.end = i < chunks.length - 1 ? Math.min(chunks[i + 1].t0, c.t1 + 0.6) : c.t1 + 0.4; });
+  var cap = document.getElementById('cap'), shown = -1;
+  function caption(t) {
+    var idx = -1;
+    for (var i = 0; i < chunks.length; i++) if (t >= chunks[i].t0 - 0.06 && t < chunks[i].end) idx = i;
+    if (idx !== shown) {
+      shown = idx; cap.textContent = '';
+      if (idx >= 0) chunks[idx].words.forEach(function (w) { var sp = document.createElement('span'); sp.textContent = w.w; cap.appendChild(sp); });
+    }
+    if (idx >= 0) chunks[idx].words.forEach(function (w, k) {
+      cap.children[k].className = t >= w.t1 ? 'on' : (t >= w.t0 - 0.03 ? 'now' : '');
+    });
+  }
+
+  window.seek = function (t) { tl.seek(Math.min(t, T.duration), false); caption(t); };
+  window.DURATION = T.duration;
+  window.seek(0);
+})();
+</script>
+</body>
+</html>
