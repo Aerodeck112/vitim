@@ -1,11 +1,11 @@
 ---
 name: auto-editor
-description: Taie automat pauzele și timpii morți din video sau audio cu auto-editor și transcrie vorbirea cu Whisper (subtitrări SRT/VTT, inclusiv în română). Folosește-l când utilizatorul cere să scoți pauzele dintr-o filmare, să scurtezi un clip vorbit, să faci subtitrări sau o transcriere.
+description: Taie automat pauzele și timpii morți din video sau audio cu auto-editor, găsește porțiunile cu voce cu earshot și transcrie vorbirea cu Whisper (subtitrări SRT/VTT, inclusiv în română). Folosește-l când utilizatorul cere să scoți pauzele dintr-o filmare, să scurtezi un clip vorbit, să afli unde se vorbește într-o înregistrare, să faci subtitrări sau o transcriere.
 ---
 
-# auto-editor și Whisper
+# auto-editor, earshot și Whisper
 
-Dacă `auto-editor` sau `whisper` lipsesc (mediul se resetează între sesiuni): `bash tools/media-setup.sh`.
+Dacă `auto-editor`, `whisper` sau `earshot` lipsesc (mediul se resetează între sesiuni): `bash tools/media-setup.sh`.
 
 ## Tăierea pauzelor (auto-editor)
 
@@ -18,6 +18,19 @@ auto-editor intrare.mp4 --export premiere                        # cronologie pe
 - `--margin` mai mare (0.3–0.5sec) sună mai natural la vorbire; mai mic taie mai strâns.
 - Verifică durata înainte și după cu `ffprobe`; ascultă/privește rezultatul înainte să îl livrezi.
 - Muzica de fundal continuă păcălește detecția: taie pe pista de voce sau ridică pragul.
+
+## Unde se vorbește (earshot)
+
+```bash
+python3 tools/vad.py clip.mp4            # porțiunile cu voce, în secunde
+python3 tools/vad.py clip.mp4 --json     # {"duration":…, "speech":…, "segments":[[start, sfârșit], …]}
+```
+
+- Recunoaște vocea, nu volumul: muzica de fundal și zgomotul nu trec drept vorbire. Folosește-l în locul lui
+  auto-editor când clipul are muzică sau zgomot, apoi taie cu ffmpeg după segmentele primite.
+- Opțiuni: `--threshold` (implicit 0.5; mai mare = mai strict), `--min-silence` (pauza care desparte două porțiuni),
+  `--min-speech`, `--pad` (margine în jurul vocii).
+- Util și înainte de Whisper: dacă `speech` e aproape zero, nu are rost transcrierea.
 
 ## Transcriere și subtitrări (Whisper)
 
