@@ -49,7 +49,25 @@ final class Auth
             return $user = null;
         }
         $user = DB::row('SELECT * FROM users WHERE id = ? AND active = 1', [$uid]);
+        // parola a fost schimbată sau resetată între timp: sesiunile deschise cu parola veche nu mai sunt valabile
+        if ($user && isset($_SESSION['pw']) && !hash_equals((string)$_SESSION['pw'], self::passwordMark((string)$user['password_hash']))) {
+            $_SESSION = [];
+            return $user = null;
+        }
         return $user;
+    }
+
+    /** Amprenta parolei curente, ținută în sesiune (nu parola și nu hash-ul întreg). */
+    public static function passwordMark(string $hash): string
+    {
+        return substr(sign('parola|' . $hash), 0, 24);
+    }
+
+    /** După ce utilizatorul își schimbă singur parola: sesiunea lui curentă rămâne valabilă, celelalte nu. */
+    public static function keepSession(string $newHash): void
+    {
+        $_SESSION['pw'] = self::passwordMark($newHash);
+        session_regenerate_id(true);
     }
 
     public static function check(): bool
@@ -77,19 +95,26 @@ final class Auth
     public static function attempt(string $email, string $password): array
     {
         $ip = client_ip();
-        if (!RateLimit::hit('login:' . $ip, 8, 900)) {
+        $email = mb_strtolower(trim($email));
+        // limită pe adresă și pe cont: schimbarea adresei IP nu mai dă încercări nelimitate pe aceeași parolă
+        $ipOk = RateLimit::hit('login:' . $ip, 8, 900);
+        $accountOk = RateLimit::hit('login-cont:' . $email, 20, 1800);
+        if (!$ipOk || !$accountOk) {
             return [false, 'Prea multe încercări. Încearcă din nou peste 15 minute.'];
         }
-        $u = DB::row('SELECT * FROM users WHERE email = ? AND active = 1', [mb_strtolower(trim($email))]);
+        $u = DB::row('SELECT * FROM users WHERE email = ? AND active = 1', [$email]);
         if (!$u || !password_verify($password, $u['password_hash'])) {
             usleep(random_int(200000, 500000));
             return [false, 'Email sau parolă greșită.'];
         }
         if (password_needs_rehash($u['password_hash'], PASSWORD_DEFAULT)) {
-            DB::update('users', ['password_hash' => password_hash($password, PASSWORD_DEFAULT)], 'id = :id', ['id' => $u['id']]);
+            $u['password_hash'] = password_hash($password, PASSWORD_DEFAULT);
+            DB::update('users', ['password_hash' => $u['password_hash']], 'id = :id', ['id' => $u['id']]);
         }
         session_regenerate_id(true);
         $_SESSION['uid'] = (int)$u['id'];
+        $_SESSION['pw'] = self::passwordMark((string)$u['password_hash']);
+        RateLimit::clear('login-cont:' . $email);
         if (!empty($u['totp_secret'])) {
             $_SESSION['2fa_pending'] = true;
             return [true, '2fa'];

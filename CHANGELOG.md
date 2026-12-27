@@ -1,5 +1,15 @@
 # Istoric versiuni
 
+## 1.15.0 — întărire de securitate
+
+- **Autentificare în panou:** limita de încercări se aplică acum și pe cont, nu doar pe adresa de internet, iar adresa vizitatorului nu mai poate fi falsificată printr-un antet.
+- **Parolă schimbată sau resetată:** sesiunile deschise cu parola veche, pe orice dispozitiv, se închid automat.
+- **Linkurile de resetare a parolei** au limită de încercări.
+- **Antete de securitate noi** pe toate paginile: site-ul nu poate fi încadrat pe alte site-uri și nu acceptă `<base>` sau pluginuri injectate.
+- **Fișiere interne:** mai multe directoare și tipuri de fișiere sunt blocate la acces direct din `.htaccess`.
+- **Pagina de instalare:** crearea unui administrator pe un site deja instalat cere mereu o dovadă de acces la server și are limită de încercări.
+- **Biblioteci actualizate** la versiunile cu reparațiile de securitate publicate (trimiterea de emailuri și cererile către alte servicii).
+
 ## 1.14.2 — tema de iarnă
 
 - Site-ul primește o **temă de iarnă**, automat între 1 decembrie și 15 ianuarie:

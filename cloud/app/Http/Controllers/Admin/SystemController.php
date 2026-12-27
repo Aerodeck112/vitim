@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\PlatformRole;
 use App\Http\Controllers\Controller;
+use App\Security\SecurityCheck;
 use App\Services\AuditLogger;
 use App\Services\Updater;
 use Illuminate\Http\RedirectResponse;
@@ -31,6 +32,7 @@ final class SystemController extends Controller
             'version' => $updater->currentVersion(),
             'deployed' => trim((string) @file_get_contents(storage_path('app/deployed_version'))),
             'php' => PHP_VERSION,
+            'security' => SecurityCheck::run($request->isSecure()),
             'uploadLimit' => min($this->bytes((string) ini_get('upload_max_filesize')), $this->bytes((string) ini_get('post_max_size'))),
             'pending' => collect(File::files(Updater::inbox()))->filter(fn ($f) => strtolower($f->getExtension()) === 'zip')
                 ->map(fn ($f) => ['name' => $f->getFilename(), 'size' => $f->getSize(), 'time' => $f->getMTime()])->values(),

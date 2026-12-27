@@ -3,6 +3,7 @@
 use App\Http\Api\ApiError;
 use App\Http\Middleware\EnsurePlatformStaff;
 use App\Http\Middleware\EnsureTwoFactor;
+use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetOrganizationFromRoute;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
@@ -28,6 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->append(SecurityHeaders::class);
         $middleware->alias([
             'org' => SetOrganizationFromRoute::class,
             '2fa' => EnsureTwoFactor::class,

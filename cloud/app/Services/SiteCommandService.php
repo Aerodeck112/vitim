@@ -50,7 +50,8 @@ final class SiteCommandService
         $nonce = Str::random(32);
         $started = hrtime(true);
         try {
-            $response = Http::timeout(180)->acceptJson()->withHeaders([
+            // fără redirecturi: cererea semnată ajunge doar la adresa verificată, pe domeniul site-ului
+            $response = Http::timeout(180)->withOptions(['allow_redirects' => false])->acceptJson()->withHeaders([
                 'X-Vitim-Key' => $key->public_key,
                 'X-Vitim-Timestamp' => $ts,
                 'X-Vitim-Nonce' => $nonce,

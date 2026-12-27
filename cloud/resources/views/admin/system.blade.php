@@ -10,6 +10,19 @@
     <dt>Limită upload</dt><dd>{{ number_format($uploadLimit / 1048576, 0) }} MB</dd>
   </dl>
 </div>
+<div class="card">
+  <h2>Securitate</h2>
+  @php($open = collect($security)->where('ok', false)->count())
+  <p class="muted">{{ $open === 0 ? 'Toate verificările sunt în regulă.' : $open.' verificări cer atenție.' }}</p>
+  <div class="table-wrap"><table>
+    @foreach ($security as $row)
+      <tr>
+        <td style="width:110px"><span class="badge {{ $row['ok'] ? 'ok' : 'warn' }}">{{ $row['ok'] ? 'în regulă' : 'de rezolvat' }}</span></td>
+        <td><strong>{{ $row['label'] }}</strong>@unless ($row['ok'])<br><span class="muted">{{ $row['fix'] }}</span>@endunless</td>
+      </tr>
+    @endforeach
+  </table></div>
+</div>
 <form class="card" method="post" action="{{ route('admin.system.upload') }}" enctype="multipart/form-data" onsubmit="var b=this.querySelector('button');b.disabled=true;b.textContent='Se actualizează… nu închide pagina'">
   @csrf
   <h2>Actualizare</h2>

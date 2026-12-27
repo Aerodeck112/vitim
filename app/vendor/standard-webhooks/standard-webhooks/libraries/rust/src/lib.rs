@@ -6,15 +6,23 @@
 
 use base64::Engine;
 use http::HeaderMap;
+use std::fmt::{self, Debug};
 use time::OffsetDateTime;
 
-#[derive(thiserror::Error, Debug)]
+mod asymmetric;
+
+pub use asymmetric::{WebhookAsymmetric, WebhookAsymmetricError, WebhookAsymmetricSigner};
+
+#[derive(thiserror::Error, Debug, Clone, PartialEq, Eq)]
 pub enum WebhookError {
     #[error("failed to parse timestamp")]
     InvalidTimestamp,
 
     #[error("invalid secret")]
     InvalidSecret(#[from] base64::DecodeError),
+
+    #[error("secret may not be blank")]
+    EmptySecret,
 
     #[error("invalid header {0}")]
     InvalidHeader(&'static str),
@@ -35,28 +43,50 @@ pub enum WebhookError {
     InvalidPayload,
 }
 
+#[derive(Clone, PartialEq, Eq)]
 pub struct Webhook {
-    key: Vec<u8>,
+    key: Box<[u8]>,
+}
+
+impl Debug for Webhook {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("Webhook { key: [REDACTED] }")
+    }
 }
 
 pub const HEADER_WEBHOOK_ID: &str = "webhook-id";
 pub const HEADER_WEBHOOK_SIGNATURE: &str = "webhook-signature";
 pub const HEADER_WEBHOOK_TIMESTAMP: &str = "webhook-timestamp";
+pub const HEADER_WEBHOOK_CHALLENGE: &str = "webhook-challenge";
+pub const HEADER_WEBHOOK_CHALLENGE_RESPONSE: &str = "webhook-challenge-response";
 
 const PREFIX: &str = "whsec_";
 const TOLERANCE_IN_SECONDS: i64 = 5 * 60;
 const SIGNATURE_VERSION: &str = "v1";
+const VERIFICATION_KEY_LABEL: &[u8] = b"wev-v1";
 
 impl Webhook {
     pub fn new(secret: &str) -> Result<Self, WebhookError> {
         let secret = secret.strip_prefix(PREFIX).unwrap_or(secret);
         let key = base64::engine::general_purpose::STANDARD.decode(secret)?;
 
-        Ok(Webhook { key })
+        if key.is_empty() {
+            return Err(WebhookError::EmptySecret);
+        }
+
+        Ok(Webhook {
+            key: key.into_boxed_slice(),
+        })
     }
 
     pub fn from_bytes(secret: Vec<u8>) -> Result<Self, WebhookError> {
-        Ok(Webhook { key: secret })
+        if secret.is_empty() {
+            return Err(WebhookError::EmptySecret);
+        }
+
+        Ok(Webhook {
+            key: secret.into_boxed_slice(),
+        })
     }
 
     /// Verify the webhook signature against payload and headers
@@ -72,32 +102,13 @@ impl Webhook {
         headers: &HeaderMap,
         now: i64,
     ) -> Result<(), WebhookError> {
-        let msg_id = Self::get_header(headers, HEADER_WEBHOOK_ID, "id")?;
-        let msg_signature = Self::get_header(headers, HEADER_WEBHOOK_SIGNATURE, "signature")?;
-        let msg_ts = Self::get_header(headers, HEADER_WEBHOOK_TIMESTAMP, "timestamp")
-            .and_then(Self::parse_timestamp)?;
+        let (msg_id, msg_signature, msg_ts) = parse_verify_headers(headers, now)?;
 
-        Self::verify_timestamp(msg_ts, now)?;
-
-        let versioned_signature = self.sign(msg_id, msg_ts, payload)?;
-        let expected_signature = versioned_signature
-            .split_once(',')
-            .map(|x| x.1)
-            .ok_or(WebhookError::InvalidSignature)?;
+        let expected_signature = self.sign(msg_id, msg_ts, payload)?;
 
         msg_signature
             .split(' ')
-            .filter_map(|x| x.split_once(','))
-            .filter(|x| x.0 == SIGNATURE_VERSION)
-            .any(|x| {
-                (x.1.len() == expected_signature.len())
-                    && (x
-                        .1
-                        .bytes()
-                        .zip(expected_signature.bytes())
-                        .fold(0, |acc, (a, b)| acc | (a ^ b))
-                        == 0)
-            })
+            .any(|x| secure_compare(x, &expected_signature))
             .then_some(())
             .ok_or(WebhookError::InvalidSignature)
     }
@@ -108,39 +119,91 @@ impl Webhook {
         timestamp: i64,
         payload: &[u8],
     ) -> Result<String, WebhookError> {
-        let payload = std::str::from_utf8(payload).map_err(|_| WebhookError::InvalidPayload)?;
-        let to_sign = format!("{msg_id}.{timestamp}.{payload}",);
-        let signed = hmac_sha256::HMAC::mac(to_sign.as_bytes(), &self.key);
+        let mut hmac = hmac_sha256::HMAC::new(&self.key);
+        hmac.update(format!("{msg_id}.{timestamp}.").as_bytes());
+        hmac.update(payload);
+        let signed = hmac.finalize();
         let encoded = base64::engine::general_purpose::STANDARD.encode(signed);
 
         Ok(format!("{SIGNATURE_VERSION},{encoded}"))
     }
 
-    fn get_header<'a>(
-        headers: &'a HeaderMap,
-        unbranded_hdr: &'static str,
-        err_name: &'static str,
-    ) -> Result<&'a str, WebhookError> {
-        headers
-            .get(unbranded_hdr)
-            .ok_or(WebhookError::MissingHeader(err_name))?
-            .to_str()
-            .map_err(|_| WebhookError::InvalidHeader(err_name))
+    /// Calculate the response to an endpoint verification challenge
+    ///
+    /// Takes the value of the `webhook-challenge` header and returns the value for the
+    /// `webhook-challenge-response` header.
+    pub fn endpoint_verification_response(&self, challenge: &str) -> String {
+        let encoded = sign_challenge(&self.key, challenge);
+
+        format!("{SIGNATURE_VERSION},{encoded}")
     }
 
-    fn parse_timestamp(hdr: &str) -> Result<i64, WebhookError> {
-        str::parse::<i64>(hdr).map_err(|_| WebhookError::InvalidTimestamp)
+    /// Verify the value of the `webhook-challenge-response` header against the challenge sent
+    pub fn verify_endpoint_verification_response(
+        &self,
+        challenge: &str,
+        header: &str,
+    ) -> Result<(), WebhookError> {
+        secure_compare(header, &self.endpoint_verification_response(challenge))
+            .then_some(())
+            .ok_or(WebhookError::InvalidSignature)
     }
+}
 
-    fn verify_timestamp(ts: i64, now: i64) -> Result<(), WebhookError> {
-        if now - ts > TOLERANCE_IN_SECONDS {
-            Err(WebhookError::TimestampTooOldError)
-        } else if ts > now + TOLERANCE_IN_SECONDS {
-            Err(WebhookError::FutureTimestampError)
-        } else {
-            Ok(())
-        }
+/// Extract the webhook id, signature and timestamp from the headers, and verify the timestamp
+/// is within the tolerance of `now`
+fn parse_verify_headers(headers: &HeaderMap, now: i64) -> Result<(&str, &str, i64), WebhookError> {
+    let msg_id = get_header(headers, HEADER_WEBHOOK_ID, "id")?;
+    let msg_signature = get_header(headers, HEADER_WEBHOOK_SIGNATURE, "signature")?;
+    let msg_ts =
+        get_header(headers, HEADER_WEBHOOK_TIMESTAMP, "timestamp").and_then(parse_timestamp)?;
+
+    verify_timestamp(msg_ts, now)?;
+
+    Ok((msg_id, msg_signature, msg_ts))
+}
+
+fn get_header<'a>(
+    headers: &'a HeaderMap,
+    unbranded_hdr: &'static str,
+    err_name: &'static str,
+) -> Result<&'a str, WebhookError> {
+    headers
+        .get(unbranded_hdr)
+        .ok_or(WebhookError::MissingHeader(err_name))?
+        .to_str()
+        .map_err(|_| WebhookError::InvalidHeader(err_name))
+}
+
+fn parse_timestamp(hdr: &str) -> Result<i64, WebhookError> {
+    str::parse::<i64>(hdr).map_err(|_| WebhookError::InvalidTimestamp)
+}
+
+fn verify_timestamp(ts: i64, now: i64) -> Result<(), WebhookError> {
+    if ts < now.saturating_sub(TOLERANCE_IN_SECONDS) {
+        Err(WebhookError::TimestampTooOldError)
+    } else if ts > now.saturating_add(TOLERANCE_IN_SECONDS) {
+        Err(WebhookError::FutureTimestampError)
+    } else {
+        Ok(())
     }
+}
+
+fn secure_compare(a: &str, b: &str) -> bool {
+    (a.len() == b.len())
+        && (a
+            .bytes()
+            .zip(b.bytes())
+            .fold(0, |acc, (x, y)| acc | (x ^ y))
+            == 0)
+}
+
+/// Sign an endpoint verification challenge using a key derived from the endpoint key, and return
+/// the base64 encoded signature
+fn sign_challenge(endpoint_key: &[u8], challenge: &str) -> String {
+    let verification_key = hmac_sha256::HMAC::mac(VERIFICATION_KEY_LABEL, endpoint_key);
+    let signed = hmac_sha256::HMAC::mac(challenge.as_bytes(), verification_key);
+    base64::engine::general_purpose::STANDARD.encode(signed)
 }
 
 #[cfg(test)]
@@ -175,6 +238,33 @@ mod tests {
                 br#"{"email":"test@example.com","username":"test_user"}"#
             )
             .unwrap()
+        );
+    }
+
+    #[test]
+    fn test_challenge_response() {
+        let wh = Webhook::new("whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw").unwrap();
+        assert_eq!(
+            "v1,2WoO4Z1kjgoudcvk4PX/8LDD6FNJDEUHMtYqZpNx/FA=".to_owned(),
+            wh.endpoint_verification_response("0njH7N3kV5eXPB+/eh+eoA2Ahvz2JgNp0iC/BLOl6yM=")
+        );
+    }
+
+    #[test]
+    fn test_verify_challenge_response() {
+        let wh = Webhook::new("whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw").unwrap();
+        let challenge = "0njH7N3kV5eXPB+/eh+eoA2Ahvz2JgNp0iC/BLOl6yM=";
+        let header = "v1,2WoO4Z1kjgoudcvk4PX/8LDD6FNJDEUHMtYqZpNx/FA=";
+
+        wh.verify_endpoint_verification_response(challenge, header)
+            .unwrap();
+        assert_eq!(
+            Err(WebhookError::InvalidSignature),
+            wh.verify_endpoint_verification_response(challenge, &format!("v2,abc {header}"))
+        );
+        assert_eq!(
+            Err(WebhookError::InvalidSignature),
+            wh.verify_endpoint_verification_response("wrong-challenge", header)
         );
     }
 
@@ -300,6 +390,33 @@ mod tests {
     }
 
     #[test]
+    fn test_verify_with_malformed_signatures() {
+        let secret = "whsec_C2FVsBQIhrscChlQIMV+b5sSYspob7oD".to_owned();
+        let msg_id = "msg_27UH4WbU6Z5A5EzD8u03UvzRbpk";
+        let payload = br#"{"email":"test@example.com","username":"test_user"}"#;
+        let wh = Webhook::new(&secret).unwrap();
+
+        let signature = wh
+            .sign(msg_id, OffsetDateTime::now_utc().unix_timestamp(), payload)
+            .unwrap();
+
+        // An entry without a comma followed by a valid signature
+        let headers = get_unbranded_headers(msg_id, &format!("v1 {signature}"));
+        wh.verify(payload, &headers).unwrap();
+
+        // Malformed entries followed by a valid signature
+        let headers = get_unbranded_headers(msg_id, &format!(",,, v1,not,base64  {signature}"));
+        wh.verify(payload, &headers).unwrap();
+
+        // A valid signature with another version
+        let headers = get_unbranded_headers(msg_id, &signature.replacen("v1,", "v2,", 1));
+        assert_eq!(
+            wh.verify(payload, &headers),
+            Err(WebhookError::InvalidSignature)
+        );
+    }
+
+    #[test]
     fn test_missing_headers() {
         let secret = "whsec_C2FVsBQIhrscChlQIMV+b5sSYspob7oD".to_owned();
         let msg_id = "msg_27UH4WbU6Z5A5EzD8u03UvzRbpk";
@@ -322,5 +439,74 @@ mod tests {
                 assert!(wh.verify(payload, &hdr_map).is_err());
             }
         }
+    }
+
+    #[test]
+    fn test_verify_binary_payload() {
+        let secret = "whsec_C2FVsBQIhrscChlQIMV+b5sSYspob7oD";
+        let msg_id = "msg_27UH4WbU6Z5A5EzD8u03UvzRbpk";
+        let payload = b"\xff\x00\xfe binary";
+        let wh = Webhook::new(secret).unwrap();
+
+        assert_eq!(
+            "v1,NA+Rgw+Rwt722cbZhIhCduYUxts324Ulywfz/K+wv/I=",
+            wh.sign(msg_id, 1649367553, payload).unwrap()
+        );
+
+        let now = OffsetDateTime::now_utc().unix_timestamp();
+        let signature = wh.sign(msg_id, now, payload).unwrap();
+        let mut headers = HeaderMap::new();
+        headers.insert(HEADER_WEBHOOK_ID, msg_id.parse().unwrap());
+        headers.insert(HEADER_WEBHOOK_SIGNATURE, signature.parse().unwrap());
+        headers.insert(HEADER_WEBHOOK_TIMESTAMP, now.to_string().parse().unwrap());
+
+        wh.verify_with_timestamp(payload, &headers, now).unwrap();
+        assert_eq!(
+            wh.verify_with_timestamp(b"\xff\x00\xfd binary", &headers, now),
+            Err(WebhookError::InvalidSignature)
+        );
+    }
+
+    #[test]
+    fn test_verify_timestamp_extreme_bounds() {
+        let secret = "whsec_C2FVsBQIhrscChlQIMV+b5sSYspob7oD";
+        let msg_id = "msg_27UH4WbU6Z5A5EzD8u03UvzRbpk";
+        let payload = br#"{"email":"test@example.com"}"#;
+        let wh = Webhook::new(secret).unwrap();
+        let now = 1_700_000_000_i64;
+
+        let make_headers = |ts: i64| {
+            let sig = wh.sign(msg_id, ts, payload).unwrap();
+            let mut headers = HeaderMap::new();
+            headers.insert(HEADER_WEBHOOK_ID, msg_id.parse().unwrap());
+            headers.insert(HEADER_WEBHOOK_SIGNATURE, sig.parse().unwrap());
+            headers.insert(HEADER_WEBHOOK_TIMESTAMP, ts.to_string().parse().unwrap());
+            headers
+        };
+
+        assert_eq!(
+            wh.verify_with_timestamp(payload, &make_headers(i64::MIN), now),
+            Err(WebhookError::TimestampTooOldError)
+        );
+        assert_eq!(
+            wh.verify_with_timestamp(payload, &make_headers(i64::MAX), now),
+            Err(WebhookError::FutureTimestampError)
+        );
+        wh.verify_with_timestamp(payload, &make_headers(i64::MAX), i64::MAX)
+            .unwrap();
+        wh.verify_with_timestamp(payload, &make_headers(i64::MIN), i64::MIN)
+            .unwrap();
+        wh.verify_with_timestamp(payload, &make_headers(now - TOLERANCE_IN_SECONDS), now)
+            .unwrap();
+        wh.verify_with_timestamp(payload, &make_headers(now + TOLERANCE_IN_SECONDS), now)
+            .unwrap();
+        assert_eq!(
+            wh.verify_with_timestamp(payload, &make_headers(now - TOLERANCE_IN_SECONDS - 1), now),
+            Err(WebhookError::TimestampTooOldError)
+        );
+        assert_eq!(
+            wh.verify_with_timestamp(payload, &make_headers(now + TOLERANCE_IN_SECONDS + 1), now),
+            Err(WebhookError::FutureTimestampError)
+        );
     }
 }

@@ -101,6 +101,9 @@ final class AuthController
 
     public function reset(string $token): string
     {
+        if (!RateLimit::hit('reset:' . client_ip(), 20, 3600)) {
+            return $this->page('forgot', ['sent' => false, 'error' => 'Prea multe încercări. Încearcă din nou peste o oră.']);
+        }
         $u = DB::row('SELECT * FROM users WHERE reset_token = ? AND reset_expires > ?', [hash('sha256', $token), DB::now()]);
         if (!$u) {
             return $this->page('forgot', ['sent' => false, 'error' => 'Linkul de resetare este invalid sau a expirat. Cere unul nou.']);

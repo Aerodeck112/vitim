@@ -7,9 +7,10 @@ require "uri"
 
 module StandardWebhooks
   class Webhook
+    include TimestampVerification
 
     def self.new_using_raw_bytes(secret)
-      self.new(secret.pack("C*").force_encoding("UTF-8"))
+      new(secret.pack("C*").force_encoding("UTF-8"))
     end
 
     def initialize(secret)
@@ -18,6 +19,10 @@ module StandardWebhooks
       end
 
       @secret = Base64.decode64(secret)
+
+      if @secret.empty?
+        raise EmptyWebhookSecretError, "Webhook secret must not be blank"
+      end
     end
 
     def verify(payload, headers)
@@ -31,28 +36,23 @@ module StandardWebhooks
 
       verify_timestamp(msg_timestamp)
 
-      _, signature = sign(msg_id, msg_timestamp, payload).split(",", 2)
+      signature = sign(msg_id, msg_timestamp, payload)
 
       passed_signatures = msg_signature.split(" ")
-
-      passed_signatures.each do |versioned_signature|
-        version, expected_signature = versioned_signature.split(",", 2)
-
-        if version != "v1"
-          next
-        end
-
-        if ::StandardWebhooks::secure_compare(signature, expected_signature)
-          return JSON.parse(payload, symbolize_names: true)
-        end
+      matched = passed_signatures.any? do |versioned_signature|
+        ::StandardWebhooks.secure_compare(versioned_signature, signature)
       end
 
-      raise WebhookVerificationError, "No matching signature found"
+      unless matched
+        raise WebhookVerificationError, "No matching signature found"
+      end
+
+      JSON.parse(payload)
     end
 
     def sign(msg_id, timestamp, payload)
       begin
-        now = Integer(timestamp)
+        timestamp = Integer(timestamp)
       rescue
         raise WebhookSigningError, "Invalid timestamp"
       end
@@ -60,29 +60,32 @@ module StandardWebhooks
       to_sign = "#{msg_id}.#{timestamp}.#{payload}"
       signature = Base64.encode64(OpenSSL::HMAC.digest(OpenSSL::Digest.new("sha256"), @secret, to_sign)).strip
 
-      return "v1,#{signature}"
+      "v1,#{signature}"
     end
 
-    private
+    # Calculate the response to an endpoint verification challenge. Takes the value of the
+    # `webhook-challenge` request header and returns the value for the
+    # `webhook-challenge-response` response header.
+    def endpoint_verification_response(challenge)
+      verification_key = OpenSSL::HMAC.digest(OpenSSL::Digest.new("sha256"), @secret, "wev-v1")
+      digest = OpenSSL::HMAC.digest(OpenSSL::Digest.new("sha256"), verification_key, challenge)
+      signature = Base64.encode64(digest).strip
+
+      "v1,#{signature}"
+    end
+
+    # Verify the response to an endpoint verification challenge. Takes the challenge sent in
+    # the `webhook-challenge` request header and the value of the `webhook-challenge-response`
+    # response header. Raises WebhookVerificationError if no matching signature is found.
+    def verify_endpoint_verification_response(challenge, header)
+      signature = endpoint_verification_response(challenge)
+
+      unless ::StandardWebhooks.secure_compare(header, signature)
+        raise WebhookVerificationError, "No matching signature found"
+      end
+    end
 
     SECRET_PREFIX = "whsec_"
-    TOLERANCE = 5 * 60
-
-    def verify_timestamp(timestamp_header)
-      begin
-        now = Integer(Time.now)
-        timestamp = Integer(timestamp_header)
-      rescue
-        raise WebhookVerificationError, "Invalid Signature Headers"
-      end
-
-      if timestamp < (now - TOLERANCE)
-        raise WebhookVerificationError, "Message timestamp too old"
-      end
-
-      if timestamp > (now + TOLERANCE)
-        raise WebhookVerificationError, "Message timestamp too new"
-      end
-    end
+    private_constant :SECRET_PREFIX
   end
 end

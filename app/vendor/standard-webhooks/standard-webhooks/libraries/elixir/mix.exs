@@ -4,7 +4,7 @@ defmodule StandardWebhooks.MixProject do
   def project do
     [
       app: :standard_webhooks,
-      version: "0.1.1",
+      version: "1.4.2",
       elixir: "~> 1.15",
       start_permanent: Mix.env() == :prod,
       description: description(),
@@ -27,11 +27,10 @@ defmodule StandardWebhooks.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:jason, "~> 1.4"},
       {:plug, "~> 1.15"},
 
       # Dev
-      {:ex_doc, "~> 0.14", only: :dev, runtime: false},
+      {:ex_doc, "~> 0.34", only: :dev, runtime: false},
 
       # Test
       {:sobelow, "~> 0.12", only: [:dev, :test], runtime: false},
@@ -46,9 +45,7 @@ defmodule StandardWebhooks.MixProject do
 
   defp package() do
     [
-      # These are the default files included in the package
-      files: ~w(lib priv .formatter.exs mix.exs README* readme* LICENSE*
-                license* CHANGELOG* changelog* src),
+      files: ~w(lib .formatter.exs mix.exs README.md LICENSE),
       licenses: ["Apache-2.0"],
       links: %{
         "GitHub" =>

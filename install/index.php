@@ -34,8 +34,12 @@ if ($needAdmin && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $name = trim((string)($_POST['admin_name'] ?? ''));
     $email = mb_strtolower(trim((string)($_POST['admin_email'] ?? '')));
     $pass = (string)($_POST['admin_pass'] ?? '');
-    if (config('db.driver') === 'mysql' && !hash_equals((string)config('db.pass', ''), (string)($_POST['db_pass'] ?? ''))) {
-        $errors[] = 'Parola bazei de date nu corespunde celei din app/config.php.';
+    // dovada că ai acces la server: parola bazei de date (MySQL) sau cheia aplicației (SQLite), ambele din app/config.php
+    $proof = config('db.driver') === 'mysql' ? (string)config('db.pass', '') : (string)config('app_key', '');
+    if (!App\Core\RateLimit::hit('instalare-admin:' . client_ip(), 5, 3600)) {
+        $errors[] = 'Prea multe încercări. Încearcă din nou peste o oră.';
+    } elseif ($proof === '' || !hash_equals($proof, (string)($_POST['db_pass'] ?? ''))) {
+        $errors[] = 'Valoarea de confirmare nu corespunde celei din app/config.php.';
     }
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'Emailul nu este valid.';
@@ -181,11 +185,9 @@ small{color:#7a8398}code{background:rgba(255,255,255,.08);padding:2px 6px;border
   <form method="post" class="card" autocomplete="off">
     <h2 style="margin-top:0">Creează contul de administrator</h2>
     <p class="muted">Site-ul este instalat, dar baza de date nu are niciun administrator (de exemplu, a fost refăcută de la zero). Creează acum contul cu care intri în panou.</p>
-    <?php if (config('db.driver') === 'mysql'): ?>
-    <label>Parola bazei de date (cea din <code>app/config.php</code>, linia 'pass')</label>
+    <label><?= config('db.driver') === 'mysql' ? "Parola bazei de date (cea din <code>app/config.php</code>, linia 'pass')" : "Cheia aplicației (cea din <code>app/config.php</code>, linia 'app_key')" ?></label>
     <input type="password" name="db_pass" required>
     <small>Confirmă că ai acces la server. Nu este parola contului de admin.</small>
-    <?php endif; ?>
     <label>Numele tău</label>
     <input name="admin_name" value="<?= e($_POST['admin_name'] ?? '') ?>">
     <label>Email (cu el te autentifici)</label>

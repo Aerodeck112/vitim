@@ -198,7 +198,11 @@ final class App
         header('X-Content-Type-Options: nosniff');
         header('Referrer-Policy: strict-origin-when-cross-origin');
         header('X-Frame-Options: SAMEORIGIN');
-        header('Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()');
+        header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()');
+        // fără încadrare pe alte site-uri, fără <base> sau pluginuri injectate
+        header("Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'");
+        header('Cross-Origin-Opener-Policy: same-origin-allow-popups');
+        header_remove('X-Powered-By');
         $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
         if ($https) {
             header('Strict-Transport-Security: max-age=31536000; includeSubDomains');

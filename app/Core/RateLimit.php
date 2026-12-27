@@ -19,14 +19,22 @@ final class RateLimit
         $f = self::file($key);
         $now = time();
         $data = ['n' => 0, 'reset' => $now + $window];
-        if (is_file($f)) {
-            $d = json_decode((string)file_get_contents($f), true);
-            if (is_array($d) && ($d['reset'] ?? 0) > $now) {
-                $data = $d;
-            }
+        // citire și scriere sub același lacăt: cererile trimise în paralel nu mai trec de limită
+        $h = @fopen($f, 'c+');
+        if ($h === false) {
+            return true;
+        }
+        flock($h, LOCK_EX);
+        $d = json_decode((string)stream_get_contents($h), true);
+        if (is_array($d) && ($d['reset'] ?? 0) > $now) {
+            $data = $d;
         }
         $data['n']++;
-        @file_put_contents($f, json_encode($data), LOCK_EX);
+        ftruncate($h, 0);
+        rewind($h);
+        fwrite($h, (string)json_encode($data));
+        flock($h, LOCK_UN);
+        fclose($h);
         return $data['n'] <= $max;
     }
 

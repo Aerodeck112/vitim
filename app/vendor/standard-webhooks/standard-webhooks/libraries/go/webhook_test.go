@@ -1,6 +1,7 @@
 package standardwebhooks_test
 
 import (
+	"errors"
 	"fmt"
 	"net/http"
 	"strings"
@@ -89,14 +90,14 @@ func TestWebhook(t *testing.T) {
 			},
 			expectedErr: true,
 		},
-        {
-            name:        "partial signature is invalid",
-            testPayload: newTestPayload(time.Now()),
-            modifyPayload: func(tp *testPayload) {
-                tp.header.Set("webhook-signature", "v1,")
-            },
-            expectedErr: true,
-        },
+		{
+			name:        "partial signature is invalid",
+			testPayload: newTestPayload(time.Now()),
+			modifyPayload: func(tp *testPayload) {
+				tp.header.Set("webhook-signature", "v1,")
+			},
+			expectedErr: true,
+		},
 		{
 			name:        "old timestamp fails",
 			testPayload: newTestPayload(time.Now().Add(tolerance * -1)),
@@ -120,6 +121,38 @@ func TestWebhook(t *testing.T) {
 				tp.header.Set("webhook-signature", strings.Join(sigs, " "))
 			},
 			expectedErr: false,
+		},
+		{
+			name:        "entry without a comma followed by a valid signature is valid",
+			testPayload: newTestPayload(time.Now()),
+			modifyPayload: func(tp *testPayload) {
+				tp.header.Set("webhook-signature", "v1 "+tp.header.Get("webhook-signature"))
+			},
+			expectedErr: false,
+		},
+		{
+			name:        "malformed entry followed by a valid signature is valid",
+			testPayload: newTestPayload(time.Now()),
+			modifyPayload: func(tp *testPayload) {
+				tp.header.Set("webhook-signature", ",,, v1,not,base64  "+tp.header.Get("webhook-signature"))
+			},
+			expectedErr: false,
+		},
+		{
+			name:        "valid signature with another version is invalid",
+			testPayload: newTestPayload(time.Now()),
+			modifyPayload: func(tp *testPayload) {
+				tp.header.Set("webhook-signature", strings.Replace(tp.header.Get("webhook-signature"), "v1,", "v2,", 1))
+			},
+			expectedErr: true,
+		},
+		{
+			name:        "valid signature with trailing data is invalid",
+			testPayload: newTestPayload(time.Now()),
+			modifyPayload: func(tp *testPayload) {
+				tp.header.Set("webhook-signature", tp.header.Get("webhook-signature")+",extra")
+			},
+			expectedErr: true,
 		},
 		{
 			name:               "old timestamp passes when ignoring tolerance",
@@ -218,4 +251,62 @@ func TestWebhookSign(t *testing.T) {
 		t.Fatalf("signature %s != expected signature %s", signature, expected)
 	}
 
+}
+
+func TestWebhookNoEmptySecrets(t *testing.T) {
+	_, err := standardwebhooks.NewWebhook("")
+	if err == nil {
+		t.Fatal("Expected error")
+	}
+}
+
+func TestWebhookNoEmptyPrefixedSecrets(t *testing.T) {
+	_, err := standardwebhooks.NewWebhook("whsec_")
+	if err == nil {
+		t.Fatal("Expected error")
+	}
+}
+
+func TestWebhookNewRawNoEmptyPrefixedSecrets(t *testing.T) {
+	_, err := standardwebhooks.NewWebhookRaw([]byte(""))
+	if err == nil {
+		t.Fatal("Expected error")
+	}
+}
+
+func TestChallengeResponse(t *testing.T) {
+	challenge := "0njH7N3kV5eXPB+/eh+eoA2Ahvz2JgNp0iC/BLOl6yM="
+	expected := "v1,2WoO4Z1kjgoudcvk4PX/8LDD6FNJDEUHMtYqZpNx/FA="
+
+	wh, err := standardwebhooks.NewWebhook("whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	response := wh.EndpointVerificationResponse(challenge)
+	if response != expected {
+		t.Fatalf("challenge response %s != expected challenge response %s", response, expected)
+	}
+}
+
+func TestVerifyChallengeResponse(t *testing.T) {
+	challenge := "0njH7N3kV5eXPB+/eh+eoA2Ahvz2JgNp0iC/BLOl6yM="
+	header := "v1,2WoO4Z1kjgoudcvk4PX/8LDD6FNJDEUHMtYqZpNx/FA="
+
+	wh, err := standardwebhooks.NewWebhook("whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if err := wh.VerifyEndpointVerificationResponse(challenge, header); err != nil {
+		t.Fatalf("expected challenge response to be valid, got %s", err)
+	}
+
+	if err := wh.VerifyEndpointVerificationResponse(challenge, "v2,abc "+header); !errors.Is(err, standardwebhooks.ErrNoMatchingSignature) {
+		t.Fatalf("expected %s for a list of signatures, got %v", standardwebhooks.ErrNoMatchingSignature, err)
+	}
+
+	if err := wh.VerifyEndpointVerificationResponse("wrong-challenge", header); !errors.Is(err, standardwebhooks.ErrNoMatchingSignature) {
+		t.Fatalf("expected %s, got %v", standardwebhooks.ErrNoMatchingSignature, err)
+	}
 }

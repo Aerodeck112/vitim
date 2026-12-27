@@ -136,7 +136,45 @@ function str_input(string $key, string $default = ''): string
 
 function client_ip(): string
 {
-    return $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
+    $remote = (string)($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+    $cf = (string)($_SERVER['HTTP_CF_CONNECTING_IP'] ?? '');
+    // antetul îl poate scrie oricine; îl credem doar când cererea vine dintr-o rețea Cloudflare
+    if ($cf !== '' && filter_var($cf, FILTER_VALIDATE_IP) && ip_in_ranges($remote, CLOUDFLARE_RANGES)) {
+        return $cf;
+    }
+    return $remote;
+}
+
+/** Rețelele publicate de Cloudflare (cloudflare.com/ips). */
+const CLOUDFLARE_RANGES = [
+    '173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22', '141.101.64.0/18', '108.162.192.0/18',
+    '190.93.240.0/20', '188.114.96.0/20', '197.234.240.0/22', '198.41.128.0/17', '162.158.0.0/15', '104.16.0.0/13',
+    '104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22',
+    '2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32', '2405:8100::/32', '2a06:98c0::/29', '2c0f:f248::/32',
+];
+
+function ip_in_ranges(string $ip, array $ranges): bool
+{
+    $bin = @inet_pton($ip);
+    if ($bin === false) {
+        return false;
+    }
+    foreach ($ranges as $range) {
+        [$net, $bits] = explode('/', $range) + [1 => '128'];
+        $netBin = @inet_pton($net);
+        if ($netBin === false || strlen($netBin) !== strlen($bin)) {
+            continue;
+        }
+        $bytes = intdiv((int)$bits, 8);
+        $rest = (int)$bits % 8;
+        if (strncmp($bin, $netBin, $bytes) !== 0) {
+            continue;
+        }
+        if ($rest === 0 || ((ord($bin[$bytes]) ^ ord($netBin[$bytes])) >> (8 - $rest)) === 0) {
+            return true;
+        }
+    }
+    return false;
 }
 
 function log_error(\Throwable|string $e): void

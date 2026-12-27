@@ -6,8 +6,10 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\AuditLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\Rules\Password as PasswordRule;
 use Illuminate\Validation\ValidationException;
@@ -51,6 +53,11 @@ final class PasswordController extends Controller
                 // un singur link valabil: după setarea parolei, invitația și resetarea nu mai pot fi folosite
                 Password::broker('invites')->deleteToken($user);
                 Password::broker()->deleteToken($user);
+                // parolă nouă: sesiunile deschise cu parola veche, pe orice dispozitiv, se închid
+                if (config('session.driver') === 'database') {
+                    DB::table((string) config('session.table', 'sessions'))->where('user_id', $user->getKey())->delete();
+                }
+                app(AuditLogger::class)->record('auth.password_reset', $user, [], 'system');
             }
         );
         if ($status !== Password::PASSWORD_RESET) {

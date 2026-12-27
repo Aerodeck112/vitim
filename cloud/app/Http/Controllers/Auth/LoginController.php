@@ -29,14 +29,20 @@ final class LoginController extends Controller
             'password' => ['required', 'string', 'max:200'],
         ]);
         $key = 'login:'.Str::lower($data['email']).'|'.$request->ip();
-        if (RateLimiter::tooManyAttempts($key, 5)) {
-            throw ValidationException::withMessages(['email' => 'Prea multe încercări. Reîncearcă peste '.RateLimiter::availableIn($key).' secunde.']);
+        // a doua limită, pe cont: schimbarea adresei IP nu mai dă încercări nelimitate pe aceeași parolă
+        $account = 'login-cont:'.sha1(Str::lower($data['email']));
+        foreach ([[$key, 5], [$account, 20]] as [$limit, $max]) {
+            if (RateLimiter::tooManyAttempts($limit, $max)) {
+                throw ValidationException::withMessages(['email' => 'Prea multe încercări. Reîncearcă peste '.RateLimiter::availableIn($limit).' secunde.']);
+            }
         }
         if (! Auth::attempt(['email' => Str::lower($data['email']), 'password' => $data['password']])) {
             RateLimiter::hit($key, 60);
+            RateLimiter::hit($account, 1800);
             throw ValidationException::withMessages(['email' => 'Email sau parolă greșită.']);
         }
         RateLimiter::clear($key);
+        RateLimiter::clear($account);
         $request->session()->regenerate();
         $request->session()->forget(EnsureTwoFactor::SESSION_KEY);
         $user = $request->user();

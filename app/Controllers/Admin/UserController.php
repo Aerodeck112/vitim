@@ -62,6 +62,9 @@ final class UserController extends AdminController
             if (!$errors) {
                 if ($u) {
                     DB::update('users', $data, 'id = :id', ['id' => $u['id']]);
+                    if (isset($data['password_hash']) && (int)$u['id'] === (int)Auth::user()['id']) {
+                        Auth::keepSession($data['password_hash']);
+                    }
                 } else {
                     $data['created_at'] = DB::now();
                     DB::insert('users', $data);
@@ -109,6 +112,9 @@ final class UserController extends AdminController
             }
             if (!$errors) {
                 DB::update('users', $upd, 'id = :id', ['id' => $u['id']]);
+                if (isset($upd['password_hash'])) {
+                    Auth::keepSession($upd['password_hash']);
+                }
                 flash('ok', 'Contul a fost actualizat.');
                 redirect('/admin/cont');
             }

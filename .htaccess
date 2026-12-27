@@ -17,9 +17,9 @@ AddDefaultCharset UTF-8
     # RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 
     # Directoare interne – acces interzis
-    RewriteRule ^(app|storage|tools|dist|cloud|docs)(/|$) - [F,L]
+    RewriteRule ^(app|storage|tools|dist|cloud|docs|tests|social|connectors|node_modules)(/|$) - [F,L]
     RewriteRule (^|/)\.(?!well-known) - [F,L]
-    RewriteRule \.(sql|sqlite|log|bak|zip|md|lock|json)$ - [F,L,NC]
+    RewriteRule \.(sql|sqlite|log|bak|zip|md|lock|json|ini|env|sh|py|cjs|ya?ml|dist|orig|old|swp)$ - [F,L,NC]
     RewriteRule ^(composer\.(json|lock)|VERSION|CHANGELOG\.md|README\.md)$ - [F,L,NC]
 
     # Excepție: manifest-ul PWA e generat dinamic
@@ -69,6 +69,8 @@ AddDefaultCharset UTF-8
         Header set Cache-Control "public, max-age=15552000"
     </FilesMatch>
     Header always set X-Content-Type-Options "nosniff"
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
 </IfModule>
 
 <IfModule mod_mime.c>

@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInite94acc0ff68ce6653427e648d56e9302
+class ComposerStaticInit314f2de56b63212f1f0a5505bddb8daa
 {
     public static $files = array (
         '6e3fae29631ef280660b3cdad06f25a8' => __DIR__ . '/..' . '/symfony/deprecation-contracts/function.php',
@@ -2547,6 +2547,7 @@ class ComposerStaticInite94acc0ff68ce6653427e648d56e9302
         'GuzzleHttp\\Promise\\PromisorInterface' => __DIR__ . '/..' . '/guzzlehttp/promises/src/PromisorInterface.php',
         'GuzzleHttp\\Promise\\RejectedPromise' => __DIR__ . '/..' . '/guzzlehttp/promises/src/RejectedPromise.php',
         'GuzzleHttp\\Promise\\RejectionException' => __DIR__ . '/..' . '/guzzlehttp/promises/src/RejectionException.php',
+        'GuzzleHttp\\Promise\\State' => __DIR__ . '/..' . '/guzzlehttp/promises/src/State.php',
         'GuzzleHttp\\Promise\\TaskQueue' => __DIR__ . '/..' . '/guzzlehttp/promises/src/TaskQueue.php',
         'GuzzleHttp\\Promise\\TaskQueueInterface' => __DIR__ . '/..' . '/guzzlehttp/promises/src/TaskQueueInterface.php',
         'GuzzleHttp\\Promise\\Utils' => __DIR__ . '/..' . '/guzzlehttp/promises/src/Utils.php',
@@ -2636,9 +2637,12 @@ class ComposerStaticInite94acc0ff68ce6653427e648d56e9302
         'Psr\\Http\\Message\\UploadedFileInterface' => __DIR__ . '/..' . '/psr/http-message/src/UploadedFileInterface.php',
         'Psr\\Http\\Message\\UriFactoryInterface' => __DIR__ . '/..' . '/psr/http-factory/src/UriFactoryInterface.php',
         'Psr\\Http\\Message\\UriInterface' => __DIR__ . '/..' . '/psr/http-message/src/UriInterface.php',
+        'StandardWebhooks\\Exception\\EmptyWebhookSecretException' => __DIR__ . '/..' . '/standard-webhooks/standard-webhooks/libraries/php/src/Exception/EmptyWebhookSecretException.php',
         'StandardWebhooks\\Exception\\WebhookSigningException' => __DIR__ . '/..' . '/standard-webhooks/standard-webhooks/libraries/php/src/Exception/WebhookSigningException.php',
         'StandardWebhooks\\Exception\\WebhookVerificationException' => __DIR__ . '/..' . '/standard-webhooks/standard-webhooks/libraries/php/src/Exception/WebhookVerificationException.php',
         'StandardWebhooks\\Webhook' => __DIR__ . '/..' . '/standard-webhooks/standard-webhooks/libraries/php/src/Webhook.php',
+        'StandardWebhooks\\WebhookAsymmetric' => __DIR__ . '/..' . '/standard-webhooks/standard-webhooks/libraries/php/src/WebhookAsymmetric.php',
+        'StandardWebhooks\\WebhookAsymmetricSigner' => __DIR__ . '/..' . '/standard-webhooks/standard-webhooks/libraries/php/src/WebhookAsymmetricSigner.php',
         'Stringable' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Stringable.php',
         'Symfony\\Polyfill\\Php80\\Php80' => __DIR__ . '/..' . '/symfony/polyfill-php80/Php80.php',
         'Symfony\\Polyfill\\Php80\\PhpToken' => __DIR__ . '/..' . '/symfony/polyfill-php80/PhpToken.php',
@@ -2649,9 +2653,9 @@ class ComposerStaticInite94acc0ff68ce6653427e648d56e9302
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInite94acc0ff68ce6653427e648d56e9302::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInite94acc0ff68ce6653427e648d56e9302::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInite94acc0ff68ce6653427e648d56e9302::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit314f2de56b63212f1f0a5505bddb8daa::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit314f2de56b63212f1f0a5505bddb8daa::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit314f2de56b63212f1f0a5505bddb8daa::$classMap;
 
         }, null, ClassLoader::class);
     }

@@ -1,5 +1,18 @@
 # VITIM AI Cloud — versiuni
 
+## 0.40.0 — întărire de securitate
+
+- **Autentificare:** după mai multe parole greșite pe același cont, contul se blochează temporar, indiferent de pe ce dispozitiv vin încercările.
+- **Parolă resetată:** sesiunile deschise cu parola veche, pe orice dispozitiv, se închid automat.
+- Paginile cu datele firmei nu mai rămân în memoria browserului după ce ieși din cont.
+
+**Actualizare:**
+- **Sistem (Admin):** casetă nouă „Securitate”, cu verificările instalării: mesaje de eroare detaliate oprite, HTTPS, cookie de sesiune sigur, sesiuni criptate, token de instalare scos, autentificare în doi pași la toată echipa, fișierul de verificare șters. La fiecare rând nerezolvat scrie ce e de făcut.
+- Antete de securitate pe toate răspunsurile platformei (fără încadrare pe alte site-uri, HTTPS obligatoriu la vizitele următoare).
+- Resetarea parolei se înregistrează în jurnalul de audit.
+- Comenzile către site-uri nu mai urmează redirecturi.
+- Framework-ul și bibliotecile sunt actualizate la versiunile cu reparațiile de securitate publicate.
+
 ## 0.39.0 — legătura cu fiecare site, la vedere
 
 - Fără schimbări vizibile pentru clienți în această versiune.
