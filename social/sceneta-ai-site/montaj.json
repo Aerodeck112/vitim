@@ -1,0 +1,25 @@
+{
+  "titlu": "sceneta-ai-site",
+  "roluri": {"C": "clienta", "V": "Echipa VITIM"},
+  "clipuri": [
+    {"fisier": "01.mp4", "replici": [
+      {"cine": "C", "text": "M-am răzgândit, nu mai fac site-ul la voi."},
+      {"cine": "C", "text": "Mi l-a făcut inteligența artificială, în douăzeci de minute. Gratis."},
+      {"cine": "V", "text": "Serios? Bravo."},
+      {"cine": "C", "text": "Da. Am doar o întrebare mică: cum îl pun pe domeniul meu?"}
+    ]},
+    {"fisier": "02.mp4", "carton": "a doua zi:", "replici": [
+      {"cine": "C", "text": "Auziți, de ce nu-mi vin pe email cererile din formular?"}
+    ]},
+    {"fisier": "03.mp4", "carton": "peste trei zile:", "replici": [
+      {"cine": "C", "text": "Un client a plătit cu cardul. Banii s-au luat, dar comanda nu apare nicăieri."},
+      {"cine": "C", "text": "Ce fac acum?"},
+      {"cine": "V", "text": "Întreab-o pe ea. Eu sunt doar un om."}
+    ]},
+    {"fisier": "04.mp4", "carton": "peste o săptămână:", "replici": [
+      {"cine": "C", "text": "Bine. Puteți să-mi preluați voi proiectul?"},
+      {"cine": "V", "text": "Sigur. Hai să vedem ce a rămas întreg."}
+    ]}
+  ],
+  "final": ["Inteligența artificială e o unealtă bună.", "Cineva trebuie să știe să o folosească.", "vitim.ro"]
+}

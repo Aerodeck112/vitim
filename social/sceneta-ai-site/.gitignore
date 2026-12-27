@@ -1,0 +1,4 @@
+build/
+brut/*
+!brut/.gitkeep
+*.mp4
