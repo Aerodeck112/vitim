@@ -1,0 +1,55 @@
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><title>Sărbători fericite 2027 · VITIM</title><style>
+@font-face{font-family:Geist;src:url(../../assets/fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900}
+*{margin:0;box-sizing:border-box}body{background:#05070d;overflow:hidden;font-family:Geist,sans-serif;color:#f4f6fc}
+canvas{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;text-align:center}
+h1{font-weight:650;letter-spacing:-.045em;line-height:.98;font-size:148px}
+.f{font-weight:500;font-size:40px;color:#c3cde4}
+.b{font-weight:700;font-size:92px;letter-spacing:.02em;line-height:1;margin-top:14px}
+</style></head><body><canvas id="c"></canvas>
+<div class="t" id="h"><h1>Sărbători<br>fericite</h1></div>
+<div class="t" id="f"><div class="f">de la</div><div class="b">VITIM</div></div>
+<script>{
+const W=innerWidth,H=innerHeight,story=H>1500,D=devicePixelRatio,c=document.getElementById('c');
+c.width=W*D;c.height=H*D;c.style.width=W+'px';c.style.height=H+'px';const x=c.getContext('2d');x.scale(D,D);
+let s=2027;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+const top=story?330:120, mid=story?1010:745, foot=story?1470:1090;
+h.style.top=top+'px';f.style.top=foot+'px';
+// noaptea
+let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#071230');g.addColorStop(.6,'#0a1a42');g.addColorStop(1,'#05070d');x.fillStyle=g;x.fillRect(0,0,W,H);
+g=x.createRadialGradient(W/2,mid,20,W/2,mid,680);g.addColorStop(0,'rgba(255,176,84,.30)');g.addColorStop(.45,'rgba(77,130,236,.16)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+// bokeh + ninsoare
+for(let i=0;i<26;i++){const r=20+R()*60,a=R()*W,b=R()*H;x.fillStyle=`rgba(${R()>.5?'255,190,110':'110,155,255'},${.03+R()*.05})`;x.beginPath();x.arc(a,b,r,0,7);x.fill()}
+for(let i=0;i<340;i++){const r=.8+R()*R()*5;x.fillStyle=`rgba(255,255,255,${.15+R()*.55})`;x.shadowColor='#fff';x.shadowBlur=r*1.5;x.beginPath();x.arc(R()*W,R()*H,r,0,7);x.fill()}x.shadowBlur=0;
+// cifrele, ca un singur fir: 2-0-2-7
+const w=190,hh=300,gap=46,x0=(W-(4*w+3*gap))/2,y0=mid-hh/2,r=w/2;
+const two=o=>`M${o} ${y0+r} A${r} ${r} 0 0 1 ${o+w} ${y0+r} C${o+w} ${y0+175} ${o+30} ${y0+220} ${o} ${y0+hh} L${o+w} ${y0+hh}`;
+const o=i=>x0+i*(w+gap);
+const zero=`M${o(1)} ${y0+r} A${r} ${r} 0 0 1 ${o(1)+w} ${y0+r} L${o(1)+w} ${y0+hh-r} A${r} ${r} 0 0 1 ${o(1)} ${y0+hh-r} Z`;
+const seven=`M${o(3)} ${y0} L${o(3)+w} ${y0} C${o(3)+w-20} ${y0+90} ${o(3)+70} ${y0+170} ${o(3)+62} ${y0+hh}`;
+const digits=[two(o(0)),zero,two(o(2)),seven];
+const by=y0+hh;
+// cablul care leagă cifrele: intră din stânga, se termină cu mufa de rețea în dreapta
+const ex=W-118, wires=[`M-20 ${by-70} C${x0*.2} ${by-60} ${x0*.3} ${y0+r+70} ${o(0)} ${y0+r}`,
+ `M${o(0)+w} ${by} C${o(0)+w+30} ${by+44} ${o(1)+20} ${by+44} ${o(1)+r} ${by}`,
+ `M${o(1)+r} ${by} C${o(1)+r+40} ${by+44} ${o(2)-30} ${by+44} ${o(2)} ${by}`,
+ `M${o(2)+w} ${by} C${o(2)+w+50} ${by-20} ${o(3)-50} ${y0+20} ${o(3)} ${y0}`,
+ `M${o(3)+62} ${by} C${o(3)+66} ${by+80} ${ex-90} ${by+66} ${ex} ${by+66}`];
+x.lineCap='round';x.lineJoin='round';
+const stroke=(p,l,col)=>{x.lineWidth=l;x.strokeStyle=col;x.stroke(new Path2D(p))};
+wires.forEach(p=>{stroke(p,9,'#0b1533');stroke(p,6,'#35549c');stroke(p,1.6,'#7ea2f2')});
+digits.forEach(p=>{stroke(p,12,'#0b1533');stroke(p,8,'#35549c');stroke(p,2,'#7ea2f2')});
+// mufa
+x.save();x.translate(ex,by+66);x.fillStyle='#2b468a';x.beginPath();x.roundRect(-6,-13,24,26,5);x.fill();
+x.fillStyle='rgba(214,226,255,.92)';x.beginPath();x.roundRect(16,-22,58,44,5);x.fill();x.fillStyle='rgba(120,145,205,.8)';x.fillRect(24,-30,26,8);
+for(let i=0;i<8;i++){x.fillStyle='#e0a83e';x.fillRect(48,-17+i*4.5,24,2.4)}x.restore();
+// beculețele
+const cols=['#ffc65c','#ffc65c','#ff6b5e','#ffc65c','#5fe0a4','#ffc65c','#7fb0ff'];let k=0;
+digits.forEach((p,di)=>{const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',p);const L=e.getTotalLength(),n=Math.round(L/33);
+ for(let i=0;i<(di==1?n:n+1);i++){const q=e.getPointAtLength(L*i/n),q2=e.getPointAtLength(Math.min(L,L*i/n+1)),q1=e.getPointAtLength(Math.max(0,L*i/n-1)),a=Math.atan2(q2.y-q1.y,q2.x-q1.x)+(i%2?1:-1)*Math.PI/2,col=cols[k++%7];
+  x.save();x.translate(q.x,q.y);
+  x.globalCompositeOperation='lighter';const gl=x.createRadialGradient(Math.cos(a)*14,Math.sin(a)*14,0,Math.cos(a)*14,Math.sin(a)*14,46);gl.addColorStop(0,col+'88');gl.addColorStop(1,col+'00');x.fillStyle=gl;x.fillRect(-64,-64,128,128);x.globalCompositeOperation='source-over';
+  x.rotate(a);x.fillStyle='#16244d';x.fillRect(0,-5,9,10);x.fillStyle=col;x.beginPath();x.ellipse(18,0,12,8,0,0,7);x.fill();x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.ellipse(18,-1,6,3.4,0,0,7);x.fill();x.restore()}});
+// zăpada de jos
+[[70,'#14244f'],[38,'#dfe8fb']].forEach(([a,col],i)=>{x.fillStyle=col;x.beginPath();x.moveTo(0,H);x.lineTo(0,H-a);x.bezierCurveTo(W*.3,H-a-(i?34:60),W*.55,H-a+(i?26:20),W,H-a-(i?14:40));x.lineTo(W,H);x.fill()});
+}</script></body></html>
